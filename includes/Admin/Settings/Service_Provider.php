@@ -47,8 +47,7 @@ final class Service_Provider extends AbstractServiceProvider {
      */
     public function register(): void {
         $this->getContainer()
-             ->add( 'settings_page', Settings_Page::class )
-             ->addArgument( $this->getContainer()->get( 'geo_locator' ) );
+             ->add( 'settings_page', Settings_Page::class );
 
         $this->getContainer()
              ->add( 'settings_api', Settings_API::class )

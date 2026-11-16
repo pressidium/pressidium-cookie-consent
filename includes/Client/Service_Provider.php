@@ -48,8 +48,7 @@ final class Service_Provider extends AbstractServiceProvider {
     public function register(): void {
         $this->getContainer()
              ->add( 'cookie_consent', Cookie_Consent::class )
-             ->addArgument( $this->getContainer()->get( 'settings' ) )
-             ->addArgument( $this->getContainer()->get( 'geo_locator' ) );
+             ->addArgument( $this->getContainer()->get( 'settings' ) );
 
         $this->getContainer()
              ->add( 'consent_mode', Consent_Mode::class )

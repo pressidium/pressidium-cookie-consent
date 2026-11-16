@@ -198,12 +198,10 @@ If you have spotted any bugs, or would like to request additional features from 
 * Improve database performance by adding indexes to the `pressidium_cookie_consents` table
 * Add rate limiting for `POST /pressidium-cookie-consent/v1/consent` requests by IP address
 * Add a backwards-compatible shim for `window.pressidiumCookieConsent.allowedCategory()`
-* Add a “Geo Rules” tab to define opt-in and opt-out regions
 * Add Settings and Docs action links to the Plugins page
 * Add settings for customizing consent modal footer links
 * Add a toggle for the consent modal close icon
 * Make the settings page footer sticky
-* Expose the `pressidium_cookie_consent_geo_server_keys`, `pressidium_cookie_consent_geo_country_code` and `pressidium_cookie_consent_geo_ip_address` filters
 * Fix excessive requests being sent to `POST /pressidium-cookie-consent/v1/consent` on every page load
 * Fix disabled Google tag gateway proxy routes falling through to the normal WordPress request lifecycle
 * Fix improper escaping of inline style output

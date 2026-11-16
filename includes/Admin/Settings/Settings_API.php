@@ -859,27 +859,6 @@ class Settings_API implements Actions {
                                 ),
                             ),
                         ),
-                        'geoRules' => array(
-                            'type' => 'object',
-                            'required' => array(
-                                'defaultMode',
-                                'optInRegions',
-                                'optOutRegions',
-                            ),
-                            'properties' => array(
-                                'defaultMode' => array(
-                                    'type' => 'string',
-                                ),
-                                'optInRegions' => array(
-                                    'type'  => 'array',
-                                    'items' => array( 'type' => 'string' ),
-                                ),
-                                'optOutRegions' => array(
-                                    'type'  => 'array',
-                                    'items' => array( 'type' => 'string' ),
-                                ),
-                            ),
-                        ),
                     ),
                 ),
             ),
@@ -1200,7 +1179,7 @@ class Settings_API implements Actions {
         $targeting_consent   = $request->get_param( 'targeting_consent' );
         $preferences_consent = $request->get_param( 'preferences_consent' );
 
-        $ip_address = $this->geo_locator->get_ip_address();
+        $ip_address = $_SERVER['REMOTE_ADDR'];
 
         $cookie_consent = new Consent_Record();
         $cookie_consent->set_id( $uuid )
