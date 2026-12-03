@@ -36,9 +36,22 @@ final class AI_Factory {
                 return new GPT();
             case 'gemini':
                 return new Gemini();
+            case 'wp':
+                return new WP_AI();
             default:
                 throw new InvalidArgumentException( 'Invalid AI type' );
         }
+    }
+
+    /**
+     * Whether the WordPress native AI client is available on this site.
+     *
+     * @since 2.0.0
+     *
+     * @return bool
+     */
+    public static function is_wp_native_available(): bool {
+        return ( new WP_AI() )->is_available();
     }
 
 }
