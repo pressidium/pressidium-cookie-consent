@@ -4,7 +4,7 @@
  * Plugin URI: https://github.com/pressidium/pressidium-cookie-consent/
  * Description: Lightweight, user-friendly and customizable cookie consent banner to help you comply with the EU GDPR cookie law and CCPA regulations.
  * Version: 2.0.0
- * Author: Pressidium
+ * Author: Pressidium®
  * Author URI: https://pressidium.com/
  * Text Domain: pressidium-cookie-consent
  * Domain Path: /languages

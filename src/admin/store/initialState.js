@@ -250,7 +250,7 @@ export default {
       'btn-secondary-hover-bg': '#c6d1ea',
       'btn-secondary-hover-color': '#112954',
       'toggle-off-bg': '#8fa8d6',
-      'toggle-on-knob-bg': '#3859d0',
+      'toggle-on-knob-bg': '#f9faff', // TODO: Update the `--cc-toggle-on-knob-bg` to match `--cc-bg` instead of `--cc-btn-primary-bg` across presets
       'toggle-readonly-bg': '#cbd8f1',
       'toggle-knob-bg': '#fff',
       'toggle-knob-icon-color': '#ecf2fa',
