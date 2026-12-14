@@ -45,6 +45,11 @@ class Settings_API implements Actions {
     const REST_NAMESPACE = 'pressidium-cookie-consent/v1';
 
     /**
+     * @var string Pattern matching language codes used as translation keys (e.g. `en`, `pt-BR`).
+     */
+    const LANGUAGE_CODE_PATTERN = '^[a-zA-Z]{2,3}(-[a-zA-Z0-9]+)*$';
+
+    /**
      * @var Settings Instance of `Settings`.
      */
     private Settings $settings;
@@ -259,8 +264,8 @@ class Settings_API implements Actions {
                         ),
                         'translations' => array(
                             'type' => 'object',
-                            'properties' => array(
-                                '[a-zA-Z]' => array(
+                            'patternProperties' => array(
+                                self::LANGUAGE_CODE_PATTERN => array(
                                     'type' => 'object',
                                     'required' => array(
                                         'consentModal',
@@ -590,8 +595,8 @@ class Settings_API implements Actions {
                             'properties' => array(
                                 'translations' => array(
                                     'type' => 'object',
-                                    'properties' => array(
-                                        '[a-zA-Z]' => array(
+                                    'patternProperties' => array(
+                                        self::LANGUAGE_CODE_PATTERN => array(
                                             'type' => 'object',
                                             'required' => array(
                                                 'name',
