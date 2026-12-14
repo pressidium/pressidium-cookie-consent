@@ -1338,8 +1338,11 @@ class Settings_API implements Actions {
                     'settings' => array(
                         'type'              => 'object',
                         'required'          => true,
+                        'validate_callback' => function( $param ) {
+                            return rest_validate_value_from_schema( $param, $this->get_settings_schema(), 'settings' );
+                        },
                         'sanitize_callback' => function( $param ) {
-                            return rest_sanitize_value_from_schema( $param, $this->get_settings_schema() );
+                            return rest_sanitize_value_from_schema( $param, $this->get_settings_schema(), 'settings' );
                         },
                     ),
                 ),
