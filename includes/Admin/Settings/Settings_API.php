@@ -817,31 +817,45 @@ class Settings_API implements Actions {
                                     'type' => 'boolean',
                                 ),
                                 'regions' => array(
-                                    'type' => 'object',
-                                    'properties' => array(
-                                        '[a-zA-Z]' => array(
-                                            'type' => 'object',
-                                            'properties' => array(
-                                                'ad_storage' => array(
-                                                    'type' => 'boolean'
-                                                ),
-                                                'ad_user_data' => array(
-                                                    'type' => 'boolean'
-                                                ),
-                                                'ad_personalization' => array(
-                                                    'type' => 'boolean'
-                                                ),
-                                                'analytics_storage' => array(
-                                                    'type' => 'boolean'
-                                                ),
-                                                'functionality_storage' => array(
-                                                    'type' => 'boolean'
-                                                ),
-                                                'personalization_storage' => array(
-                                                    'type' => 'boolean'
-                                                ),
-                                                'security_storage' => array(
-                                                    'type' => 'boolean'
+                                    'type'  => 'array',
+                                    'items' => array(
+                                        'type' => 'object',
+                                        'required' => array(
+                                            'country',
+                                            'default_consent_states',
+                                        ),
+                                        'properties' => array(
+                                            'country' => array(
+                                                'type' => 'string',
+                                            ),
+                                            'subdivisions' => array(
+                                                'type'  => 'array',
+                                                'items' => array( 'type' => 'string' ),
+                                            ),
+                                            'default_consent_states' => array(
+                                                'type' => 'object',
+                                                'properties' => array(
+                                                    'ad_storage' => array(
+                                                        'type' => 'boolean'
+                                                    ),
+                                                    'ad_user_data' => array(
+                                                        'type' => 'boolean'
+                                                    ),
+                                                    'ad_personalization' => array(
+                                                        'type' => 'boolean'
+                                                    ),
+                                                    'analytics_storage' => array(
+                                                        'type' => 'boolean'
+                                                    ),
+                                                    'functionality_storage' => array(
+                                                        'type' => 'boolean'
+                                                    ),
+                                                    'personalization_storage' => array(
+                                                        'type' => 'boolean'
+                                                    ),
+                                                    'security_storage' => array(
+                                                        'type' => 'boolean'
+                                                    ),
                                                 ),
                                             ),
                                         ),
