@@ -91,6 +91,34 @@ final class Abilities_Manager implements Actions {
     }
 
     /**
+     * Return the arguments to pass to `wp_register_ability()` for the given ability.
+     *
+     * @param Ability $ability Ability to build the arguments for.
+     *
+     * @return array<string, mixed>
+     */
+    private function get_ability_args( Ability $ability ): array {
+        return array(
+            'label'               => $ability->get_label(),
+            'description'         => $ability->get_description(),
+            'category'            => Abstract_Ability::CATEGORY,
+            'input_schema'        => $ability->get_input_schema(),
+            'output_schema'       => $ability->get_output_schema(),
+            'execute_callback'    => array( $ability, 'execute' ),
+            'permission_callback' => array( $ability, 'has_permission' ),
+            'meta'                => array(
+                'show_in_rest' => $ability->should_show_in_rest(),
+                'mcp'          => $ability->get_mcp_meta(),
+                'annotations'  => array(
+                    'readonly'    => $ability->is_readonly(),
+                    'destructive' => $ability->is_destructive(),
+                    'idempotent'  => $ability->is_idempotent(),
+                ),
+            ),
+        );
+    }
+
+    /**
      * Register each ability with the Abilities API.
      *
      * @return void
@@ -101,15 +129,7 @@ final class Abilities_Manager implements Actions {
         }
 
         foreach ( $this->abilities as $ability ) {
-            $args = array_merge(
-                $ability->get_args(),
-                array(
-                    'execute_callback'    => array( $ability, 'execute' ),
-                    'permission_callback' => array( $ability, 'has_permission' ),
-                )
-            );
-
-            $registered = wp_register_ability( $ability->get_id(), $args );
+            $registered = wp_register_ability( $ability->get_id(), $this->get_ability_args( $ability ) );
 
             if ( is_null( $registered ) ) {
                 $this->logger->error(

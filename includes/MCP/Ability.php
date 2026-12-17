@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Ability registered via the WordPress Abilities API.
  *
  * Implementations are stateless wrappers around plugin services.
- * `Abilities_Manager` wires `execute_callback` and `permission_callback`
- * to the methods declared here, so concrete classes never need to call
+ * `Abilities_Manager` builds the arguments for `wp_register_ability()`
+ * from the methods declared here, so concrete classes never need to call
  * `wp_register_ability()` themselves.
  *
  * @since 2.0.0
@@ -34,23 +34,74 @@ interface Ability {
     public function get_id(): string;
 
     /**
-     * Ability arguments to pass to `wp_register_ability()`.
+     * Return the human-readable label of the ability.
      *
-     * Must include:
+     * @return string
+     */
+    public function get_label(): string;
+
+    /**
+     * Return a description of what the ability does.
      *
-     * - `label`
-     * - `description`
-     * - `category`
-     * - `input_schema`
-     * - `output_schema`
-     * - `meta`
+     * MCP clients show this to the model, so it should explain when to use the ability.
      *
-     * The `execute_callback` and `permission_callback` keys
-     * are wired in by `Abilities_Manager`.
+     * @return string
+     */
+    public function get_description(): string;
+
+    /**
+     * Return the JSON schema of the input arguments `execute()` accepts.
      *
      * @return array<string, mixed>
      */
-    public function get_args(): array;
+    public function get_input_schema(): array;
+
+    /**
+     * Return the JSON schema of the payload `execute()` returns.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_output_schema(): array;
+
+    /**
+     * Whether the ability only reads data, without modifying anything.
+     *
+     * @return bool
+     */
+    public function is_readonly(): bool;
+
+    /**
+     * Whether the ability may perform destructive updates (e.g. delete data).
+     *
+     * Only meaningful for abilities that are not read-only.
+     *
+     * @return bool
+     */
+    public function is_destructive(): bool;
+
+    /**
+     * Whether calling the ability repeatedly with the same input has no additional effect.
+     *
+     * @return bool
+     */
+    public function is_idempotent(): bool;
+
+    /**
+     * Whether the ability should be exposed through the REST API.
+     *
+     * @return bool
+     */
+    public function should_show_in_rest(): bool;
+
+    /**
+     * Return the MCP metadata of the ability.
+     *
+     * Public abilities (`public` set to `true`) are also exposed
+     * through the default server of the MCP adapter.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_mcp_meta(): array;
 
     /**
      * Execute the ability.

@@ -68,6 +68,31 @@ abstract class Abstract_Ability implements Ability {
     }
 
     /**
+     * Whether the ability should be exposed through the REST API.
+     *
+     * By default, all abilities are exposed. Subclasses may override this to hide an ability.
+     *
+     * @return bool
+     */
+    public function should_show_in_rest(): bool {
+        return true;
+    }
+
+    /**
+     * Return the MCP metadata of the ability.
+     *
+     * Public abilities (`public` set to `true`) are also exposed
+     * through the default server of the MCP adapter.
+     *
+     * By default, all abilities are public. Subclasses may override this to change it.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_mcp_meta(): array {
+        return array( 'public' => true );
+    }
+
+    /**
      * Return the full settings blob.
      *
      * @return array<string, mixed>
