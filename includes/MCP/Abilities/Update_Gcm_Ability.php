@@ -1,0 +1,146 @@
+<?php
+/**
+ * Update Google Consent Mode ability.
+ *
+ * @author Konstantinos Pappas <konpap@pressidium.com>
+ * @copyright 2026 Pressidium
+ */
+
+namespace Pressidium\WP\CookieConsent\MCP\Abilities;
+
+use Pressidium\WP\CookieConsent\MCP\Abstract_Ability;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    die( 'Forbidden' );
+}
+
+/**
+ * Update Google Consent Mode v2 configuration (`pressidiumOptions.gcm`).
+ *
+ * @since 2.0.0
+ */
+final class Update_Gcm_Ability extends Abstract_Ability {
+
+    /**
+     * Ability ID (e.g. `pressidium-cookie-consent/list-cookies`).
+     *
+     * @return string
+     */
+    public function get_id(): string {
+        return self::NAMESPACE_PREFIX . '/update-gcm';
+    }
+
+    /**
+     * Return the human-readable label of the ability.
+     *
+     * @return string
+     */
+    public function get_label(): string {
+        return __( 'Update Google Consent Mode', 'pressidium-cookie-consent' );
+    }
+
+    /**
+     * Return a description of what the ability does.
+     *
+     * @return string
+     */
+    public function get_description(): string {
+        return __( 'Update Google Consent Mode v2: enable/disable, implementation strategy, ad data redaction, URL passthrough, and per-region defaults.', 'pressidium-cookie-consent' );
+    }
+
+    /**
+     * Return the JSON schema of the input arguments `execute()` accepts.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_input_schema(): array {
+        return array(
+            'type'                 => 'object',
+            'properties'           => array(
+                'enabled'          => array( 'type' => 'boolean' ),
+                'implementation'   => array( 'type' => 'string' ),
+                'adsDataRedaction' => array( 'type' => 'boolean' ),
+                'urlPassthrough'   => array( 'type' => 'boolean' ),
+                'regions'          => array(
+                    'type'                 => 'object',
+                    'additionalProperties' => array(
+                        'type'       => 'object',
+                        'properties' => array(
+                            'ad_storage'              => array( 'type' => 'boolean' ),
+                            'ad_user_data'            => array( 'type' => 'boolean' ),
+                            'ad_personalization'      => array( 'type' => 'boolean' ),
+                            'analytics_storage'       => array( 'type' => 'boolean' ),
+                            'functionality_storage'   => array( 'type' => 'boolean' ),
+                            'personalization_storage' => array( 'type' => 'boolean' ),
+                            'security_storage'        => array( 'type' => 'boolean' ),
+                        ),
+                    ),
+                ),
+            ),
+            'additionalProperties' => false,
+        );
+    }
+
+    /**
+     * Return the JSON schema of the payload `execute()` returns.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_output_schema(): array {
+        return array(
+            'type'       => 'object',
+            'required'   => array( 'success' ),
+            'properties' => array(
+                'success' => array( 'type' => 'boolean' ),
+            ),
+        );
+    }
+
+    /**
+     * Whether the ability only reads data, without modifying anything.
+     *
+     * @return bool
+     */
+    public function is_readonly(): bool {
+        return false;
+    }
+
+    /**
+     * Whether the ability may perform destructive updates (e.g. delete data).
+     *
+     * Only meaningful for abilities that are not read-only.
+     *
+     * @return bool
+     */
+    public function is_destructive(): bool {
+        return false;
+    }
+
+    /**
+     * Whether calling the ability repeatedly with the same input has no additional effect.
+     *
+     * @return bool
+     */
+    public function is_idempotent(): bool {
+        return true;
+    }
+
+    /**
+     * Execute the ability.
+     *
+     * @param array<string, mixed> $input Input arguments matching `input_schema`.
+     *
+     * @return array{success: bool} Payload matching `output_schema`.
+     */
+    public function execute( array $input ): array {
+        $settings = $this->get_settings();
+
+        $settings['pressidiumOptions']['gcm'] = array_merge(
+            $settings['pressidiumOptions']['gcm'] ?? array(),
+            $input
+        );
+
+        return array( 'success' => $this->save_settings( $settings ) );
+    }
+
+}
