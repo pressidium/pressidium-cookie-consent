@@ -64,7 +64,7 @@ function AboutTab() {
       technology: 'https://pressidium.com/technology/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
       dashboard: 'https://pressidium.com/dashboard/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
       features: 'https://pressidium.com/features/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
-      trial: 'https://pressidium.com/free-trial/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
+      plans: 'https://pressidium.com/wordpress-hosting-plans/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
     },
   };
 
@@ -487,15 +487,29 @@ function AboutTab() {
             </FlexItem>
             <FlexItem>
               <a
-                href={urls.pressidium.trial}
+                href={urls.pressidium.plans}
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                <img
-                  src={promo}
-                  alt={__('Pressidium. Enjoy 14-days of superior WordPress hosting for free! Learn more.', 'pressidium-cookie-consent')}
-                  style={{ width: '100%', maxWidth: '930px', marginTop: '1em' }}
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet={`${promo.webp} 1x, ${promo.webp_2x} 2x`}
+                  />
+                  <img
+                    src={promo.png}
+                    srcSet={`${promo.png} 1x, ${promo.png_2x} 2x`}
+                    width={1468}
+                    height={284}
+                    alt={__('Pressidium. Enjoy 14-days of superior WordPress hosting for free! Learn more.', 'pressidium-cookie-consent')}
+                    style={{
+                      width: '100%',
+                      maxWidth: '1468px',
+                      height: 'auto',
+                      marginTop: '1em',
+                    }}
+                  />
+                </picture>
               </a>
             </FlexItem>
           </Flex>

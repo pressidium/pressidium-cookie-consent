@@ -175,7 +175,12 @@ class Settings_Page extends Page implements Actions, Filters {
                         'tag'     => esc_url( PLUGIN_URL . 'assets/images/gtm-tag.png' ),
                         'config'  => esc_url( PLUGIN_URL . 'assets/images/gtm-config.png' ),
                     ),
-                    'promo'              => esc_url( PLUGIN_URL . 'assets/images/promo.png' ),
+                    'promo'              => array(
+                        'png'     => esc_url( PLUGIN_URL . 'assets/images/promo.png' ),
+                        'png_2x'  => esc_url( PLUGIN_URL . 'assets/images/promo@2x.png' ),
+                        'webp'    => esc_url( PLUGIN_URL . 'assets/images/promo.webp' ),
+                        'webp_2x' => esc_url( PLUGIN_URL . 'assets/images/promo@2x.webp' ),
+                    ),
                     'performance_banner' => esc_url( PLUGIN_URL . 'assets/images/performance-banner.png' ),
                 ),
                 'urls'   => array(
