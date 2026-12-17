@@ -75,7 +75,7 @@ function SettingsPanel() {
     docs: 'https://github.com/pressidium/pressidium-cookie-consent/wiki',
     review: 'https://wordpress.org/support/plugin/pressidium-cookie-consent/reviews/#new-post',
     github: 'https://github.com/pressidium/pressidium-cookie-consent/blob/master/CONTRIBUTING.md',
-    pressidium: 'https://pressidium.com/free-trial/?utm_source=pccplugin&utm_medium=metabox&utm_campaign=wpplugins',
+    pressidium: 'https://pressidium.com/wordpress-hosting-plans/?utm_source=pccplugin&utm_medium=metabox&utm_campaign=wpplugins',
     performancePlugin: 'https://pressidium.com/open-source/performance-plugin/?utm_source=pccplugin&utm_medium=metabox&utm_campaign=wpplugins',
   };
 
@@ -984,7 +984,7 @@ function SettingsPanel() {
                   </PanelRow>
                   <PanelRow>
                     <span style={{ fontWeight: 600 }}>
-                      {__('Enjoy 14-days of superior hosting for free!', 'pressidium-cookie-consent')}
+                      {__('Try Pressidium now and take your WordPress site to the next level', 'pressidium-cookie-consent')}
                     </span>
                   </PanelRow>
                   <PanelRow>
@@ -994,7 +994,7 @@ function SettingsPanel() {
                       target="_blank"
                       variant="secondary"
                     >
-                      {__('Start your Free Trial', 'pressidium-cookie-consent')}
+                      {__('START NOW RISK FREE', 'pressidium-cookie-consent')}
                     </Button>
                   </PanelRow>
                 </PanelBody>
