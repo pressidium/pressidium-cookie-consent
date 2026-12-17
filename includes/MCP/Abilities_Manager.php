@@ -53,6 +53,15 @@ final class Abilities_Manager implements Actions {
     }
 
     /**
+     * Return the registered abilities.
+     *
+     * @return Ability[]
+     */
+    public function get_abilities(): array {
+        return $this->abilities;
+    }
+
+    /**
      * Return the list of registered ability IDs.
      *
      * Used by `MCP_Server` to declare which abilities the MCP server exposes.

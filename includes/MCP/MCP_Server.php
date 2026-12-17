@@ -9,6 +9,7 @@
 namespace Pressidium\WP\CookieConsent\MCP;
 
 use Pressidium\WP\CookieConsent\Hooks\Actions;
+use Pressidium\WP\CookieConsent\Hooks\Filters;
 use Pressidium\WP\CookieConsent\Logging\Logger;
 
 use Pressidium\WP\CookieConsent\Dependencies\WP\MCP\Core\McpAdapter;
@@ -35,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 2.0.0
  */
-final class MCP_Server implements Actions {
+final class MCP_Server implements Actions, Filters {
 
     /**
      * @var string Unique server id.
@@ -87,6 +88,8 @@ final class MCP_Server implements Actions {
     public function __construct( Abilities_Manager $abilities_manager, Logger $logger ) {
         $this->abilities_manager = $abilities_manager;
         $this->logger            = $logger;
+
+        MCP_Error_Handler::set_logger( $logger );
     }
 
     /**
@@ -170,6 +173,54 @@ final class MCP_Server implements Actions {
     }
 
     /**
+     * Return the name of the error handler class to pass to `create_server()`.
+     *
+     * We have to pass a class implementing the interface of the MCP adapter we use.
+     *
+     * @return string
+     */
+    private function get_error_handler_class_name(): string {
+        if ( $this->adapter_class === self::SHARED_ADAPTER_CLASS ) {
+            return Shared_MCP_Error_Handler::class;
+        }
+
+        return MCP_Error_Handler::class;
+    }
+
+    /**
+     * Whether the current user can execute the given ability.
+     *
+     * We check the permission without any input, since we don't have one
+     * yet when authenticating the request or listing the tools.
+     *
+     * @param Ability $ability Ability to check.
+     *
+     * @return bool
+     */
+    private function can_access_ability( Ability $ability ): bool {
+        return $ability->has_permission( array() ) === true;
+    }
+
+    /**
+     * Whether the current user can access the MCP server.
+     *
+     * Passed as the transport permission callback, so users that cannot
+     * execute any of our abilities are denied access to the server.
+     *
+     * @return bool
+     */
+    public function can_access_server(): bool {
+        foreach ( $this->abilities_manager->get_abilities() as $ability ) {
+            if ( $this->can_access_ability( $ability ) ) {
+                // The user can execute at least one ability, so they can access the server
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Register the server with the MCP adapter.
      *
      * Hooked to `mcp_adapter_init`, which other copies of the adapter fire too,
@@ -195,9 +246,12 @@ final class MCP_Server implements Actions {
                 __( 'Manage cookie banner settings, declared cookies, and translations.', 'pressidium-cookie-consent' ),
                 defined( 'Pressidium\\WP\\CookieConsent\\VERSION' ) ? \Pressidium\WP\CookieConsent\VERSION : '0.0.0',
                 array( $this->get_adapter_class_name( 'Transport\\HttpTransport' ) ),
-                $this->get_adapter_class_name( 'Infrastructure\\ErrorHandling\\ErrorLogMcpErrorHandler' ),
+                $this->get_error_handler_class_name(),
                 null,
-                $this->abilities_manager->get_ability_ids() // abilities to expose as tools
+                $this->abilities_manager->get_ability_ids(), // abilities to expose as tools
+                array(),
+                array(),
+                array( $this, 'can_access_server' )
             );
 
             $this->is_registered = ! ( $result instanceof WP_Error );
@@ -217,6 +271,63 @@ final class MCP_Server implements Actions {
     }
 
     /**
+     * Return the MCP tool name of the given ability.
+     *
+     * Uses the name sanitizer of the MCP adapter we use, so the names match
+     * the ones the adapter generated when registering the tools.
+     *
+     * @param Ability $ability Ability to get the tool name of.
+     *
+     * @return string|null Tool name, or `null` if the adapter could not generate one.
+     */
+    private function get_tool_name( Ability $ability ): ?string {
+        $sanitizer_class = $this->get_adapter_class_name( 'Domain\\Utils\\McpNameSanitizer' );
+        $tool_name       = $sanitizer_class::sanitize_name( $ability->get_id() );
+
+        return is_string( $tool_name ) ? $tool_name : null;
+    }
+
+    /**
+     * Hide the tools the current user cannot execute from our server's tools list.
+     *
+     * Hooked to `mcp_adapter_tools_list`, which every MCP server (and every copy of the adapter)
+     * applies, so the parameters are intentionally not type-hinted.
+     *
+     * @param mixed $tools  Tool DTOs to list.
+     * @param mixed $server MCP server the tools belong to.
+     *
+     * @return mixed
+     */
+    public function filter_tools_list( $tools, $server ) {
+        $is_our_server = is_object( $server )
+            && method_exists( $server, 'get_server_id' )
+            && $server->get_server_id() === self::SERVER_ID;
+
+        if ( ! $is_our_server || ! is_array( $tools ) ) {
+            return $tools;
+        }
+
+        $accessible_tool_names = array();
+
+        foreach ( $this->abilities_manager->get_abilities() as $ability ) {
+            if ( $this->can_access_ability( $ability ) ) {
+                $accessible_tool_names[] = $this->get_tool_name( $ability );
+            }
+        }
+
+        return array_values(
+            array_filter(
+                $tools,
+                function ( $tool ) use ( $accessible_tool_names ) {
+                    return is_object( $tool )
+                        && method_exists( $tool, 'getName' )
+                        && in_array( $tool->getName(), $accessible_tool_names, true );
+                }
+            )
+        );
+    }
+
+    /**
      * Return the actions to register.
      *
      * @return array<string, array{0: string, 1?: int, 2?: int}>
@@ -225,6 +336,17 @@ final class MCP_Server implements Actions {
         return array(
             'init'             => array( 'boot_adapter' ),
             'mcp_adapter_init' => array( 'register' ),
+        );
+    }
+
+    /**
+     * Return the filters to register.
+     *
+     * @return array<string, array{0: string, 1?: int, 2?: int}>
+     */
+    public function get_filters(): array {
+        return array(
+            'mcp_adapter_tools_list' => array( 'filter_tools_list', 10, 2 ),
         );
     }
 
