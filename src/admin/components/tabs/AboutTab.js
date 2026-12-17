@@ -43,6 +43,7 @@ function AboutTab() {
     robot: <>&#129302;</>,
     puzzlePiece: <>&#x1F9E9;</>,
     sparkles: <>&#10024;</>,
+    electricPlug: <>&#128268;</>,
     brick: <>&#x1F9F1;</>,
     keyboard: <>&#x2328;&#xFE0F;</>,
     door: <>&#x1F6AA;</>,
@@ -218,7 +219,16 @@ function AboutTab() {
                 {__('AI integration', 'pressidium-cookie-consent')}
               </StyledHeading>
               <p>
-                {__('Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini.', 'pressidium-cookie-consent')}
+                {__('Generate translations and cookie descriptions using any AI provider you’ve connected to your site.', 'pressidium-cookie-consent')}
+              </p>
+            </FlexItem>
+            <FlexItem>
+              <StyledHeading>
+                <Emoji symbol={emojis.electricPlug} style={{ marginRight: '0.3em' }} />
+                {__('MCP server', 'pressidium-cookie-consent')}
+              </StyledHeading>
+              <p>
+                {__('Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server.', 'pressidium-cookie-consent')}
               </p>
             </FlexItem>
             <FlexItem>

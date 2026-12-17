@@ -118,7 +118,11 @@ Integrate with Google Consent Mode (GCM) to adjust how Google tags behave based 
 
 ![AI screenshot](https://github.com/user-attachments/assets/f5771f7c-883b-4bcd-a440-e25889d3c751)
 
-Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini.
+Generate translations and cookie descriptions using any AI provider you’ve connected to your site.
+
+### 🔌 MCP server
+
+Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server.
 
 ### 🧱 Block for the WordPress Block Editor
 
