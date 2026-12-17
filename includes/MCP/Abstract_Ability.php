@@ -1,0 +1,90 @@
+<?php
+/**
+ * Abstract ability base class.
+ *
+ * @author Konstantinos Pappas <konpap@pressidium.com>
+ * @copyright 2026 Pressidium
+ */
+
+namespace Pressidium\WP\CookieConsent\MCP;
+
+use Pressidium\WP\CookieConsent\Logging\Logger;
+use Pressidium\WP\CookieConsent\Settings;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    die( 'Forbidden' );
+}
+
+/**
+ * Base implementation shared by all concrete abilities.
+ *
+ * @since 2.0.0
+ */
+abstract class Abstract_Ability implements Ability {
+
+    /**
+     * @var string Ability namespace, prepended to every ability id.
+     */
+    const NAMESPACE_PREFIX = 'pressidium-cookie-consent';
+
+    /**
+     * @var string Default category for cookie-consent abilities.
+     */
+    const CATEGORY = 'pressidium-cookie-consent';
+
+    /**
+     * @var Settings `Settings` facade over the plugin's options.
+     */
+    protected Settings $settings;
+
+    /**
+     * @var Logger `Logger` instance.
+     */
+    protected Logger $logger;
+
+    /**
+     * Abstract_Ability constructor.
+     *
+     * @param Settings $settings
+     * @param Logger   $logger
+     */
+    public function __construct( Settings $settings, Logger $logger ) {
+        $this->settings = $settings;
+        $this->logger   = $logger;
+    }
+
+    /**
+     * Whether the current user is allowed to execute this ability.
+     *
+     * By default, only users with the `manage_options` capability (i.e. administrators) may execute abilities.
+     * Subclasses may override this to relax (e.g. for read-only abilities) or tighten the check.
+     *
+     * @param array<string, mixed> $input Input arguments (unused by default).
+     *
+     * @return bool
+     */
+    public function has_permission( array $input ): bool {
+        return current_user_can( 'manage_options' );
+    }
+
+    /**
+     * Return the full settings blob.
+     *
+     * @return array<string, mixed>
+     */
+    protected function get_settings(): array {
+        return $this->settings->get();
+    }
+
+    /**
+     * Persist the given settings blob.
+     *
+     * @param array<string, mixed> $blob
+     *
+     * @return bool
+     */
+    protected function save_settings( array $blob ): bool {
+        return $this->settings->set( $blob );
+    }
+
+}
