@@ -1,6 +1,6 @@
 <?php
 /**
- * Upsert translation ability.
+ * Set translation ability.
  *
  * @author Konstantinos Pappas <konpap@pressidium.com>
  * @copyright 2026 Pressidium
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 2.0.0
  */
-final class Upsert_Translation_Ability extends Abstract_Ability {
+final class Set_Translation_Ability extends Abstract_Ability {
 
     /**
      * Ability ID (e.g. `pressidium-cookie-consent/list-cookies`).
@@ -27,7 +27,7 @@ final class Upsert_Translation_Ability extends Abstract_Ability {
      * @return string
      */
     public function get_id(): string {
-        return self::NAMESPACE_PREFIX . '/upsert-translation';
+        return self::NAMESPACE_PREFIX . '/set-translation';
     }
 
     /**
@@ -36,7 +36,7 @@ final class Upsert_Translation_Ability extends Abstract_Ability {
      * @return string
      */
     public function get_label(): string {
-        return __( 'Upsert translation', 'pressidium-cookie-consent' );
+        return __( 'Set translation', 'pressidium-cookie-consent' );
     }
 
     /**

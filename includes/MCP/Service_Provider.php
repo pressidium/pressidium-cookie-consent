@@ -29,12 +29,12 @@ use Pressidium\WP\CookieConsent\MCP\Abilities\List_Languages_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Remove_Blocked_Script_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Remove_Cookie_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Set_Category_Enabled_Ability;
+use Pressidium\WP\CookieConsent\MCP\Abilities\Set_Translation_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Update_Banner_Behavior_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Update_Blocked_Script_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Update_Colors_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Update_Cookie_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Update_Gcm_Ability;
-use Pressidium\WP\CookieConsent\MCP\Abilities\Upsert_Translation_Ability;
 
 if ( ! defined( 'ABSPATH' ) ) {
     die( 'Forbidden' );
@@ -94,7 +94,7 @@ final class Service_Provider extends AbstractServiceProvider {
         $manager->register( new Add_Blocked_Script_Ability( $settings, $logger ) );
         $manager->register( new Update_Blocked_Script_Ability( $settings, $logger ) );
         $manager->register( new Remove_Blocked_Script_Ability( $settings, $logger ) );
-        $manager->register( new Upsert_Translation_Ability( $settings, $logger ) );
+        $manager->register( new Set_Translation_Ability( $settings, $logger ) );
         $manager->register( new Delete_Consent_Records_Ability( $settings, $logger, $consents ) );
         $manager->register( new Generate_Cookie_Description_Ability( $settings, $logger, $ai_api ) );
 
