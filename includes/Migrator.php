@@ -8,6 +8,7 @@
 
 namespace Pressidium\WP\CookieConsent;
 
+use Pressidium\WP\CookieConsent\AI\AI_API;
 use Pressidium\WP\CookieConsent\Logging\File_Logger;
 
 use WP_Filesystem_Direct;
@@ -624,6 +625,16 @@ class Migrator {
 
         if ( isset( $old_opts['ai'] ) ) {
             $this->settings['pressidiumOptions']['ai'] = $old_opts['ai'];
+        }
+
+        /*
+         * Sites without a stored API key have never used AI, since the `.8.0
+         * migration set OpenAI as their provider regardless. Unset it, so
+         * they default to the WordPress native AI client when available.
+         */
+        if ( get_option( AI_API::API_KEY_OPTION_KEY ) === false ) {
+            $this->settings['pressidiumOptions']['ai']['provider'] = null;
+            $this->settings['pressidiumOptions']['ai']['model']    = null;
         }
 
         unset( $this->settings['pressidium_options'] );
