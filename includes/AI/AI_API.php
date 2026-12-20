@@ -117,18 +117,43 @@ final class AI_API implements Actions {
     }
 
     /**
+     * Return the AI provider to use.
+     *
+     * Falls back to OpenAI when the WordPress native AI client is not available,
+     * either because no provider is stored yet, or because the stored `wp` provider
+     * is no longer available (e.g. its connector was removed, or the site was
+     * downgraded to a WordPress version prior to 7.0). The stored provider is
+     * kept as is, so the site goes back to it once it becomes available again.
+     *
+     * @return string
+     */
+    private function get_selected_provider(): string {
+        $provider = $this->get_ai_setting( 'provider' );
+
+        if ( is_null( $provider ) ) {
+            // No provider stored yet, prefer the WordPress native AI client when available
+            return AI_Factory::is_wp_native_available() ? 'wp' : 'openai';
+        }
+
+        if ( $provider === 'wp' && ! AI_Factory::is_wp_native_available() ) {
+            // Fall back to OpenAI since the WordPress native AI client is not available
+            return 'openai';
+        }
+
+        return $provider;
+    }
+
+    /**
      * Initialize the AI instance.
      *
      * @return AI|WP_Error AI instance, or a `WP_Error` describing why it could not be initialized.
      */
     private function init_ai() {
         try {
-            $ai_provider = $this->get_ai_setting( 'provider' );
+            $ai_provider = $this->get_selected_provider();
 
-            if ( is_null( $ai_provider ) ) {
-                // No provider stored yet: prefer the WordPress native client when available,
-                // otherwise fall back to the legacy default (OpenAI).
-                $ai_provider = AI_Factory::is_wp_native_available() ? 'wp' : 'openai';
+            if ( $ai_provider !== 'wp' && $this->get_ai_setting( 'provider' ) === 'wp' ) {
+                $this->logger->warning( 'WordPress native AI client is not available, falling back to OpenAI' );
             }
 
             $provider_to_type_map = array(
@@ -339,7 +364,7 @@ final class AI_API implements Actions {
         $response = array( 'success' => false );
 
         try {
-            $provider = $this->get_ai_setting( 'provider' );
+            $provider = $this->get_selected_provider();
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
             return rest_ensure_response( $response );
