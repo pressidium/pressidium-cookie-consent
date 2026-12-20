@@ -74,7 +74,7 @@ One-click PHP proxy to quickly route traffic to Google tag gateway for advertise
 
 = ✨ AI integration =
 
-Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini.
+Generate translations and cookie descriptions with the native AI client of WordPress 7.x, using any AI provider you’ve connected to your site (Settings → Connectors).
 
 = 🧱 Block for the WordPress Block Editor =
 
@@ -202,6 +202,7 @@ If you have spotted any bugs, or would like to request additional features from 
 * Add Settings and Docs action links to the Plugins page
 * Add settings for customizing consent modal footer links
 * Add a toggle for the consent modal close icon
+* Add support for the native WordPress AI client (WordPress 7.0+), configured under Settings → Connectors
 * Make the settings page footer sticky
 * Fix excessive requests being sent to `POST /pressidium-cookie-consent/v1/consent` on every page load
 * Fix disabled Google tag gateway proxy routes falling through to the normal WordPress request lifecycle
