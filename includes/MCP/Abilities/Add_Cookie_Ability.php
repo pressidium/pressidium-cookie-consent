@@ -68,9 +68,9 @@ final class Add_Cookie_Ability extends Abstract_Ability {
                     'enum' => array( 'necessary', 'analytics', 'targeting', 'preferences' ),
                 ),
                 'cookie'   => array(
-                    'type'       => 'object',
-                    'required'   => array( 'name', 'domain', 'expiration', 'path', 'description', 'isRegex' ),
-                    'properties' => array(
+                    'type'                 => 'object',
+                    'required'             => array( 'name', 'domain', 'expiration', 'path', 'description', 'isRegex' ),
+                    'properties'           => array(
                         'name'        => array( 'type' => 'string' ),
                         'domain'      => array( 'type' => 'string' ),
                         'expiration'  => array( 'type' => 'string' ),
@@ -78,6 +78,7 @@ final class Add_Cookie_Ability extends Abstract_Ability {
                         'description' => array( 'type' => 'string' ),
                         'isRegex'     => array( 'type' => 'boolean' ),
                     ),
+                    'additionalProperties' => false,
                 ),
             ),
             'additionalProperties' => false,
