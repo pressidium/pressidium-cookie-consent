@@ -104,12 +104,15 @@ abstract class Abstract_Ability implements Ability {
     /**
      * Persist the given settings blob.
      *
+     * Goes through `Settings::update()`, like the settings page does, so editing
+     * the cookie tables bumps the revision and visitors are asked to consent again.
+     *
      * @param array<string, mixed> $blob
      *
      * @return bool
      */
     protected function save_settings( array $blob ): bool {
-        return $this->settings->set( $blob );
+        return ! is_null( $this->settings->update( $blob ) );
     }
 
 }

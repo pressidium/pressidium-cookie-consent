@@ -26,8 +26,6 @@ use WP_Error;
 
 use Exception;
 
-use const Pressidium\WP\CookieConsent\VERSION;
-
 if ( ! defined( 'ABSPATH' ) ) {
     die( 'Forbidden' );
 }
@@ -885,69 +883,6 @@ class Settings_API implements Actions {
     }
 
     /**
-     * Return whether the cookie tables have changed.
-     *
-     * @param array $prev_settings Previous settings.
-     * @param array $new_settings  New settings.
-     *
-     * @return bool
-     */
-    private function are_cookie_tables_changed( array $prev_settings, array $new_settings ): bool {
-        if ( empty( $prev_settings ) ) {
-            return true;
-        }
-
-        $prev_cookie_table = $prev_settings['pressidiumOptions']['cookieTable'];
-        $new_cookie_table = $new_settings['pressidiumOptions']['cookieTable'];
-
-        $cookie_categories = array( 'necessary', 'analytics', 'targeting', 'preferences' );
-
-        foreach ( $cookie_categories as $category ) {
-            if ( $prev_cookie_table[ $category ] != $new_cookie_table[ $category ] ) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * Return the revision to set in the settings.
-     *
-     * @param array $new_settings New settings.
-     *
-     * @return int
-     */
-    private function maybe_increment_revision( array $new_settings ): int {
-        $prev_settings = Emoji::decode_array( $this->settings->get() );
-        $revision      = $prev_settings['revision'] ?? 1;
-
-        if ( $this->are_cookie_tables_changed( $prev_settings, $new_settings ) ) {
-            $revision += 1;
-        }
-
-        return $revision;
-    }
-
-    /**
-     * Flush rewrite rules if Google Tag Gateway proxy setting changed.
-     *
-     * @param array $new_settings New settings.
-     *
-     * @return void
-     */
-    private function maybe_flush_rewrite_rules( array $new_settings ): void {
-        $prev_settings = Emoji::decode_array( $this->settings->get() );
-
-        $prev_tag_gateway_proxy_enabled = $prev_settings['pressidiumOptions']['googleTagGateway']['proxyEnabled'] ?? false;
-        $new_tag_gateway_proxy_enabled  = $new_settings['pressidiumOptions']['googleTagGateway']['proxyEnabled'] ?? false;
-
-        if ( $prev_tag_gateway_proxy_enabled !== $new_tag_gateway_proxy_enabled ) {
-            flush_rewrite_rules();
-        }
-    }
-
-    /**
      * Migrate the given settings to the latest version, if necessary.
      *
      * @param array $settings Settings to migrate.
@@ -983,18 +918,11 @@ class Settings_API implements Actions {
             );
         }
 
-        $settings = $this->maybe_migrate( $settings );
-
-        $settings['revision'] = $this->maybe_increment_revision( $settings );
-        $settings['version']  = VERSION;
-
-        $this->maybe_flush_rewrite_rules( $settings );
-
-        $set_successfully = $this->settings->set( $settings );
+        $settings = $this->settings->update( $this->maybe_migrate( $settings ) );
 
         $response = array( 'success' => false );
 
-        if ( ! $set_successfully ) {
+        if ( is_null( $settings ) ) {
             $this->logger->error( 'Could not update settings on the database' );
 
             return rest_ensure_response( $response );
