@@ -139,6 +139,24 @@ final class Update_Blocked_Script_Ability extends Abstract_Ability {
         $settings        = $this->get_settings();
         $blocked_scripts = $settings['pressidiumOptions']['blockedScripts'] ?? array();
 
+        $new_src = $patch['src'] ?? $src;
+
+        if ( $new_src !== $src ) {
+            foreach ( $blocked_scripts as $existing ) {
+                if ( isset( $existing['src'] ) && $existing['src'] === $new_src ) {
+                    return new WP_Error(
+                        'blocked_script_already_exists',
+                        sprintf(
+                            /* translators: %s: script src */
+                            __( 'A blocked-script entry with src "%s" already exists. Use a different src, or update that entry instead.', 'pressidium-cookie-consent' ),
+                            $new_src
+                        ),
+                        array( 'status' => 409 ) // 409 Conflict
+                    );
+                }
+            }
+        }
+
         $found = false;
         foreach ( $blocked_scripts as $index => $existing ) {
             if ( isset( $existing['src'] ) && $existing['src'] === $src ) {

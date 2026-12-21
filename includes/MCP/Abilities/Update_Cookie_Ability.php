@@ -144,6 +144,25 @@ final class Update_Cookie_Ability extends Abstract_Ability {
         $settings = $this->get_settings();
         $cookies  = $settings['pressidiumOptions']['cookieTable'][ $category ] ?? array();
 
+        $new_name = $patch['name'] ?? $name;
+
+        if ( $new_name !== $name ) {
+            foreach ( $cookies as $existing ) {
+                if ( isset( $existing['name'] ) && $existing['name'] === $new_name ) {
+                    return new WP_Error(
+                        'cookie_already_exists',
+                        sprintf(
+                            /* translators: 1: cookie name, 2: category */
+                            __( 'A cookie named "%1$s" already exists in category "%2$s". Use a different name, or update that cookie instead.', 'pressidium-cookie-consent' ),
+                            $new_name,
+                            $category
+                        ),
+                        array( 'status' => 409 ) // 409 Conflict
+                    );
+                }
+            }
+        }
+
         $found = false;
         foreach ( $cookies as $index => $existing ) {
             if ( isset( $existing['name'] ) && $existing['name'] === $name ) {
