@@ -8,6 +8,7 @@
 
 namespace Pressidium\WP\CookieConsent\MCP\Abilities;
 
+use Pressidium\WP\CookieConsent\Admin\Settings\Settings_API;
 use Pressidium\WP\CookieConsent\MCP\Abstract_Ability;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -59,8 +60,9 @@ final class Set_Translation_Ability extends Abstract_Ability {
             'required'             => array( 'lang', 'translation' ),
             'properties'           => array(
                 'lang'        => array(
-                    'type'      => 'string',
-                    'minLength' => 2,
+                    'type'        => 'string',
+                    'pattern'     => Settings_API::LANGUAGE_CODE_PATTERN,
+                    'description' => 'Language code (e.g. "en", "fr", "pt-BR").',
                 ),
                 'translation' => array(
                     'type'       => 'object',
