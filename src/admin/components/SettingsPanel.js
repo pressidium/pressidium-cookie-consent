@@ -735,6 +735,12 @@ function SettingsPanel() {
                   Component: TranslationsTab,
                 },
                 {
+                  name: 'mcp',
+                  title: __('MCP', 'pressidium-cookie-consent'),
+                  className: 'tab-mcp',
+                  Component: MCPTab,
+                },
+                {
                   name: 'modals',
                   title: __('Modals', 'pressidium-cookie-consent'),
                   className: 'tab-modals',
@@ -769,12 +775,6 @@ function SettingsPanel() {
                   title: __('Consent Records', 'pressidium-cookie-consent'),
                   className: 'tab-consent-records',
                   Component: ConsentRecordsTab,
-                },
-                {
-                  name: 'mcp',
-                  title: __('MCP', 'pressidium-cookie-consent'),
-                  className: 'tab-mcp',
-                  Component: MCPTab,
                 },
                 {
                   name: 'logs',
