@@ -146,17 +146,23 @@ function TranslationsTab(props) {
       try {
         const translatedObject = JSON.parse(response.translation);
 
-        // eslint-disable-next-line max-len
-        translatedObject.settings_modal.blocks = translatedObject.settings_modal.blocks.map((block, index) => {
-          if (Object.hasOwn(originalStrings.settings_modal.blocks[index], 'toggle')) {
-            return {
-              ...block,
-              toggle: originalStrings.settings_modal.blocks[index].toggle,
-            };
-          }
+        const originalSections = originalStrings.preferencesModal.sections;
+        const translatedSections = translatedObject.preferencesModal.sections;
 
-          return block;
-        });
+        if (!Array.isArray(translatedSections)
+          || translatedSections.length !== originalSections.length) {
+          throw new Error('Translated sections do not match the original ones');
+        }
+
+        /*
+         * Only the title and description of each section are translated, so we
+         * keep the rest of its properties (e.g. `linkedCategory`) from the original
+         */
+        translatedObject.preferencesModal.sections = originalSections.map((section, index) => ({
+          ...section,
+          title: translatedSections[index].title,
+          description: translatedSections[index].description,
+        }));
 
         dispatch({
           type: ActionTypes.UPDATE_ENTIRE_LANGUAGE,

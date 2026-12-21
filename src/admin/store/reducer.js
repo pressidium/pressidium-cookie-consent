@@ -554,13 +554,27 @@ function settingsReducer(state, action) {
       };
 
     case ActionTypes.UPDATE_ENTIRE_LANGUAGE:
+      /*
+       * Merge each modal separately, so any strings missing from
+       * the given translation (e.g. footer links) are kept as they are
+       */
       return {
         ...state,
         language: {
           ...state.language,
-          [action.payload.language]: {
-            ...state.language[action.payload.language],
-            ...action.payload.translation,
+          translations: {
+            ...state.language.translations,
+            [action.payload.language]: {
+              ...state.language.translations[action.payload.language],
+              consentModal: {
+                ...state.language.translations[action.payload.language].consentModal,
+                ...action.payload.translation.consentModal,
+              },
+              preferencesModal: {
+                ...state.language.translations[action.payload.language].preferencesModal,
+                ...action.payload.translation.preferencesModal,
+              },
+            },
           },
         },
       };
