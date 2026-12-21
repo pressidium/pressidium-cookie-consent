@@ -25,6 +25,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Update_Colors_Ability extends Abstract_Ability {
 
     /**
+     * @var string Pattern matching hex (e.g. `#fff`, `#3859d0`), `rgb()`/`rgba()`, and `hsl()`/`hsla()` colors.
+     *
+     * Colors are printed in a `<style>` block, so this also prevents CSS injection.
+     */
+    const COLOR_PATTERN = '^(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|hsl)a?\([0-9.,%/ ]+\))$';
+
+    /**
      * Ability ID (e.g. `pressidium-cookie-consent/list-cookies`).
      *
      * @return string
@@ -48,7 +55,7 @@ final class Update_Colors_Ability extends Abstract_Ability {
      * @return string
      */
     public function get_description(): string {
-        return __( 'Update the banner color palette. Each key is a CSS variable name (e.g. "bg", "primary-color", "btn-primary-bg"); values are CSS color strings.', 'pressidium-cookie-consent' );
+        return __( 'Update the banner color palette. Each key is a CSS variable name (e.g. "bg", "primary-color", "btn-primary-bg"); values are hex (e.g. "#3859d0"), rgb()/rgba(), or hsl()/hsla() colors.', 'pressidium-cookie-consent' );
     }
 
     /**
@@ -57,36 +64,41 @@ final class Update_Colors_Ability extends Abstract_Ability {
      * @return array<string, mixed>
      */
     public function get_input_schema(): array {
+        $color = array(
+            'type'    => 'string',
+            'pattern' => self::COLOR_PATTERN,
+        );
+
         return array(
             'type'                 => 'object',
             'properties'           => array(
-                'bg'                             => array( 'type' => 'string' ),
-                'primary-color'                  => array( 'type' => 'string' ),
-                'btn-primary-bg'                 => array( 'type' => 'string' ),
-                'btn-primary-color'              => array( 'type' => 'string' ),
-                'btn-primary-hover-bg'           => array( 'type' => 'string' ),
-                'btn-primary-hover-color'        => array( 'type' => 'string' ),
-                'btn-secondary-bg'               => array( 'type' => 'string' ),
-                'btn-secondary-color'            => array( 'type' => 'string' ),
-                'btn-secondary-hover-bg'         => array( 'type' => 'string' ),
-                'btn-secondary-hover-color'      => array( 'type' => 'string' ),
-                'toggle-off-bg'                  => array( 'type' => 'string' ),
-                'toggle-on-knob-bg'              => array( 'type' => 'string' ),
-                'toggle-readonly-bg'             => array( 'type' => 'string' ),
-                'toggle-knob-bg'                 => array( 'type' => 'string' ),
-                'toggle-knob-icon-color'         => array( 'type' => 'string' ),
-                'cookie-category-block-bg'       => array( 'type' => 'string' ),
-                'cookie-category-block-hover-bg' => array( 'type' => 'string' ),
-                'separator-border-color'         => array( 'type' => 'string' ),
-                'block-text'                     => array( 'type' => 'string' ),
-                'cookie-table-border'            => array( 'type' => 'string' ),
-                'overlay-bg'                     => array( 'type' => 'string' ),
-                'webkit-scrollbar-bg'            => array( 'type' => 'string' ),
-                'webkit-scrollbar-bg-hover'      => array( 'type' => 'string' ),
-                'btn-floating-bg'                => array( 'type' => 'string' ),
-                'btn-floating-icon'              => array( 'type' => 'string' ),
-                'btn-floating-hover-bg'          => array( 'type' => 'string' ),
-                'btn-floating-hover-icon'        => array( 'type' => 'string' ),
+                'bg'                             => $color,
+                'primary-color'                  => $color,
+                'btn-primary-bg'                 => $color,
+                'btn-primary-color'              => $color,
+                'btn-primary-hover-bg'           => $color,
+                'btn-primary-hover-color'        => $color,
+                'btn-secondary-bg'               => $color,
+                'btn-secondary-color'            => $color,
+                'btn-secondary-hover-bg'         => $color,
+                'btn-secondary-hover-color'      => $color,
+                'toggle-off-bg'                  => $color,
+                'toggle-on-knob-bg'              => $color,
+                'toggle-readonly-bg'             => $color,
+                'toggle-knob-bg'                 => $color,
+                'toggle-knob-icon-color'         => $color,
+                'cookie-category-block-bg'       => $color,
+                'cookie-category-block-hover-bg' => $color,
+                'separator-border-color'         => $color,
+                'block-text'                     => $color,
+                'cookie-table-border'            => $color,
+                'overlay-bg'                     => $color,
+                'webkit-scrollbar-bg'            => $color,
+                'webkit-scrollbar-bg-hover'      => $color,
+                'btn-floating-bg'                => $color,
+                'btn-floating-icon'              => $color,
+                'btn-floating-hover-bg'          => $color,
+                'btn-floating-hover-icon'        => $color,
             ),
             'additionalProperties' => false,
         );
