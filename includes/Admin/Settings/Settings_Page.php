@@ -153,7 +153,7 @@ class Settings_Page extends Page implements Actions, Filters {
     /**
      * Return details about the MCP server and the MCP Adapter plugin it depends on.
      *
-     * @return array<string, ?string>
+     * @return array<string, mixed>
      */
     private function get_mcp_details(): array {
         $plugin_file = 'mcp-adapter/mcp-adapter.php';
@@ -174,23 +174,32 @@ class Settings_Page extends Page implements Actions, Filters {
         $activate_url = null;
 
         if ( $status === 'inactive' && current_user_can( 'activate_plugins' ) ) {
-            $activate_url = wp_nonce_url(
-                add_query_arg(
-                    array(
-                        'action' => 'activate',
-                        'plugin' => rawurlencode( $plugin_file ),
-                    ),
-                    self_admin_url( 'plugins.php' )
+            /*
+             * We don't use `wp_nonce_url()`, since it escapes `&` as `&amp;`, and
+             * since this URL is passed to JavaScript, where `&amp;` remains as is,
+             * the nonce would not reach `plugins.php`
+             */
+            $activate_url = add_query_arg(
+                array(
+                    'action'   => 'activate',
+                    'plugin'   => rawurlencode( $plugin_file ),
+                    '_wpnonce' => wp_create_nonce( 'activate-plugin_' . $plugin_file ),
                 ),
-                'activate-plugin_' . $plugin_file
+                self_admin_url( 'plugins.php' )
             );
         }
 
+        $current_user = wp_get_current_user();
+
         return array(
-            'status'       => $status,
-            'install_url'  => $install_url,
-            'activate_url' => $activate_url,
-            'endpoint'     => rest_url( MCP_Server::REST_NAMESPACE . '/' . MCP_Server::REST_ROUTE ),
+            'status'                  => $status,
+            'install_url'             => $install_url,
+            'activate_url'            => $activate_url,
+            'endpoint'                => rest_url( MCP_Server::REST_NAMESPACE . '/' . MCP_Server::REST_ROUTE ),
+            'username'                => $current_user->user_login,
+            // Application passwords require HTTPS (or a local environment), and may be disabled by other plugins
+            'app_passwords_available' => wp_is_application_passwords_available_for_user( $current_user ),
+            'app_passwords_url'       => self_admin_url( 'profile.php#application-passwords-section' ),
         );
     }
 

@@ -803,6 +803,9 @@ function SettingsPanel() {
                     openAIConfigModal,
                     appendNotice,
                   },
+                  mcp: {
+                    appendNotice,
+                  },
                   'consent-records': {
                     isExportingCsv,
                     exportConsentRecords,

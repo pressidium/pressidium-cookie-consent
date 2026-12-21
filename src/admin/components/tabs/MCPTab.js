@@ -11,8 +11,11 @@ import {
 import { __ } from '@wordpress/i18n';
 
 import Badge from '../Badge';
+import MCPApplicationPassword from '../MCPApplicationPassword';
 
-function MCPTab() {
+function MCPTab(props) {
+  const { appendNotice } = props;
+
   const { mcp } = pressidiumCCAdminDetails;
 
   /**
@@ -99,6 +102,11 @@ function MCPTab() {
             </Flex>
           </PanelRow>
         ) : null}
+        {mcp.status === 'active' ? (
+          <PanelRow>
+            <MCPApplicationPassword appendNotice={appendNotice} />
+          </PanelRow>
+        ) : null}
         <PanelRow>
           <Flex direction="column" gap={0}>
             {mcp.status !== 'active' ? (
@@ -113,6 +121,13 @@ function MCPTab() {
                 {__('How to connect your AI agent', 'pressidium-cookie-consent')}
               </ExternalLink>
             </FlexItem>
+            {mcp.status === 'active' ? (
+              <FlexItem>
+                <ExternalLink href="https://developer.wordpress.org/advanced-administration/security/application-passwords/">
+                  {__('Learn more about Application Passwords in WordPress', 'pressidium-cookie-consent')}
+                </ExternalLink>
+              </FlexItem>
+            ) : null}
           </Flex>
         </PanelRow>
       </PanelBody>
