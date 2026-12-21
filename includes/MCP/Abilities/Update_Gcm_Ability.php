@@ -58,7 +58,11 @@ final class Update_Gcm_Ability extends Abstract_Ability {
             'type'                 => 'object',
             'properties'           => array(
                 'enabled'          => array( 'type' => 'boolean' ),
-                'implementation'   => array( 'type' => 'string' ),
+                'implementation'   => array(
+                    'type'        => 'string',
+                    'enum'        => array( 'gtag', 'gtm' ),
+                    'description' => 'Either "gtag" (Google tag) or "gtm" (Google Tag Manager). Ads data redaction, URL passthrough, and regions only apply to "gtag".',
+                ),
                 'adsDataRedaction' => array( 'type' => 'boolean' ),
                 'urlPassthrough'   => array( 'type' => 'boolean' ),
                 'regions'          => array(
