@@ -8,6 +8,7 @@
 
 namespace Pressidium\WP\CookieConsent\Admin\Settings;
 
+use Pressidium\WP\CookieConsent\AI\AI_Factory;
 use Pressidium\WP\CookieConsent\Hooks\Actions;
 use Pressidium\WP\CookieConsent\Hooks\Filters;
 use Pressidium\WP\CookieConsent\Admin\Page;
@@ -276,6 +277,10 @@ class Settings_Page extends Page implements Actions, Filters {
                     'translate_all_route'      => 'pressidium-cookie-consent/v1/ai/translate-all',
                     'cookie_description_route' => 'pressidium-cookie-consent/v1/ai/cookie-description',
                     'nonce'                    => wp_create_nonce( 'pressidium_cookie_consent_rest' ),
+                ),
+                'ai_features' => array(
+                    'wp_native_available' => AI_Factory::is_wp_native_available(),
+                    'wp_connectors_url'   => admin_url( 'options-connectors.php' ),
                 ),
             )
         );

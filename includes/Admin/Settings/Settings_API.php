@@ -918,7 +918,26 @@ class Settings_API implements Actions {
             );
         }
 
-        $settings = $this->settings->update( $this->maybe_migrate( $settings ) );
+        $settings = $this->maybe_migrate( $settings );
+
+        /*
+         * AI provider/model/credentials are managed exclusively via the
+         * dedicated `/ai/*` REST endpoints, not the main settings form.
+         * Preserve whatever is currently stored so the form save does not
+         * clobber values that were just set via the AI configuration modal.
+         */
+        $existing_settings = $this->settings->get();
+        $existing_ai       = $existing_settings['pressidiumOptions']['ai'] ?? null;
+
+        if ( ! is_null( $existing_ai ) ) {
+            if ( ! isset( $settings['pressidiumOptions'] ) || ! is_array( $settings['pressidiumOptions'] ) ) {
+                $settings['pressidiumOptions'] = array();
+            }
+
+            $settings['pressidiumOptions']['ai'] = $existing_ai;
+        }
+
+        $settings = $this->settings->update( $settings );
 
         $response = array( 'success' => false );
 
