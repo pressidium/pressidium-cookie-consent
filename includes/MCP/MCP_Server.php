@@ -140,7 +140,7 @@ final class MCP_Server implements Actions, Filters {
     /**
      * Register the server with the MCP adapter.
      *
-     * Hooked to `mcp_adapter_init`. The parameter is intentially not
+     * Hooked to `mcp_adapter_init`. The parameter is intentionally not
      * type-hinted, since the MCP adapter is an optional dependency.
      *
      * @param mixed $adapter The MCP adapter singleton that fired the action.
