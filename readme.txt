@@ -4,7 +4,7 @@ Plugin URI: https://pressidium.com/open-source/cookie-consent-plugin/
 Contributors: pressidium, overengineer
 Tags: cookie, consent, gdpr, ccpa, cookies
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable Tag: 2.0.0
 License: GPLv2 or later
@@ -184,7 +184,7 @@ If you have spotted any bugs, or would like to request additional features from 
 3. Cookie tables
 4. Translations
 5. Modals
-6. Settings modal
+6. Preferences modal
 7. Floating button
 8. Google Consent Mode
 9. Google Tag Manager template
@@ -194,7 +194,7 @@ If you have spotted any bugs, or would like to request additional features from 
 
 == Changelog ==
 
-= 2.0.0: Dec 17, 2026 =
+= 2.0.0: Dec 22, 2026 =
 
 * Migrate the vanilla-cookieconsent library to v3
 * Expose vanilla-cookieconsent v3 configuration options in the admin UI
