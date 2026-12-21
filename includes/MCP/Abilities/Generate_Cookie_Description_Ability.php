@@ -14,7 +14,8 @@ use Pressidium\WP\CookieConsent\MCP\Abstract_Ability;
 use Pressidium\WP\CookieConsent\Settings;
 
 use WP_Error;
-use WP_REST_Request;
+
+use Exception;
 
 if ( ! defined( 'ABSPATH' ) ) {
     die( 'Forbidden' );
@@ -23,9 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Generate an AI-authored description for a cookie name.
  *
- * Delegates to the existing `AI_API::generate_cookie_description()` REST
- * callback by synthesizing a `WP_REST_Request` with a valid nonce. This
- * preserves `AI_API` as-is.
+ * Delegates to `AI_API::describe_cookie()`, which the
+ * `ai/generate-cookie-description` REST endpoint uses as well.
  *
  * @since 2.0.0
  */
@@ -150,23 +150,26 @@ final class Generate_Cookie_Description_Ability extends Abstract_Ability {
     public function execute( array $input ) {
         $cookie_name = (string) ( $input['cookie_name'] ?? '' );
 
-        // TODO: Consider exposing a public method so we don't have to synthesize a `WP_REST_Request` here
+        try {
+            $description = $this->ai_api->describe_cookie( $cookie_name );
+        } catch ( Exception $exception ) {
+            $this->logger->log_exception( $exception );
 
-        $request = new WP_REST_Request();
-        $request->set_param( 'cookie_name', $cookie_name );
-        $request->set_param( 'nonce', wp_create_nonce( 'pressidium_cookie_consent_rest' ) );
-
-        $response = $this->ai_api->generate_cookie_description( $request );
-
-        if ( $response instanceof WP_Error ) {
-            return $response;
+            return new WP_Error(
+                'cookie_description_failed',
+                __( 'Could not generate a cookie description. Check the logs of the plugin for details.', 'pressidium-cookie-consent' ),
+                array( 'status' => 500 ) // 500 Internal Server Error
+            );
         }
 
-        $data = (array) $response->get_data();
+        if ( is_wp_error( $description ) ) {
+            // The AI could not be initialized (e.g. no provider is configured)
+            return $description;
+        }
 
         return array(
-            'success'     => (bool) ( $data['success'] ?? false ),
-            'description' => $data['description'] ?? null,
+            'success'     => true,
+            'description' => $description,
         );
     }
 
