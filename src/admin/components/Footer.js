@@ -27,6 +27,11 @@ const StyledFooter = styled.div`
   background-color: #fff;
   position: sticky;
   bottom: 0;
+  /*
+   * Stay above the positioned elements of the settings (e.g. the AI controls
+   * and their toolbars), so they don't overlap the footer when scrolling
+   */
+  z-index: 20;
   transition: box-shadow 0.2s ease;
   box-shadow: ${({ $hasShadow }) => ($hasShadow ? '0 -4px 8px rgba(0, 0, 0, 0.1)' : 'none')};
   /*
