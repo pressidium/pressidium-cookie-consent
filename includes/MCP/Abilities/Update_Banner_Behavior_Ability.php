@@ -66,13 +66,14 @@ final class Update_Banner_Behavior_Ability extends Abstract_Ability {
                 'hideFromBots'           => array( 'type' => 'boolean' ),
                 'reconsent'              => array( 'type' => 'boolean' ),
                 'cookie'                 => array(
-                    'type'       => 'object',
-                    'properties' => array(
+                    'type'                 => 'object',
+                    'properties'           => array(
                         'expiresAfterDays' => array( 'type' => 'integer' ),
                         'path'             => array( 'type' => 'string' ),
                         'domain'           => array( 'type' => 'string' ),
                         'name'             => array( 'type' => 'string' ),
                     ),
+                    'additionalProperties' => false,
                 ),
             ),
         );
