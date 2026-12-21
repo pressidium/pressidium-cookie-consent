@@ -50,6 +50,7 @@ import ConsentModeTab from './tabs/ConsentModeTab';
 import TagGatewayTab from './tabs/TagGatewayTab';
 import BlockedScriptsTab from './tabs/BlockedScriptsTab';
 import ConsentRecordsTab from './tabs/ConsentRecordsTab';
+import MCPTab from './tabs/MCPTab';
 import LogsTab from './tabs/LogsTab';
 import AboutTab from './tabs/AboutTab';
 
@@ -768,6 +769,12 @@ function SettingsPanel() {
                   title: __('Consent Records', 'pressidium-cookie-consent'),
                   className: 'tab-consent-records',
                   Component: ConsentRecordsTab,
+                },
+                {
+                  name: 'mcp',
+                  title: __('MCP', 'pressidium-cookie-consent'),
+                  className: 'tab-mcp',
+                  Component: MCPTab,
                 },
                 {
                   name: 'logs',
