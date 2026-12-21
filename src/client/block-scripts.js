@@ -91,7 +91,7 @@
       }
 
       node.setAttribute('type', 'text/plain');
-      node.setAttribute('data-cookiecategory', category);
+      node.setAttribute('data-category', category);
     }
   });
 
@@ -117,7 +117,7 @@
           }
 
           node.setAttribute('type', 'text/plain');
-          node.setAttribute('data-cookiecategory', category);
+          node.setAttribute('data-category', category);
 
           node.addEventListener('beforescriptexecute', beforeScriptExecute(node));
         }
@@ -151,7 +151,7 @@
       }
 
       element.setAttribute('type', 'text/plain');
-      element.setAttribute('data-cookiecategory', category);
+      element.setAttribute('data-category', category);
     }
 
     Object.defineProperties(element, {
@@ -171,7 +171,7 @@
             }
 
             element.setAttribute('type', 'text/plain');
-            element.setAttribute('data-cookiecategory', cat);
+            element.setAttribute('data-category', cat);
           }
         },
       },
