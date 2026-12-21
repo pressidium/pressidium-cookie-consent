@@ -9,7 +9,7 @@ namespace Pressidium\WP\CookieConsent\MCP;
 
 use Pressidium\WP\CookieConsent\Logging\Logger;
 
-use Pressidium\WP\CookieConsent\Dependencies\WP\MCP\Infrastructure\ErrorHandling\Contracts\McpErrorHandlerInterface;
+use WP\MCP\Infrastructure\ErrorHandling\Contracts\McpErrorHandlerInterface;
 
 use Exception;
 
@@ -18,15 +18,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Forward errors of the (bundled) MCP adapter to our logger.
+ * Forward errors of the MCP adapter to our logger.
  *
  * The MCP adapter instantiates error handlers by their class name, without
  * any constructor arguments, so the logger has to be set via `set_logger()`
  * before the MCP server is created.
  *
+ * This class implements an interface of the MCP adapter, so it must only be
+ * loaded when the adapter is available (i.e. when the adapter loads it).
+ *
  * @since 2.0.0
  */
-class MCP_Error_Handler implements McpErrorHandlerInterface {
+final class MCP_Error_Handler implements McpErrorHandlerInterface {
 
     /**
      * @var Logger|null `Logger` instance.

@@ -12,15 +12,9 @@ use Pressidium\WP\CookieConsent\Hooks\Actions;
 use Pressidium\WP\CookieConsent\Hooks\Filters;
 use Pressidium\WP\CookieConsent\Logging\Logger;
 
-use Pressidium\WP\CookieConsent\Dependencies\WP\MCP\Core\McpAdapter;
-
 use WP_Error;
 
-use ReflectionException;
-use ReflectionClass;
 use Exception;
-
-use const Pressidium\WP\CookieConsent\PLUGIN_DIR;
 
 if ( ! defined( 'ABSPATH' ) ) {
     die( 'Forbidden' );
@@ -33,6 +27,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * The server is exposed at `/wp-json/pressidium-cookie-consent/v1/mcp` and
  * publishes every ability collected by `Abilities_Manager` as an MCP tool.
+ *
+ * We don't bundle the MCP adapter. The server is only created when the
+ * MCP Adapter plugin is active, which fires the `mcp_adapter_init` action.
+ *
+ * @link https://wordpress.org/plugins/mcp-adapter/
  *
  * @since 2.0.0
  */
@@ -54,15 +53,19 @@ final class MCP_Server implements Actions, Filters {
     const REST_ROUTE = 'mcp';
 
     /**
-     * @var string Name of the (unprefixed) MCP adapter class other plugins may share.
+     * @var string Name of the MCP adapter class.
      */
-    const SHARED_ADAPTER_CLASS = 'WP\\MCP\\Core\\McpAdapter';
+    const ADAPTER_CLASS = 'WP\\MCP\\Core\\McpAdapter';
 
     /**
-     * @var string|null Name of the MCP adapter class we register our server with,
-     *                  or `null` if the MCP adapter has not been booted.
+     * @var string Name of the MCP adapter's HTTP transport class.
      */
-    private ?string $adapter_class = null;
+    const HTTP_TRANSPORT_CLASS = 'WP\\MCP\\Transport\\HttpTransport';
+
+    /**
+     * @var string Name of the MCP adapter's name sanitizer class.
+     */
+    const NAME_SANITIZER_CLASS = 'WP\\MCP\\Domain\\Utils\\McpNameSanitizer';
 
     /**
      * @var bool Whether our server has been registered.
@@ -88,103 +91,17 @@ final class MCP_Server implements Actions, Filters {
     public function __construct( Abilities_Manager $abilities_manager, Logger $logger ) {
         $this->abilities_manager = $abilities_manager;
         $this->logger            = $logger;
-
-        MCP_Error_Handler::set_logger( $logger );
     }
 
     /**
-     * Whether another plugin ships an (unprefixed) MCP adapter we can share.
+     * Whether the MCP adapter is available.
      *
-     * Our own `vendor/` directory also contains the unprefixed adapter during
-     * development (it is a dev dependency, wrapped via Mozart), so we ignore it.
+     * The MCP Adapter plugin provides it, but other plugins may bundle it too.
      *
      * @return bool
      */
-    private function is_shared_adapter_available(): bool {
-        if ( ! class_exists( self::SHARED_ADAPTER_CLASS ) ) {
-            return false;
-        }
-
-        try {
-            $file_name = ( new ReflectionClass( self::SHARED_ADAPTER_CLASS ) )->getFileName();
-        } catch ( ReflectionException $exception ) {
-            return false;
-        }
-
-        if ( $file_name === false ) {
-            return false;
-        }
-
-        $is_bundled_with_our_plugin = strpos( wp_normalize_path( $file_name ), wp_normalize_path( PLUGIN_DIR ) ) === 0;
-
-        return ! $is_bundled_with_our_plugin;
-    }
-
-    /**
-     * Boot the MCP adapter.
-     *
-     * If another plugin (or the standalone MCP Adapter plugin) ships the
-     * adapter, we use theirs, so only one adapter runs on the site.
-     * Otherwise, we boot the copy we bundle, which is namespaced via Mozart.
-     *
-     * Both copies fire the same global `mcp_adapter_init` action, so booting
-     * ours next to another one would pass our (prefixed) adapter to callbacks
-     * type-hinted against theirs, and vice versa, causing a `TypeError`.
-     *
-     * @link https://github.com/WordPress/mcp-adapter/blob/v0.5.0/README.md#using-mcp-adapter-in-your-plugin
-     *
-     * @return void
-     */
-    public function boot_adapter(): void {
-        if ( ! function_exists( 'wp_register_ability' ) ) {
-            // Abilities API is not available, we are probably running on a version prior to 6.9
-            return;
-        }
-
-        // Check if the MCP adapter is available
-        $adapter_class = $this->is_shared_adapter_available() ? self::SHARED_ADAPTER_CLASS : McpAdapter::class;
-
-        if ( ! class_exists( $adapter_class ) ) {
-            // Handle missing dependency
-            $this->logger->error( sprintf( 'MCP adapter class "%s" not found', $adapter_class ) );
-            return;
-        }
-
-        $this->adapter_class = $adapter_class;
-
-        // Initialize the adapter
-        $adapter_class::instance();
-    }
-
-    /**
-     * Return the name of a class that ships with the MCP adapter we use.
-     *
-     * We have to pass classes from the same copy of the adapter to `create_server()`,
-     * since it validates them against its own interfaces.
-     *
-     * @param string $relative_class_name Class name relative to the adapter's root namespace.
-     *
-     * @return string
-     */
-    private function get_adapter_class_name( string $relative_class_name ): string {
-        $root_namespace = substr( (string) $this->adapter_class, 0, -strlen( 'Core\\McpAdapter' ) );
-
-        return $root_namespace . $relative_class_name;
-    }
-
-    /**
-     * Return the name of the error handler class to pass to `create_server()`.
-     *
-     * We have to pass a class implementing the interface of the MCP adapter we use.
-     *
-     * @return string
-     */
-    private function get_error_handler_class_name(): string {
-        if ( $this->adapter_class === self::SHARED_ADAPTER_CLASS ) {
-            return Shared_MCP_Error_Handler::class;
-        }
-
-        return MCP_Error_Handler::class;
+    public static function is_adapter_available(): bool {
+        return class_exists( self::ADAPTER_CLASS );
     }
 
     /**
@@ -223,18 +140,24 @@ final class MCP_Server implements Actions, Filters {
     /**
      * Register the server with the MCP adapter.
      *
-     * Hooked to `mcp_adapter_init`, which other copies of the adapter fire too,
-     * so the parameter is intentionally not type-hinted.
+     * Hooked to `mcp_adapter_init`. The parameter is intentially not
+     * type-hinted, since the MCP adapter is an optional dependency.
      *
      * @param mixed $adapter The MCP adapter singleton that fired the action.
      *
      * @return void
      */
     public function register( $adapter ): void {
-        if ( $this->is_registered || is_null( $this->adapter_class ) || ! $adapter instanceof $this->adapter_class ) {
-            // Already registered, adapter not booted by us, or fired by another copy of the adapter
+        if ( $this->is_registered || ! is_a( $adapter, self::ADAPTER_CLASS ) ) {
+            // Already registered, or not fired by the MCP adapter
             return;
         }
+
+        /*
+         * The error handler implements an interface of the MCP adapter,
+         * so we only load it here, where the adapter is guaranteed to be available.
+         */
+        MCP_Error_Handler::set_logger( $this->logger );
 
         try {
             $result = $adapter->create_server(
@@ -245,8 +168,8 @@ final class MCP_Server implements Actions, Filters {
                 // phpcs:ignore Generic.Files.LineLength
                 __( 'Manage cookie banner settings, declared cookies, and translations.', 'pressidium-cookie-consent' ),
                 defined( 'Pressidium\\WP\\CookieConsent\\VERSION' ) ? \Pressidium\WP\CookieConsent\VERSION : '0.0.0',
-                array( $this->get_adapter_class_name( 'Transport\\HttpTransport' ) ),
-                $this->get_error_handler_class_name(),
+                array( self::HTTP_TRANSPORT_CLASS ),
+                MCP_Error_Handler::class,
                 null,
                 $this->abilities_manager->get_ability_ids(), // abilities to expose as tools
                 array(),
@@ -273,7 +196,7 @@ final class MCP_Server implements Actions, Filters {
     /**
      * Return the MCP tool name of the given ability.
      *
-     * Uses the name sanitizer of the MCP adapter we use, so the names match
+     * Uses the MCP adapter's name sanitizer, so the names match
      * the ones the adapter generated when registering the tools.
      *
      * @param Ability $ability Ability to get the tool name of.
@@ -281,7 +204,7 @@ final class MCP_Server implements Actions, Filters {
      * @return string|null Tool name, or `null` if the adapter could not generate one.
      */
     private function get_tool_name( Ability $ability ): ?string {
-        $sanitizer_class = $this->get_adapter_class_name( 'Domain\\Utils\\McpNameSanitizer' );
+        $sanitizer_class = self::NAME_SANITIZER_CLASS;
         $tool_name       = $sanitizer_class::sanitize_name( $ability->get_id() );
 
         return is_string( $tool_name ) ? $tool_name : null;
@@ -290,10 +213,10 @@ final class MCP_Server implements Actions, Filters {
     /**
      * Hide the tools the current user cannot execute from our server's tools list.
      *
-     * Hooked to `mcp_adapter_tools_list`, which every MCP server (and every copy of the adapter)
-     * applies, so the parameters are intentionally not type-hinted.
+     * Hooked to `mcp_adapter_tools_list`, which every MCP server applies.
+     * The parameters are not type-hinted, since the MCP adapter is an optional dependency.
      *
-     * @param mixed $tools  Tool DTOs to list.
+     * @param mixed $tools  Tool records to list.
      * @param mixed $server MCP server the tools belong to.
      *
      * @return mixed
@@ -334,7 +257,6 @@ final class MCP_Server implements Actions, Filters {
      */
     public function get_actions(): array {
         return array(
-            'init'             => array( 'boot_adapter' ),
             'mcp_adapter_init' => array( 'register' ),
         );
     }

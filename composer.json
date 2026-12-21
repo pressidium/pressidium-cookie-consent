@@ -44,8 +44,7 @@
         "nyholm/psr7": "^1.8",
         "orhanerday/open-ai": "^5.3",
         "guzzlehttp/guzzle": "^7.9",
-        "gemini-api-php/client": "^1.7",
-        "wordpress/mcp-adapter": "^0.5.0"
+        "gemini-api-php/client": "^1.7"
     },
     "config": {
         "allow-plugins": {
@@ -67,9 +66,7 @@
                 "nyholm/psr7",
                 "guzzlehttp/guzzle",
                 "orhanerday/open-ai",
-                "gemini-api-php/client",
-                "wordpress/mcp-adapter",
-                "wordpress/php-mcp-schema"
+                "gemini-api-php/client"
             ],
             "delete_vendor_directories": false
         }
