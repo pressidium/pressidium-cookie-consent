@@ -18,7 +18,7 @@ Pressidium Cookie Consent makes it easy to add a stylish, customizable cookie co
 
 = ⚙️ Fully customizable =
 
-Easily modify the cookie consent banner and settings modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.
+Easily modify the cookie consent banner and preferences modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.
 
 = 🪶 Lightweight =
 
@@ -30,11 +30,11 @@ An a11y friendly plugin — fully accessible and WAI-ARIA compliant.
 
 = 🌐 Translatable =
 
-Modify any text in the cookie consent banner and settings modal, and provide translations. Choose the language auto-detection strategy you prefer — either  read the user’s browser language or read the markup of the current page to identify its primary language.
+Modify any text in the cookie consent banner and preferences modal, and provide translations. Choose the language auto-detection strategy you prefer — either  read the user’s browser language or read the markup of the current page to identify its primary language.
 
 = 📱 Responsive =
 
-Fully responsive and mobile-friendly cookie consent banner and settings modal.
+Fully responsive and mobile-friendly cookie consent banner and preferences modal.
 
 = 🙅 Block scripts =
 
@@ -86,7 +86,7 @@ Let AI agents manage your cookie consent settings through the plugin’s built-i
 
 = ⌨️ Control it programmatically =
 
-Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the settings modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
+Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the preferences modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
 
 = About Pressidium =
 
