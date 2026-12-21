@@ -1,0 +1,118 @@
+<?php
+/**
+ * Get settings ability.
+ *
+ * @author Konstantinos Pappas <konpap@pressidium.com>
+ * @copyright 2026 Pressidium
+ */
+
+namespace Pressidium\WP\CookieConsent\MCP\Abilities;
+
+use Pressidium\WP\CookieConsent\MCP\Abstract_Ability;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    die( 'Forbidden' );
+}
+
+/**
+ * Return the full plugin settings blob.
+ *
+ * @since 2.0.0
+ */
+final class Get_Settings_Ability extends Abstract_Ability {
+
+    /**
+     * Ability ID (e.g. `pressidium-cookie-consent/list-cookies`).
+     *
+     * @return string
+     */
+    public function get_id(): string {
+        return self::NAMESPACE_PREFIX . '/get-settings';
+    }
+
+    /**
+     * Return the human-readable label of the ability.
+     *
+     * @return string
+     */
+    public function get_label(): string {
+        return __( 'Get settings', 'pressidium-cookie-consent' );
+    }
+
+    /**
+     * Return a description of what the ability does.
+     *
+     * @return string
+     */
+    public function get_description(): string {
+        return __( 'Return the full Pressidium Cookie Consent settings blob (banner behaviour, categories, cookies, languages, colors, GCM).', 'pressidium-cookie-consent' );
+    }
+
+    /**
+     * Return the JSON schema of the input arguments `execute()` accepts.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_input_schema(): array {
+        return array(
+            'type'                 => 'object',
+            'properties'           => new \stdClass(),
+            'additionalProperties' => false,
+        );
+    }
+
+    /**
+     * Return the JSON schema of the payload `execute()` returns.
+     *
+     * @return array<string, mixed>
+     */
+    public function get_output_schema(): array {
+        // TODO: Consider improving this schema to be more specific about the structure of the settings blob
+
+        return array(
+            'type'                 => 'object',
+            'additionalProperties' => true,
+        );
+    }
+
+    /**
+     * Whether the ability only reads data, without modifying anything.
+     *
+     * @return bool
+     */
+    public function is_readonly(): bool {
+        return true;
+    }
+
+    /**
+     * Whether the ability may perform destructive updates (e.g. delete data).
+     *
+     * Only meaningful for abilities that are not read-only.
+     *
+     * @return bool
+     */
+    public function is_destructive(): bool {
+        return false;
+    }
+
+    /**
+     * Whether calling the ability repeatedly with the same input has no additional effect.
+     *
+     * @return bool
+     */
+    public function is_idempotent(): bool {
+        return true;
+    }
+
+    /**
+     * Execute the ability.
+     *
+     * @param array<string, mixed> $input Input arguments matching `input_schema`.
+     *
+     * @return array<string, mixed> Payload matching `output_schema`.
+     */
+    public function execute( array $input ): array {
+        return $this->get_settings();
+    }
+
+}

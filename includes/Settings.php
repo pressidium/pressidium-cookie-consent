@@ -266,6 +266,101 @@ class Settings {
     }
 
     /**
+     * Return whether the cookie tables have changed.
+     *
+     * @param array $prev_settings Previous settings.
+     * @param array $new_settings  New settings.
+     *
+     * @return bool
+     */
+    private function are_cookie_tables_changed( array $prev_settings, array $new_settings ): bool {
+        if ( empty( $prev_settings ) ) {
+            return true;
+        }
+
+        $prev_cookie_table = $prev_settings['pressidiumOptions']['cookieTable'];
+        $new_cookie_table = $new_settings['pressidiumOptions']['cookieTable'];
+
+        $cookie_categories = array( 'necessary', 'analytics', 'targeting', 'preferences' );
+
+        foreach ( $cookie_categories as $category ) {
+            if ( $prev_cookie_table[ $category ] != $new_cookie_table[ $category ] ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Return the revision to set in the settings.
+     *
+     * @param array $prev_settings Previous settings.
+     * @param array $new_settings  New settings.
+     *
+     * @return int
+     */
+    private function maybe_increment_revision( array $prev_settings, array $new_settings ): int {
+        $revision = $prev_settings['revision'] ?? 1;
+
+        if ( $this->are_cookie_tables_changed( $prev_settings, $new_settings ) ) {
+            $revision += 1;
+        }
+
+        return $revision;
+    }
+
+    /**
+     * Flush rewrite rules if Google Tag Gateway proxy setting changed.
+     *
+     * @param array $prev_settings Previous settings.
+     * @param array $new_settings  New settings.
+     *
+     * @return void
+     */
+    private function maybe_flush_rewrite_rules( array $prev_settings, array $new_settings ): void {
+        $prev_tag_gateway_proxy_enabled = $prev_settings['pressidiumOptions']['googleTagGateway']['proxyEnabled'] ?? false;
+        $new_tag_gateway_proxy_enabled  = $new_settings['pressidiumOptions']['googleTagGateway']['proxyEnabled'] ?? false;
+
+        if ( $prev_tag_gateway_proxy_enabled !== $new_tag_gateway_proxy_enabled ) {
+            flush_rewrite_rules();
+        }
+    }
+
+    /**
+     * Update settings.
+     *
+     * Unlike `set()`, this increments the revision when the cookie tables have changed
+     * (so visitors are asked to consent again), sets the version to the current one,
+     * and flushes the rewrite rules when the Google Tag Gateway proxy is toggled.
+     *
+     * Use it whenever settings are edited (e.g. via the settings page or an ability).
+     *
+     * @param array $settings Settings to store.
+     *
+     * @return array|null The stored settings, or `null` if they could not be stored.
+     */
+    public function update( array $settings ): ?array {
+        /*
+         * Compare decoded settings, since the given settings may
+         * or may not have their emoji encoded as HTML entities.
+         */
+        $prev_settings    = Emoji::decode_array( $this->get() );
+        $decoded_settings = Emoji::decode_array( $settings );
+
+        $settings['revision'] = $this->maybe_increment_revision( $prev_settings, $decoded_settings );
+        $settings['version']  = VERSION;
+
+        $this->maybe_flush_rewrite_rules( $prev_settings, $decoded_settings );
+
+        if ( ! $this->set( $settings ) ) {
+            return null;
+        }
+
+        return $settings;
+    }
+
+    /**
      * Remove settings.
      *
      * @return bool Whether the settings were removed successfully.

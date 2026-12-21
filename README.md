@@ -122,7 +122,7 @@ Generate translations and cookie descriptions using any AI provider you’ve con
 
 ### 🔌 MCP server
 
-Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server.
+Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server. Requires the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin (WordPress 6.9+).
 
 ### 🧱 Block for the WordPress Block Editor
 

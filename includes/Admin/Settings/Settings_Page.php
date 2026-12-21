@@ -12,6 +12,7 @@ use Pressidium\WP\CookieConsent\AI\AI_Factory;
 use Pressidium\WP\CookieConsent\Hooks\Actions;
 use Pressidium\WP\CookieConsent\Hooks\Filters;
 use Pressidium\WP\CookieConsent\Admin\Page;
+use Pressidium\WP\CookieConsent\MCP\MCP_Server;
 use Pressidium\WP\CookieConsent\Utils\String_Utils;
 use Pressidium\WP\CookieConsent\Utils\WP_Utils;
 
@@ -126,6 +127,74 @@ class Settings_Page extends Page implements Actions, Filters {
     }
 
     /**
+     * Return the status of the MCP Adapter plugin.
+     *
+     * @param string $plugin_file Path to the MCP Adapter plugin file, relative to the plugins directory.
+     *
+     * @return string One of `unsupported`, `active`, `inactive` or `not_installed`.
+     */
+    private function get_mcp_adapter_status( string $plugin_file ): string {
+        if ( ! function_exists( 'wp_register_ability' ) ) {
+            // Abilities API is not available, we are probably running on a version prior to 6.9
+            return 'unsupported';
+        }
+
+        if ( MCP_Server::is_adapter_available() ) {
+            return 'active';
+        }
+
+        if ( file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
+            return 'inactive';
+        }
+
+        return 'not_installed';
+    }
+
+    /**
+     * Return details about the MCP server and the MCP Adapter plugin it depends on.
+     *
+     * @return array<string, ?string>
+     */
+    private function get_mcp_details(): array {
+        $plugin_file = 'mcp-adapter/mcp-adapter.php';
+        $status      = $this->get_mcp_adapter_status( $plugin_file );
+
+        $install_url = null;
+
+        if ( $status === 'not_installed' && current_user_can( 'install_plugins' ) ) {
+            $install_url = add_query_arg(
+                array(
+                    'tab'    => 'plugin-information',
+                    'plugin' => 'mcp-adapter',
+                ),
+                self_admin_url( 'plugin-install.php' )
+            );
+        }
+
+        $activate_url = null;
+
+        if ( $status === 'inactive' && current_user_can( 'activate_plugins' ) ) {
+            $activate_url = wp_nonce_url(
+                add_query_arg(
+                    array(
+                        'action' => 'activate',
+                        'plugin' => rawurlencode( $plugin_file ),
+                    ),
+                    self_admin_url( 'plugins.php' )
+                ),
+                'activate-plugin_' . $plugin_file
+            );
+        }
+
+        return array(
+            'status'       => $status,
+            'install_url'  => $install_url,
+            'activate_url' => $activate_url,
+            'endpoint'     => rest_url( MCP_Server::REST_NAMESPACE . '/' . MCP_Server::REST_ROUTE ),
+        );
+    }
+
+    /**
      * Enqueue scripts for the settings page.
      *
      * @return void
@@ -194,6 +263,7 @@ class Settings_Page extends Page implements Actions, Filters {
                         admin_url( 'plugin-install.php' )
                     ),
                 ),
+                'mcp'    => $this->get_mcp_details(),
                 'api'    => array(
                     'route'                    => 'pressidium-cookie-consent/v1/settings',
                     'logs_route'               => 'pressidium-cookie-consent/v1/logs',

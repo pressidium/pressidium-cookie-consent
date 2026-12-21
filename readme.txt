@@ -80,6 +80,10 @@ Generate translations and cookie descriptions with the native AI client of WordP
 
 Add the **Pressidium Cookies Table** block for the Block Editor to display a dynamic table listing all cookies under the selected category, making it easy for users to understand what cookies are being used on the site.
 
+= 🔌 MCP server =
+
+Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server. Requires the MCP Adapter plugin (WordPress 6.9+).
+
 = ⌨️ Control it programmatically =
 
 Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the settings modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
@@ -199,6 +203,7 @@ If you have spotted any bugs, or would like to request additional features from 
 * Add rate limiting for `POST /pressidium-cookie-consent/v1/consent` requests by IP address
 * Add a backwards-compatible shim for `window.pressidiumCookieConsent.allowedCategory()`
 * Add a backwards-compatible shim for `window.pressidiumCookieConsent.showSettings()` (deprecated, use `showPreferences()` instead)
+* Add an MCP server that lets AI agents manage your cookie consent settings (requires the MCP Adapter plugin and WordPress 6.9+)
 * Add Settings and Docs action links to the Plugins page
 * Add settings for customizing consent modal footer links
 * Add a toggle for the consent modal close icon

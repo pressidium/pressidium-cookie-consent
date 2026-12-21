@@ -692,6 +692,37 @@ final class AI_API implements Actions {
     }
 
     /**
+     * Generate a description for the cookie with the given name.
+     *
+     * @param string $cookie_name Name of the cookie to describe.
+     *
+     * @throws RuntimeException|Exception If prompting the AI failed.
+     *
+     * @return string|null|WP_Error Cookie description, `null` if the AI doesn't know what the cookie does,
+     *                              or a `WP_Error` if the AI could not be initialized.
+     */
+    public function describe_cookie( string $cookie_name ) {
+        $ai = $this->get_ai();
+
+        if ( is_wp_error( $ai ) ) {
+            return $ai;
+        }
+
+        // Prompt the AI to generate a cookie description
+        $description = $ai
+            ->set_system_prompt( AI::COOKIE_DESCRIPTION_SYSTEM_PROMPT )
+            ->select_model( $this->get_ai_setting( 'model' ) )
+            ->prompt( sprintf( 'Cookie name: %s', $cookie_name ) );
+
+        if ( strtolower( trim( $description ) ) === 'n/a' ) {
+            // The AI doesn't know what the cookie does
+            return null;
+        }
+
+        return $description;
+    }
+
+    /**
      * Generate a cookie description for the specified cookie name.
      *
      * @param WP_REST_Request $request
@@ -715,27 +746,15 @@ final class AI_API implements Actions {
 
         $response = array( 'success' => false );
 
-        $ai = $this->get_ai();
-
-        if ( is_wp_error( $ai ) ) {
-            return $this->error_response( $ai );
-        }
-
         try {
-            // Prompt the AI to generate a cookie description
-            $description = $ai
-                // phpcs:ignore Generic.Files.LineLength
-                ->set_system_prompt( AI::COOKIE_DESCRIPTION_SYSTEM_PROMPT )
-                ->select_model( $this->get_ai_setting( 'model' ) )
-                ->prompt( sprintf( 'Cookie name: %s', $cookie_name ) );
+            $description = $this->describe_cookie( $cookie_name );
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
             return rest_ensure_response( $response );
         }
 
-        if ( strtolower( trim( $description ) ) === 'n/a' ) {
-            // If the AI doesn't know what the cookie does, return `null`
-            $description = null;
+        if ( is_wp_error( $description ) ) {
+            return $this->error_response( $description );
         }
 
         $response = array(
