@@ -537,6 +537,13 @@ import './scss/main.scss';
     CookieConsent.acceptedCategory(category)
   );
 
+  // Backwards-compatible shim for v2 `showSettings()` calls
+  window.pressidiumCookieConsent.showSettings = (delay = 0) => {
+    setTimeout(() => {
+      CookieConsent.showPreferences();
+    }, delay > 0 ? delay : 0);
+  };
+
   // Backwards-compatible shim for v2 `data-cc="c-settings"` triggers (e.g. in post content)
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-cc="c-settings"]');
