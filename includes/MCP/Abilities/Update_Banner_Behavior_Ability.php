@@ -68,7 +68,10 @@ final class Update_Banner_Behavior_Ability extends Abstract_Ability {
                 'cookie'                 => array(
                     'type'                 => 'object',
                     'properties'           => array(
-                        'expiresAfterDays' => array( 'type' => 'integer' ),
+                        'expiresAfterDays' => array(
+                            'type'    => 'integer',
+                            'minimum' => 1,
+                        ),
                         'path'             => array( 'type' => 'string' ),
                         'domain'           => array( 'type' => 'string' ),
                         'name'             => array( 'type' => 'string' ),
