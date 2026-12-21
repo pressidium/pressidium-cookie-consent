@@ -57,8 +57,8 @@ final class Update_Banner_Behavior_Ability extends Abstract_Ability {
      */
     public function get_input_schema(): array {
         return array(
-            'type'       => 'object',
-            'properties' => array(
+            'type'                 => 'object',
+            'properties'           => array(
                 'autoShow'               => array( 'type' => 'boolean' ),
                 'disablePageInteraction' => array( 'type' => 'boolean' ),
                 'autoClearCookies'       => array( 'type' => 'boolean' ),
@@ -79,6 +79,7 @@ final class Update_Banner_Behavior_Ability extends Abstract_Ability {
                     'additionalProperties' => false,
                 ),
             ),
+            'additionalProperties' => false,
         );
     }
 
