@@ -203,6 +203,7 @@ If you have spotted any bugs, or would like to request additional features from 
 * Add rate limiting for `POST /pressidium-cookie-consent/v1/consent` requests by IP address
 * Add a backwards-compatible shim for `window.pressidiumCookieConsent.allowedCategory()`
 * Add a backwards-compatible shim for `window.pressidiumCookieConsent.showSettings()` (deprecated, use `showPreferences()` instead)
+* Add a backwards-compatible shim for the `data-cookiecategory` attribute of script tags (deprecated, use `data-category` instead)
 * Add an MCP server that lets AI agents manage your cookie consent settings (requires the MCP Adapter plugin and WordPress 6.9+)
 * Add Settings and Docs action links to the Plugins page
 * Add settings for customizing consent modal footer links
