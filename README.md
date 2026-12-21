@@ -84,9 +84,9 @@ Control which scripts are loaded based on the user’s preferences. List the URL
 
 Automatically delete cookies when a user opts-out of a specific category inside cookie settings.
 
-### ✋ Force consent
+### ✋ Disable page interaction
 
-Block the user from interacting with the page until they consent to your cookie policy.
+Block users from interacting with the page until they make their cookie choices.
 
 ### 🔁 Re-consent
 
@@ -116,7 +116,7 @@ Integrate with Google Consent Mode (GCM) to adjust how Google tags behave based 
 
 ### ✨ AI integration
 
-![AI screenshot](https://github.com/user-attachments/assets/f5771f7c-883b-4bcd-a440-e25889d3c751)
+![AI screenshot](https://github.com/user-attachments/assets/58d39181-2417-4cb9-80d1-135deb8d5462)
 
 Generate translations and cookie descriptions using any AI provider you’ve connected to your site.
 

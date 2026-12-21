@@ -44,9 +44,9 @@ Control which scripts are loaded based on the user’s preferences. List the URL
 
 Automatically delete cookies when a user opts-out of a specific category inside cookie settings.
 
-= ✋ Force consent =
+= ✋ Disable page interaction =
 
-Block the user from interacting with the page until they consent to your cookie policy.
+Block users from interacting with the page until they make their cookie choices.
 
 = 🔁 Re-consent =
 
