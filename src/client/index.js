@@ -509,6 +509,16 @@ import './scss/main.scss';
     hide: hideFloatingButton,
   };
 
+  /*
+   * Backwards-compatible shim for v2 `data-cookiecategory` script tags (e.g. in themes).
+   * Must run before `run()`, since that's when script tags with `data-category` are collected.
+   */
+  document
+    .querySelectorAll('script[data-cookiecategory]:not([data-category])')
+    .forEach((script) => {
+      script.setAttribute('data-category', script.getAttribute('data-cookiecategory'));
+    });
+
   window.pressidiumCookieConsent.run({
     ...settings,
     onFirstConsent,
