@@ -15,15 +15,12 @@ use Pressidium\WP\CookieConsent\Dependencies\League\Container\ServiceProvider\Ab
 
 use Pressidium\WP\CookieConsent\MCP\Abilities\Add_Blocked_Script_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Add_Cookie_Ability;
-use Pressidium\WP\CookieConsent\MCP\Abilities\Delete_Consent_Records_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Generate_Cookie_Description_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Get_Consent_Stats_Ability;
-use Pressidium\WP\CookieConsent\MCP\Abilities\Get_Logs_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Get_Settings_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Get_Translation_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\List_Blocked_Scripts_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\List_Categories_Ability;
-use Pressidium\WP\CookieConsent\MCP\Abilities\List_Consent_Records_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\List_Cookies_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\List_Languages_Ability;
 use Pressidium\WP\CookieConsent\MCP\Abilities\Remove_Blocked_Script_Ability;
@@ -67,7 +64,6 @@ final class Service_Provider extends AbstractServiceProvider {
         $settings      = $container->get( 'settings' );
         $logger        = $container->get( 'logger' );
         $consents      = $container->get( 'consents_table' );
-        $logs          = $container->get( 'logs' );
         $ai_api        = $container->get( 'ai_api' );
 
         $manager = new Abilities_Manager( $logger );
@@ -79,9 +75,7 @@ final class Service_Provider extends AbstractServiceProvider {
         $manager->register( new List_Languages_Ability( $settings, $logger ) );
         $manager->register( new Get_Translation_Ability( $settings, $logger ) );
         $manager->register( new List_Blocked_Scripts_Ability( $settings, $logger ) );
-        $manager->register( new List_Consent_Records_Ability( $settings, $logger, $consents ) );
         $manager->register( new Get_Consent_Stats_Ability( $settings, $logger, $consents ) );
-        $manager->register( new Get_Logs_Ability( $settings, $logger, $logs ) );
 
         // Write abilities
         $manager->register( new Update_Banner_Behavior_Ability( $settings, $logger ) );
@@ -95,7 +89,6 @@ final class Service_Provider extends AbstractServiceProvider {
         $manager->register( new Update_Blocked_Script_Ability( $settings, $logger ) );
         $manager->register( new Remove_Blocked_Script_Ability( $settings, $logger ) );
         $manager->register( new Set_Translation_Ability( $settings, $logger ) );
-        $manager->register( new Delete_Consent_Records_Ability( $settings, $logger, $consents ) );
         $manager->register( new Generate_Cookie_Description_Ability( $settings, $logger, $ai_api ) );
 
         $container->add( 'abilities_manager', $manager );

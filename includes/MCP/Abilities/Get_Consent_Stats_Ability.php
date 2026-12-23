@@ -144,34 +144,7 @@ final class Get_Consent_Stats_Ability extends Abstract_Ability {
      * @return array{total: int, accepted: array<string, int>} Payload matching `output_schema`.
      */
     public function execute( array $input ): array {
-        $rows = $this->consents_table->get_all_rows();
-
-        $accepted = array(
-            'necessary'   => 0,
-            'analytics'   => 0,
-            'targeting'   => 0,
-            'preferences' => 0,
-        );
-
-        foreach ( $rows as $row ) {
-            if ( ! empty( $row['necessary_consent'] ) ) {
-                $accepted['necessary'] += 1;
-            }
-            if ( ! empty( $row['analytics_consent'] ) ) {
-                $accepted['analytics'] += 1;
-            }
-            if ( ! empty( $row['targeting_consent'] ) ) {
-                $accepted['targeting'] += 1;
-            }
-            if ( ! empty( $row['preferences_consent'] ) ) {
-                $accepted['preferences'] += 1;
-            }
-        }
-
-        return array(
-            'total'    => count( $rows ),
-            'accepted' => $accepted,
-        );
+        return $this->consents_table->get_consent_stats();
     }
 
 }
