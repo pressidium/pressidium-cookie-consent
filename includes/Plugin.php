@@ -22,6 +22,7 @@ use Pressidium\WP\CookieConsent\Blocks\Service_Provider as Blocks_Service_Provid
 use Pressidium\WP\CookieConsent\Shortcodes\Service_Provider as Shortcodes_Service_Provider;
 use Pressidium\WP\CookieConsent\Integrations\Service_Provider as Integrations_Service_Provider;
 use Pressidium\WP\CookieConsent\AI\Service_Provider as AI_Service_Provider;
+use Pressidium\WP\CookieConsent\MCP\Service_Provider as MCP_Service_Provider;
 
 use Pressidium\WP\CookieConsent\Hooks\Hooks_Manager;
 use Pressidium\WP\CookieConsent\Logging\File_Logger;
@@ -32,6 +33,9 @@ use Pressidium\WP\CookieConsent\Options\Encrypted_Options;
 
 use Pressidium\WP\CookieConsent\Database\Tables\Consents_Table;
 use Pressidium\WP\CookieConsent\Database\Database_Manager;
+
+use Pressidium\WP\CookieConsent\Storage\Transient;
+use Pressidium\WP\CookieConsent\Rate_Limiting\Rate_Limiter;
 
 if ( ! defined( 'ABSPATH' ) ) {
     die( 'Forbidden' );
@@ -92,6 +96,7 @@ class Plugin {
             $this->container->addServiceProvider( Shortcodes_Service_Provider::class );
             $this->container->addServiceProvider( Integrations_Service_Provider::class );
             $this->container->addServiceProvider( AI_Service_Provider::class );
+            $this->container->addServiceProvider( MCP_Service_Provider::class );
         } catch ( ContainerExceptionInterface | NotFoundExceptionInterface $exception ) {
             $this->logger->log_exception( $exception );
         }
@@ -115,6 +120,8 @@ class Plugin {
             $hooks_manager->register( $this->container->get( 'feedback' ) );
             $hooks_manager->register( $this->container->get( 'cookies_block' ) );
             $hooks_manager->register( $this->container->get( 'wp_consent_api' ) );
+            $hooks_manager->register( $this->container->get( 'abilities_manager' ) );
+            $hooks_manager->register( $this->container->get( 'mcp_server' ) );
         } catch ( ContainerExceptionInterface | NotFoundExceptionInterface $exception ) {
             $this->logger->log_exception( $exception );
         }
@@ -206,8 +213,14 @@ class Plugin {
         $settings = new Settings( $options );
         $this->container->add( 'settings', $settings );
 
-        $upgrader = new Upgrader( $this->logger, $settings );
+        $transient = new Transient();
+        $this->container->add( 'transient', $transient );
+
+        $upgrader = new Upgrader( $this->logger, $settings, $transient );
         $this->container->add( 'upgrader', $upgrader );
+
+        $rate_limiter = new Rate_Limiter( $transient );
+        $this->container->add( 'rate_limiter', $rate_limiter );
 
         $this->add_service_providers();
         $this->register_tables( $database_manager );

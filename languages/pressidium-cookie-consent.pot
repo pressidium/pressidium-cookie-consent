@@ -1,21 +1,23 @@
-# Copyright (C) 2025 Pressidium
+# Copyright (C) 2026 Pressidium®
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pressidium Cookie Consent 1.8.0\n"
+"Project-Id-Version: Pressidium Cookie Consent 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pressidium-cookie-consent\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-05T13:51:49+00:00\n"
+"POT-Creation-Date: 2026-12-21T21:26:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pressidium-cookie-consent\n"
 
 #. Plugin Name of the plugin
 #: pressidium-cookie-consent.php
+#: includes/Admin/Settings/Settings_Page.php:68
+#: includes/MCP/Abilities_Manager.php:96
 #: pressidium-cookie-consent.php:91
 #: pressidium-cookie-consent.php:107
 msgid "Pressidium Cookie Consent"
@@ -33,9 +35,7 @@ msgstr ""
 
 #. Author of the plugin
 #: pressidium-cookie-consent.php
-#: public/bundle.admin.js:81
-#: src/admin/icons.js:5
-msgid "Pressidium"
+msgid "Pressidium®"
 msgstr ""
 
 #. Author URI of the plugin
@@ -43,95 +43,146 @@ msgstr ""
 msgid "https://pressidium.com/"
 msgstr ""
 
-#: includes/Admin/Settings/Settings_API.php:812
-#: includes/Admin/Settings/Settings_API.php:879
-#: includes/Admin/Settings/Settings_API.php:911
-#: includes/Admin/Settings/Settings_API.php:943
-#: includes/Admin/Settings/Settings_API.php:972
-#: includes/Admin/Settings/Settings_API.php:1062
-#: includes/Admin/Settings/Settings_API.php:1109
-#: includes/AI/AI_API.php:165
-#: includes/AI/AI_API.php:197
-#: includes/AI/AI_API.php:237
-#: includes/AI/AI_API.php:270
-#: includes/AI/AI_API.php:308
-#: includes/AI/AI_API.php:350
-#: includes/AI/AI_API.php:399
-#: includes/AI/AI_API.php:448
-#: includes/AI/AI_API.php:496
+#: includes/Admin/Settings/Settings_API.php:916
+#: includes/Admin/Settings/Settings_API.php:997
+#: includes/Admin/Settings/Settings_API.php:1029
+#: includes/Admin/Settings/Settings_API.php:1061
+#: includes/Admin/Settings/Settings_API.php:1090
+#: includes/Admin/Settings/Settings_API.php:1193
+#: includes/Admin/Settings/Settings_API.php:1249
+#: includes/AI/AI_API.php:246
+#: includes/AI/AI_API.php:278
+#: includes/AI/AI_API.php:326
+#: includes/AI/AI_API.php:359
+#: includes/AI/AI_API.php:398
+#: includes/AI/AI_API.php:456
+#: includes/AI/AI_API.php:511
+#: includes/AI/AI_API.php:562
+#: includes/AI/AI_API.php:742
 #: includes/Feedback/Feedback.php:142
 msgid "Invalid nonce."
 msgstr ""
 
-#: includes/Admin/Settings/Settings_API.php:1003
+#: includes/Admin/Settings/Settings_API.php:1122
+msgid "Too many requests. Please try again later."
+msgstr ""
+
+#: includes/Admin/Settings/Settings_API.php:1134
 msgid "Consent recording is disabled."
 msgstr ""
 
-#: includes/Admin/Settings/Settings_Page.php:65
-#: includes/Admin/Settings/Settings_Page.php:74
+#: includes/Admin/Settings/Settings_Page.php:77
 msgid "Cookie Consent"
 msgstr ""
 
-#: includes/Admin/Settings/Settings_Page.php:94
+#: includes/Admin/Settings/Settings_Page.php:97
 msgid "Adjust your cookie consent preferences."
 msgstr ""
 
 #. translators: 1: Developer name, 2: Link to the docs.
-#: includes/Admin/Settings/Settings_Page.php:219
-msgid "Developed by %1$s | For more information, read the %2$s."
+#: includes/Admin/Settings/Settings_Page.php:353
+#, php-format
+msgid "Developed by %1$s | Curious to learn more? Head over to the %2$s."
 msgstr ""
 
-#: includes/Admin/Settings/Settings_Page.php:229
-msgid "documentation"
+#: includes/Admin/Settings/Settings_Page.php:363
+msgid "docs"
 msgstr ""
 
 #. translators: Plugin version.
-#: includes/Admin/Settings/Settings_Page.php:250
+#: includes/Admin/Settings/Settings_Page.php:384
+#, php-format
 msgid "Version %s"
+msgstr ""
+
+#: includes/Admin/Settings/Settings_Page.php:414
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Settings/Settings_Page.php:420
+msgid "Docs"
+msgstr ""
+
+#. translators: Accessibility text.
+#: includes/Admin/Settings/Settings_Page.php:422
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/AI/AI_API.php:180
+msgid "The selected AI provider is not supported. Please select a different provider."
+msgstr ""
+
+#: includes/AI/AI_API.php:188
+msgid "The stored API key can no longer be decrypted, most likely because the security keys or salts of your site have changed. Please enter the API key again."
 msgstr ""
 
 #: includes/Blocks/Cookies_Block/render.php:37
 #: includes/Shortcodes/Cookies_Shortcode/Shortcode.php:58
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: public/cookies-block.js:1
 #: src/admin/components/CookiesTable.js:121
 #: src/blocks/cookies/edit.jsx:91
+#: public/bundle.admin.js:2850
+#: public/cookies-block.js:148
 msgid "Name"
 msgstr ""
 
 #: includes/Blocks/Cookies_Block/render.php:38
 #: includes/Shortcodes/Cookies_Shortcode/Shortcode.php:59
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: public/cookies-block.js:1
 #: src/admin/components/CookiesTable.js:124
 #: src/blocks/cookies/edit.jsx:92
+#: public/bundle.admin.js:2853
+#: public/cookies-block.js:149
 msgid "Domain"
 msgstr ""
 
 #: includes/Blocks/Cookies_Block/render.php:39
 #: includes/Shortcodes/Cookies_Shortcode/Shortcode.php:60
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: public/cookies-block.js:1
 #: src/admin/components/CookiesTable.js:127
 #: src/blocks/cookies/edit.jsx:93
+#: public/bundle.admin.js:2856
+#: public/cookies-block.js:150
 msgid "Expiration"
 msgstr ""
 
 #: includes/Blocks/Cookies_Block/render.php:40
 #: includes/Shortcodes/Cookies_Shortcode/Shortcode.php:61
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: public/cookies-block.js:1
 #: src/admin/components/CookiesTable.js:130
 #: src/blocks/cookies/edit.jsx:94
+#: public/bundle.admin.js:2859
+#: public/cookies-block.js:151
 msgid "Path"
 msgstr ""
 
 #: includes/Blocks/Cookies_Block/render.php:41
 #: includes/Shortcodes/Cookies_Shortcode/Shortcode.php:62
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:111
 #: public/cookies-block.js:1
 #: src/admin/components/CookiesTable.js:133
+#: src/admin/components/tabs/TranslationsTab.js:391
+#: src/admin/components/tabs/TranslationsTab.js:586
+#: src/admin/components/tabs/TranslationsTab.js:816
+#: src/admin/components/tabs/TranslationsTab.js:865
+#: src/admin/components/tabs/TranslationsTab.js:914
+#: src/admin/components/tabs/TranslationsTab.js:963
+#: src/admin/components/tabs/TranslationsTab.js:1012
 #: src/blocks/cookies/edit.jsx:95
+#: public/bundle.admin.js:2862
+#: public/bundle.admin.js:23736
+#: public/bundle.admin.js:23931
+#: public/bundle.admin.js:24161
+#: public/bundle.admin.js:24210
+#: public/bundle.admin.js:24259
+#: public/bundle.admin.js:24308
+#: public/bundle.admin.js:24357
+#: public/cookies-block.js:152
 msgid "Description"
 msgstr ""
 
@@ -140,7 +191,7 @@ msgid "Help us improve!"
 msgstr ""
 
 #: includes/Feedback/Feedback.php:116
-msgid "We value your feedback. Please let us know why youâ€™re deactivating Pressidium Cookie Consent."
+msgid "We value your feedback. Please let us know why you’re deactivating Pressidium Cookie Consent."
 msgstr ""
 
 #: includes/Feedback/Feedback_API.php:75
@@ -148,2312 +199,3582 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
+#: includes/MCP/Abilities/Add_Blocked_Script_Ability.php:44
+msgid "Add blocked script"
+msgstr ""
+
+#: includes/MCP/Abilities/Add_Blocked_Script_Ability.php:53
+msgid "Append a blocked-script entry (src pattern, consent category, isRegex). Fails if an entry with the same src already exists — use `update-blocked-script` instead."
+msgstr ""
+
+#. translators: %s: script src
+#: includes/MCP/Abilities/Add_Blocked_Script_Ability.php:142
+#, php-format
+msgid "A blocked-script entry with src \"%s\" already exists. Use `update-blocked-script` to modify it."
+msgstr ""
+
+#: includes/MCP/Abilities/Add_Cookie_Ability.php:44
+msgid "Add cookie"
+msgstr ""
+
+#: includes/MCP/Abilities/Add_Cookie_Ability.php:53
+msgid "Append a cookie declaration to a consent category. Fails if a cookie with the same name already exists in that category — use `update-cookie` instead."
+msgstr ""
+
+#. translators: 1: cookie name, 2: category
+#: includes/MCP/Abilities/Add_Cookie_Ability.php:152
+#, php-format
+msgid "A cookie named \"%1$s\" already exists in category \"%2$s\". Use `update-cookie` to modify it."
+msgstr ""
+
+#: includes/MCP/Abilities/Delete_Consent_Records_Ability.php:60
+msgid "Delete consent records"
+msgstr ""
+
+#: includes/MCP/Abilities/Delete_Consent_Records_Ability.php:69
+msgid "Permanently delete ALL recorded consent decisions. This action cannot be undone. Do not use this EVER unless the user explicitly asks you to, and even then make sure that the user understands that this action cannot be undone and CONFIRM that they still want to do it."
+msgstr ""
+
+#: includes/MCP/Abilities/Generate_Cookie_Description_Ability.php:67
+msgid "Generate cookie description"
+msgstr ""
+
+#: includes/MCP/Abilities/Generate_Cookie_Description_Ability.php:76
+msgid "Generate a human-readable description for a cookie by name using the configured AI provider. Returns null if the AI cannot identify the cookie."
+msgstr ""
+
+#: includes/MCP/Abilities/Generate_Cookie_Description_Ability.php:160
+msgid "Could not generate a cookie description. Check the logs of the plugin for details."
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Consent_Stats_Ability.php:60
+msgid "Get consent stats"
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Consent_Stats_Ability.php:69
+msgid "Return aggregate consent statistics: total recorded decisions plus per-category acceptance counts."
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Logs_Ability.php:60
+msgid "Get logs"
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Logs_Ability.php:69
+msgid "Return the contents of the plugin log file as a single string."
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Settings_Ability.php:39
+msgid "Get settings"
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Settings_Ability.php:48
+msgid "Return the full Pressidium Cookie Consent settings blob (banner behaviour, categories, cookies, languages, colors, GCM)."
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Translation_Ability.php:41
+msgid "Get translation"
+msgstr ""
+
+#: includes/MCP/Abilities/Get_Translation_Ability.php:50
+msgid "Return the translation blob (consent modal and preferences modal strings) for a given language code."
+msgstr ""
+
+#. translators: %s: language code
+#: includes/MCP/Abilities/Get_Translation_Ability.php:193
+#, php-format
+msgid "No translation configured for language \"%s\"."
+msgstr ""
+
+#: includes/MCP/Abilities/List_Blocked_Scripts_Ability.php:39
+msgid "List blocked scripts"
+msgstr ""
+
+#: includes/MCP/Abilities/List_Blocked_Scripts_Ability.php:48
+msgid "Return all blocked-script entries (src pattern, consent category, isRegex flag)."
+msgstr ""
+
+#: includes/MCP/Abilities/List_Categories_Ability.php:39
+msgid "List categories"
+msgstr ""
+
+#: includes/MCP/Abilities/List_Categories_Ability.php:48
+msgid "Return the four consent categories (necessary, analytics, targeting, preferences) with their enabled and read-only flags."
+msgstr ""
+
+#: includes/MCP/Abilities/List_Consent_Records_Ability.php:60
+msgid "List consent records"
+msgstr ""
+
+#: includes/MCP/Abilities/List_Consent_Records_Ability.php:69
+msgid "Return a paginated list of recorded consent decisions (UUID, date, URL, country, anonymized IP, user agent, per-category consent flags)."
+msgstr ""
+
+#: includes/MCP/Abilities/List_Cookies_Ability.php:39
+msgid "List cookies"
+msgstr ""
+
+#: includes/MCP/Abilities/List_Cookies_Ability.php:48
+msgid "List declared cookies in a given consent category (name, domain, expiration, path, description, isRegex)."
+msgstr ""
+
+#: includes/MCP/Abilities/List_Languages_Ability.php:43
+msgid "List languages"
+msgstr ""
+
+#: includes/MCP/Abilities/List_Languages_Ability.php:52
+msgid "List configured banner languages: the default code, the auto-detect strategy, and an array of configured language codes."
+msgstr ""
+
+#: includes/MCP/Abilities/Remove_Blocked_Script_Ability.php:41
+msgid "Remove blocked script"
+msgstr ""
+
+#: includes/MCP/Abilities/Remove_Blocked_Script_Ability.php:50
+msgid "Remove a blocked-script entry located by its src pattern."
+msgstr ""
+
+#. translators: %s: script src
+#: includes/MCP/Abilities/Remove_Blocked_Script_Ability.php:140
+#: includes/MCP/Abilities/Update_Blocked_Script_Ability.php:174
+#, php-format
+msgid "No blocked-script entry with src \"%s\" found."
+msgstr ""
+
+#: includes/MCP/Abilities/Remove_Cookie_Ability.php:41
+msgid "Remove cookie"
+msgstr ""
+
+#: includes/MCP/Abilities/Remove_Cookie_Ability.php:50
+msgid "Remove a cookie entry (located by name) from a consent category."
+msgstr ""
+
+#. translators: 1: cookie name, 2: category
+#: includes/MCP/Abilities/Remove_Cookie_Ability.php:145
+#: includes/MCP/Abilities/Update_Cookie_Ability.php:180
+#, php-format
+msgid "No cookie named \"%1$s\" found in category \"%2$s\"."
+msgstr ""
+
+#: includes/MCP/Abilities/Set_Category_Enabled_Ability.php:43
+msgid "Set category enabled"
+msgstr ""
+
+#: includes/MCP/Abilities/Set_Category_Enabled_Ability.php:52
+msgid "Enable or disable a consent category. The \"necessary\" category is read-only and always enabled."
+msgstr ""
+
+#. translators: %s: category key
+#: includes/MCP/Abilities/Set_Category_Enabled_Ability.php:137
+#, php-format
+msgid "Unknown consent category \"%s\"."
+msgstr ""
+
+#. translators: %s: category key
+#: includes/MCP/Abilities/Set_Category_Enabled_Ability.php:149
+#, php-format
+msgid "Consent category \"%s\" is read-only."
+msgstr ""
+
+#: includes/MCP/Abilities/Set_Translation_Ability.php:40
+msgid "Set translation"
+msgstr ""
+
+#: includes/MCP/Abilities/Set_Translation_Ability.php:49
+msgid "Create or replace the translation blob (consent modal and preferences modal strings) for a given language code."
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Banner_Behavior_Ability.php:41
+msgid "Update banner behavior"
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Banner_Behavior_Ability.php:50
+msgid "Update top-level banner behavior flags (autoShow, autoClearCookies, manageScriptTags, hideFromBots, reconsent, disablePageInteraction) and/or the consent cookie definition."
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Blocked_Script_Ability.php:44
+msgid "Update blocked script"
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Blocked_Script_Ability.php:53
+msgid "Patch fields of an existing blocked-script entry located by src. Supplied fields in `patch` overwrite existing values."
+msgstr ""
+
+#. translators: %s: script src
+#: includes/MCP/Abilities/Update_Blocked_Script_Ability.php:151
+#, php-format
+msgid "A blocked-script entry with src \"%s\" already exists. Use a different src, or update that entry instead."
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Colors_Ability.php:49
+msgid "Update colors"
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Colors_Ability.php:58
+msgid "Update the banner color palette. Each key is a CSS variable name (e.g. \"bg\", \"primary-color\", \"btn-primary-bg\"); values are hex (e.g. \"#3859d0\"), rgb()/rgba(), or hsl()/hsla() colors."
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Cookie_Ability.php:44
+msgid "Update cookie"
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Cookie_Ability.php:53
+msgid "Patch fields of an existing cookie entry within a consent category. The cookie is located by name; supplied fields in `patch` overwrite existing values."
+msgstr ""
+
+#. translators: 1: cookie name, 2: category
+#: includes/MCP/Abilities/Update_Cookie_Ability.php:156
+#, php-format
+msgid "A cookie named \"%1$s\" already exists in category \"%2$s\". Use a different name, or update that cookie instead."
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Gcm_Ability.php:39
+msgid "Update Google Consent Mode"
+msgstr ""
+
+#: includes/MCP/Abilities/Update_Gcm_Ability.php:48
+msgid "Update Google Consent Mode v2: enable/disable, implementation strategy, ad data redaction, URL passthrough, and per-region defaults."
+msgstr ""
+
+#: includes/MCP/Abilities_Manager.php:97
+msgid "Abilities for managing cookie consent settings."
+msgstr ""
+
+#: includes/MCP/MCP_Server.php:169
+msgid "Manage cookie banner settings, declared cookies, and translations."
+msgstr ""
+
 #. translators: Cookie category name.
 #: includes/Shortcodes/Cookies_Shortcode/Shortcode.php:155
+#, php-format
 msgid "No cookies listed under the \"%s\" category."
 msgstr ""
 
 #. translators: 1: Plugin name, 2: WordPress version
 #: pressidium-cookie-consent.php:90
+#, php-format
 msgid "%1$s requires WordPress version %2$s or greater."
 msgstr ""
 
 #. translators: 1: Plugin name, 2: PHP version
 #: pressidium-cookie-consent.php:106
+#, php-format
 msgid "%1$s requires PHP version %2$s or greater."
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ExportSettingsModal.js:18
+#: public/bundle.admin.js:12197
 msgid "Export settings?"
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ExportSettingsModal.js:24
+#: public/bundle.admin.js:12203
 msgid "You have unsaved changes."
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ExportSettingsModal.js:27
+#: public/bundle.admin.js:12206
 msgid "Those changes won't be exported. Are you sure you want to proceed?"
 msgstr ""
 
 #: public/bundle.admin.js:3
-#: public/bundle.admin.js:78
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:104
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:108
+#: public/bundle.admin.js:124
+#: public/bundle.admin.js:132
+#: public/bundle.admin.js:145
 #: src/admin/components/ClearLogsModal.js:40
 #: src/admin/components/ClearRecordsModal.js:40
 #: src/admin/components/ExportSettingsModal.js:35
 #: src/admin/components/NewLanguageModal.js:48
 #: src/admin/components/NewRegionModal.js:161
 #: src/admin/components/ResetSettingsModal.js:40
+#: public/bundle.admin.js:2540
+#: public/bundle.admin.js:2602
+#: public/bundle.admin.js:12214
+#: public/bundle.admin.js:18407
+#: public/bundle.admin.js:18589
+#: public/bundle.admin.js:18669
 msgid "Cancel"
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ExportSettingsModal.js:46
+#: public/bundle.admin.js:12225
 msgid "Export anyway"
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ResetSettingsModal.js:18
+#: public/bundle.admin.js:18647
 msgid "Reset settings?"
 msgstr ""
 
 #: public/bundle.admin.js:3
-#: public/bundle.admin.js:104
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:132
+#: public/bundle.admin.js:145
 #: src/admin/components/ClearLogsModal.js:24
 #: src/admin/components/ClearRecordsModal.js:24
 #: src/admin/components/ResetSettingsModal.js:24
+#: public/bundle.admin.js:2524
+#: public/bundle.admin.js:2586
+#: public/bundle.admin.js:18653
 msgid "This action cannot be undone."
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ResetSettingsModal.js:28
+#: public/bundle.admin.js:18657
 msgid "You are about to reset all settings to the default values. Are you sure you want to proceed?"
 msgstr ""
 
 #: public/bundle.admin.js:3
 #: src/admin/components/ResetSettingsModal.js:52
+#: public/bundle.admin.js:18681
 msgid "Reset settings"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:143
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:186
+#: public/bundle.admin.js:12421
 msgid "Save"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:153
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:196
+#: public/bundle.admin.js:12431
 msgid "Preview Consent"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:163
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:206
+#: public/bundle.admin.js:12441
 msgid "Preview Settings"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:173
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:216
+#: public/bundle.admin.js:12451
 msgid "Preview Floating Button"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:187
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:230
+#: public/bundle.admin.js:12465
 msgid "Export Settings"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:203
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:246
+#: public/bundle.admin.js:12481
 msgid "Import Settings"
 msgstr ""
 
-#: public/bundle.admin.js:7
-#: src/admin/components/Footer.js:214
+#: public/bundle.admin.js:23
+#: src/admin/components/Footer.js:257
+#: public/bundle.admin.js:12492
 msgid "Reset Settings"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/components/ColorControl.js:26
+#: public/bundle.admin.js:2650
 msgid "Color"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:23
+#: public/bundle.admin.js:26036
 msgid "Light Blue"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:28
+#: public/bundle.admin.js:26041
 msgid "Light Fuchsia"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:33
+#: public/bundle.admin.js:26046
 msgid "Light Green"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:38
+#: public/bundle.admin.js:26051
 msgid "Light Orange"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:43
+#: public/bundle.admin.js:26056
 msgid "Light Purple"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:48
+#: public/bundle.admin.js:26061
 msgid "Light Red"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:53
+#: public/bundle.admin.js:26066
 msgid "Light Teal"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:58
+#: public/bundle.admin.js:26071
 msgid "Dark Blue"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:63
+#: public/bundle.admin.js:26076
 msgid "Dark Green"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:68
+#: public/bundle.admin.js:26081
 msgid "Dark Orange"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:73
+#: public/bundle.admin.js:26086
 msgid "Dark Purple"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:78
+#: public/bundle.admin.js:26091
 msgid "Dark Red"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:83
+#: public/bundle.admin.js:26096
 msgid "Dark Turquoise"
 msgstr ""
 
-#: public/bundle.admin.js:15
+#: public/bundle.admin.js:45
 #: src/admin/themes/index.js:88
+#: public/bundle.admin.js:26101
 msgid "Dark Yellow"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:95
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:105
+#: public/bundle.admin.js:22272
 msgid "Configuration"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:101
-msgid "Autorun"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:111
+#: public/bundle.admin.js:22278
+msgid "Auto show"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:103
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:113
+#: public/bundle.admin.js:22280
 msgid "Will show the cookie consent as soon as possible"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:104
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:114
+#: public/bundle.admin.js:22281
 msgid "You will have to manually call the `.show()` method"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:154
-#: src/admin/components/tabs/GeneralTab.js:112
-msgid "Force consent"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:122
+#: public/bundle.admin.js:22289
+msgid "Disable page interaction"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:114
-msgid "Page navigation will be blocked until user action"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:124
+#: public/bundle.admin.js:22291
+msgid "Page interaction will be blocked until user action"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:115
-msgid "Users will be able to navigate without needing to consent first"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:125
+#: public/bundle.admin.js:22292
+msgid "Users will be able to interact without needing to consent first"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:145
-#: src/admin/components/tabs/GeneralTab.js:123
+#: public/bundle.admin.js:45
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:147
+#: src/admin/components/tabs/GeneralTab.js:133
+#: public/bundle.admin.js:20864
+#: public/bundle.admin.js:22300
 msgid "Auto-clear cookies"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:125
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:135
+#: public/bundle.admin.js:22302
 msgid "Cookies will be deleted automatically when user opts-out of a specific category inside cookie settings"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:126
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:136
+#: public/bundle.admin.js:22303
 msgid "Cookies will have to be deleted manually"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:134
-msgid "Page scripts"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:144
+#: public/bundle.admin.js:22311
+msgid "Manage script tags"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:136
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:146
+#: public/bundle.admin.js:22313
 msgid "Will manage existing third-party script tags"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:137
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:147
+#: public/bundle.admin.js:22314
 msgid "Won't manage existing third-party script tags"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:190
-#: src/admin/components/tabs/GeneralTab.js:145
+#: public/bundle.admin.js:45
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:192
+#: src/admin/components/tabs/GeneralTab.js:155
+#: public/bundle.admin.js:20909
+#: public/bundle.admin.js:22322
 msgid "Hide from bots"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:147
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:157
+#: public/bundle.admin.js:22324
 msgid "Won't run when a bot/crawler/webdriver is detected"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:148
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:158
+#: public/bundle.admin.js:22325
 msgid "Will always run, even when a bot/crawler/webdriver is detected"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:163
-#: src/admin/components/tabs/GeneralTab.js:156
+#: public/bundle.admin.js:45
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:165
+#: src/admin/components/tabs/GeneralTab.js:166
+#: public/bundle.admin.js:20882
+#: public/bundle.admin.js:22333
 msgid "Re-consent"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:158
-msgid "Will ask users to â€œre-consentâ€ when a cookies list changes"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:168
+#: public/bundle.admin.js:22335
+msgid "Will ask users to “re-consent” when a cookies list changes"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:159
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:169
+#: public/bundle.admin.js:22336
 msgid "Won't ask users for consent more than once"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:167
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:177
+#: public/bundle.admin.js:22344
 msgid "Record consents"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:169
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:179
+#: public/bundle.admin.js:22346
 msgid "Will record user consents to be able to provide proof of consent for auditing purposes"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:170
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:180
+#: public/bundle.admin.js:22347
 msgid "Won't record any user consents"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:178
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:188
+#: public/bundle.admin.js:22355
 msgid "Hide empty categories"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:180
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:190
+#: public/bundle.admin.js:22357
 msgid "Will hide a cookie category if it has no cookies"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:181
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:191
+#: public/bundle.admin.js:22358
 msgid "Won't hide any cookie categories"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:189
-msgid "Delay"
-msgstr ""
-
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:190
-msgid "Number of milliseconds before showing the consent modal"
-msgstr ""
-
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:198
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:199
+#: public/bundle.admin.js:22366
 msgid "Cookie expiration"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:199
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:200
+#: public/bundle.admin.js:22367
 msgid "Number of days before the cookie expires"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:207
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:208
+#: public/bundle.admin.js:22375
 msgid "Cookie path"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:208
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:209
+#: public/bundle.admin.js:22376
 msgid "Path where the cookie will be set"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:216
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:217
+#: public/bundle.admin.js:22384
 msgid "Cookie domain"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:217
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:218
+#: public/bundle.admin.js:22385
 msgid "Specify your domain or a subdomain"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:226
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:227
+#: public/bundle.admin.js:22394
 msgid "Font & Colors"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:233
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:234
+#: public/bundle.admin.js:22401
 msgid "Font"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:238
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:239
+#: public/bundle.admin.js:22406
 msgid "Fonts you have installed via the Font Library"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:244
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:245
+#: public/bundle.admin.js:22412
 msgid "Theme"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:256
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:257
+#: public/bundle.admin.js:22424
 msgid "Background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:261
-msgid "Text"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:262
+#: public/bundle.admin.js:22429
+msgid "Primary color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:266
-msgid "Primary background"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:267
+#: public/bundle.admin.js:22434
+msgid "Button primary background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:271
-msgid "Primary text"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:272
+#: public/bundle.admin.js:22439
+msgid "Button primary color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:276
-msgid "Primary hover background"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:277
+#: public/bundle.admin.js:22444
+msgid "Button primary hover background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:284
-msgid "Primary hover text"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:285
+#: public/bundle.admin.js:22452
+msgid "Button primary hover color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:292
-msgid "Secondary background"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:293
+#: public/bundle.admin.js:22460
+msgid "Button secondary background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:300
-msgid "Secondary text"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:301
+#: public/bundle.admin.js:22468
+msgid "Button secondary color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:305
-msgid "Secondary hover background"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:306
+#: public/bundle.admin.js:22473
+msgid "Button secondary hover background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:313
-msgid "Secondary hover text"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:314
+#: public/bundle.admin.js:22481
+msgid "Button secondary hover color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:321
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:322
+#: public/bundle.admin.js:22489
 msgid "Toggle background (off)"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:329
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:330
+#: public/bundle.admin.js:22497
 msgid "Toggle background (on)"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:337
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:338
+#: public/bundle.admin.js:22505
 msgid "Toggle background (readonly)"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:345
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:346
+#: public/bundle.admin.js:22513
 msgid "Toggle knob background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:353
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:354
+#: public/bundle.admin.js:22521
 msgid "Toggle knob icon color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:361
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:362
+#: public/bundle.admin.js:22529
 msgid "Cookie category block background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:369
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:370
+#: public/bundle.admin.js:22537
 msgid "Cookie category block background (hover)"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:377
-msgid "Section border"
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:378
+#: public/bundle.admin.js:22545
+msgid "Separator border color"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:382
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:383
+#: public/bundle.admin.js:22550
 msgid "Block text"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:387
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:388
+#: public/bundle.admin.js:22555
 msgid "Cookie table border"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:392
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:393
+#: public/bundle.admin.js:22560
 msgid "Overlay background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:397
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:398
+#: public/bundle.admin.js:22565
 msgid "Scrollbar background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:405
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:406
+#: public/bundle.admin.js:22573
 msgid "Scrollbar background (hover)"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:413
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:414
+#: public/bundle.admin.js:22581
 msgid "Floating button background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:418
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:419
+#: public/bundle.admin.js:22586
 msgid "Floating button icon"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:423
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:424
+#: public/bundle.admin.js:22591
 msgid "Floating button hover background"
 msgstr ""
 
-#: public/bundle.admin.js:15
-#: src/admin/components/tabs/GeneralTab.js:428
+#: public/bundle.admin.js:45
+#: src/admin/components/tabs/GeneralTab.js:429
+#: public/bundle.admin.js:22596
 msgid "Floating button hover icon"
 msgstr ""
 
 #. translators: %s: Total number of items.
-#: public/bundle.admin.js:54
+#: public/bundle.admin.js:84
 #: src/admin/components/Table/Pagination.js:57
+#: public/bundle.admin.js:19825
 msgid "First page"
 msgstr ""
 
-#: public/bundle.admin.js:54
+#: public/bundle.admin.js:84
 #: src/admin/components/Table/Pagination.js:67
+#: public/bundle.admin.js:19835
 msgid "Previous page"
 msgstr ""
 
 #. translators: %1$s: Current page number, %2$s: Total number of pages.
-#: public/bundle.admin.js:57
+#: public/bundle.admin.js:87
 #: src/admin/components/Table/Pagination.js:79
+#: public/bundle.admin.js:19847
+#, js-format
 msgctxt "pagination"
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: public/bundle.admin.js:57
+#: public/bundle.admin.js:87
 #: src/admin/components/Table/Pagination.js:93
+#: public/bundle.admin.js:19861
 msgid "Next page"
 msgstr ""
 
-#: public/bundle.admin.js:57
+#: public/bundle.admin.js:87
 #: src/admin/components/Table/Pagination.js:103
+#: public/bundle.admin.js:19871
 msgid "Last page"
 msgstr ""
 
-#: public/bundle.admin.js:59
+#: public/bundle.admin.js:89
 #: src/admin/components/ToolbarWrapper.js:13
+#: public/bundle.admin.js:20508
 msgid "Options"
 msgstr ""
 
-#: public/bundle.admin.js:59
+#: public/bundle.admin.js:89
 #: src/admin/components/AIControlWrapper.js:19
+#: public/bundle.admin.js:2234
 msgid "AI options"
 msgstr ""
 
-#: public/bundle.admin.js:59
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:89
+#: public/bundle.admin.js:97
 #: src/admin/components/AIControlWrapper.js:26
 #: src/admin/components/CookiesTable.js:174
+#: public/bundle.admin.js:2241
+#: public/bundle.admin.js:2903
 msgid "AI Generate"
 msgstr ""
 
-#: public/bundle.admin.js:59
-#: public/bundle.admin.js:81
+#: public/bundle.admin.js:89
+#: public/bundle.admin.js:111
 #: src/admin/components/AIControlWrapper.js:32
-#: src/admin/components/tabs/TranslationsTab.js:335
+#: src/admin/components/tabs/TranslationsTab.js:343
+#: public/bundle.admin.js:2247
+#: public/bundle.admin.js:23688
 msgid "AI Settings"
 msgstr ""
 
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: src/admin/components/CookiesTable.js:96
-msgid "Could not generate cookie description. Double-check your AI settings â€” the integration may not be fully configured."
+#: public/bundle.admin.js:2825
+msgid "Could not generate cookie description. Double-check your AI settings — the integration may not be fully configured."
 msgstr ""
 
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: src/admin/components/CookiesTable.js:104
+#: public/bundle.admin.js:2833
 msgid "The AI does not have enough information to generate a description for this cookie. Please provide a description manually."
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:88
 #: src/admin/components/CookiesTable.js:136
+#: public/bundle.admin.js:2427
+#: public/bundle.admin.js:2865
 msgid "Is Regex?"
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:78
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:108
+#: public/bundle.admin.js:124
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:91
 #: src/admin/components/CookiesTable.js:139
 #: src/admin/components/GCMRegionsTable.js:50
 #: src/admin/components/TranslationsTable.js:39
+#: public/bundle.admin.js:2430
+#: public/bundle.admin.js:2868
+#: public/bundle.admin.js:12560
+#: public/bundle.admin.js:20600
 msgid "Actions"
 msgstr ""
 
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: src/admin/components/CookiesTable.js:188
+#: public/bundle.admin.js:2917
 msgid "This is an example cookie."
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:78
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:108
+#: public/bundle.admin.js:124
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:133
 #: src/admin/components/CookiesTable.js:203
 #: src/admin/components/GCMRegionsTable.js:94
 #: src/admin/components/TranslationsTable.js:77
+#: public/bundle.admin.js:2472
+#: public/bundle.admin.js:2932
+#: public/bundle.admin.js:12604
+#: public/bundle.admin.js:20638
 msgid "Delete"
 msgstr ""
 
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: src/admin/components/CookiesTable.js:212
+#: public/bundle.admin.js:2941
 msgid "No cookies in this category."
 msgstr ""
 
-#: public/bundle.admin.js:67
+#: public/bundle.admin.js:97
 #: src/admin/components/CookiesTable.js:223
+#: public/bundle.admin.js:2952
 msgid "New Cookie"
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:81
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:111
 #: src/admin/components/tabs/CookiesTab.js:22
-#: src/admin/components/tabs/TranslationsTab.js:709
+#: src/admin/components/tabs/TranslationsTab.js:775
+#: public/bundle.admin.js:21989
+#: public/bundle.admin.js:24120
 msgid "Necessary cookies"
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:81
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:111
 #: src/admin/components/tabs/CookiesTab.js:36
-#: src/admin/components/tabs/TranslationsTab.js:758
+#: src/admin/components/tabs/TranslationsTab.js:824
+#: public/bundle.admin.js:22003
+#: public/bundle.admin.js:24169
 msgid "Analytics cookies"
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:81
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:111
 #: src/admin/components/tabs/CookiesTab.js:50
-#: src/admin/components/tabs/TranslationsTab.js:807
+#: src/admin/components/tabs/TranslationsTab.js:873
+#: public/bundle.admin.js:22017
+#: public/bundle.admin.js:24218
 msgid "Targeting cookies"
 msgstr ""
 
-#: public/bundle.admin.js:67
-#: public/bundle.admin.js:81
+#: public/bundle.admin.js:97
+#: public/bundle.admin.js:111
 #: src/admin/components/tabs/CookiesTab.js:64
-#: src/admin/components/tabs/TranslationsTab.js:856
+#: src/admin/components/tabs/TranslationsTab.js:922
+#: public/bundle.admin.js:22031
+#: public/bundle.admin.js:24267
 msgid "Preferences cookies"
 msgstr ""
 
-#: public/bundle.admin.js:78
+#: public/bundle.admin.js:108
 #: src/admin/components/NewLanguageModal.js:29
 #: src/admin/components/TranslationsTable.js:36
+#: public/bundle.admin.js:18388
+#: public/bundle.admin.js:20597
 msgid "Language"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:108
+#: public/bundle.admin.js:124
 #: src/admin/components/GCMRegionsTable.js:86
 #: src/admin/components/TranslationsTable.js:70
+#: public/bundle.admin.js:12596
+#: public/bundle.admin.js:20631
 msgid "Edit"
 msgstr ""
 
-#: public/bundle.admin.js:78
+#: public/bundle.admin.js:108
 #: src/admin/components/NewLanguageModal.js:24
-#: src/admin/components/tabs/TranslationsTab.js:296
+#: src/admin/components/tabs/TranslationsTab.js:304
+#: public/bundle.admin.js:18383
+#: public/bundle.admin.js:23649
 msgid "New Language"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:108
+#: public/bundle.admin.js:124
 #: src/admin/components/NewLanguageModal.js:59
 #: src/admin/components/NewRegionModal.js:173
+#: public/bundle.admin.js:18418
+#: public/bundle.admin.js:18601
 msgid "Add"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:70
-#: src/admin/components/tabs/TranslationsTab.js:136
-msgid "Translation failed. Double-check your AI settings â€” the integration may not be fully configured."
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:74
+#: src/admin/components/tabs/TranslationsTab.js:137
+#: public/bundle.admin.js:23419
+#: public/bundle.admin.js:23482
+msgid "Translation failed. Double-check your AI settings — the integration may not be fully configured."
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:157
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:176
+#: public/bundle.admin.js:23521
 msgid "Translation failed. AI provided an invalid translation. Please try again or choose a different model."
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:270
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:278
+#: public/bundle.admin.js:23623
 msgid "Language auto-detection strategy"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:272
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:280
+#: public/bundle.admin.js:23625
 msgid "Read the user's browser language"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:273
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:281
+#: public/bundle.admin.js:23626
 msgid "Read value from <html lang=\"...\"> of current page"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:276
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:284
+#: public/bundle.admin.js:23629
 msgid "Browser"
 msgstr ""
 
-#: public/bundle.admin.js:78
-#: src/admin/components/tabs/TranslationsTab.js:277
+#: public/bundle.admin.js:108
+#: src/admin/components/tabs/TranslationsTab.js:285
+#: public/bundle.admin.js:23630
 msgid "document"
 msgstr ""
 
 #. translators: %s: Language name.
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:320
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:328
+#: public/bundle.admin.js:23673
+#, js-format
 msgid "Translate all strings to %s using AI"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:325
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:333
+#: public/bundle.admin.js:23678
 msgid "AI Translation"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:342
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:350
+#: public/bundle.admin.js:23695
 msgid "Consent modal"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:347
-#: src/admin/components/tabs/TranslationsTab.js:369
-#: src/admin/components/tabs/TranslationsTab.js:391
-#: src/admin/components/tabs/TranslationsTab.js:413
-#: src/admin/components/tabs/TranslationsTab.js:440
-#: src/admin/components/tabs/TranslationsTab.js:462
-#: src/admin/components/tabs/TranslationsTab.js:484
-#: src/admin/components/tabs/TranslationsTab.js:506
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:355
+#: src/admin/components/tabs/TranslationsTab.js:377
+#: src/admin/components/tabs/TranslationsTab.js:399
+#: src/admin/components/tabs/TranslationsTab.js:421
+#: src/admin/components/tabs/TranslationsTab.js:443
+#: src/admin/components/tabs/TranslationsTab.js:472
+#: src/admin/components/tabs/TranslationsTab.js:501
 #: src/admin/components/tabs/TranslationsTab.js:528
 #: src/admin/components/tabs/TranslationsTab.js:550
 #: src/admin/components/tabs/TranslationsTab.js:572
-#: src/admin/components/tabs/TranslationsTab.js:599
-#: src/admin/components/tabs/TranslationsTab.js:621
-#: src/admin/components/tabs/TranslationsTab.js:643
+#: src/admin/components/tabs/TranslationsTab.js:594
+#: src/admin/components/tabs/TranslationsTab.js:616
+#: src/admin/components/tabs/TranslationsTab.js:638
 #: src/admin/components/tabs/TranslationsTab.js:665
 #: src/admin/components/tabs/TranslationsTab.js:687
-#: src/admin/components/tabs/TranslationsTab.js:714
-#: src/admin/components/tabs/TranslationsTab.js:736
-#: src/admin/components/tabs/TranslationsTab.js:763
-#: src/admin/components/tabs/TranslationsTab.js:785
-#: src/admin/components/tabs/TranslationsTab.js:812
-#: src/admin/components/tabs/TranslationsTab.js:834
-#: src/admin/components/tabs/TranslationsTab.js:861
-#: src/admin/components/tabs/TranslationsTab.js:883
-#: src/admin/components/tabs/TranslationsTab.js:910
-#: src/admin/components/tabs/TranslationsTab.js:932
+#: src/admin/components/tabs/TranslationsTab.js:709
+#: src/admin/components/tabs/TranslationsTab.js:731
+#: src/admin/components/tabs/TranslationsTab.js:753
+#: src/admin/components/tabs/TranslationsTab.js:780
+#: src/admin/components/tabs/TranslationsTab.js:802
+#: src/admin/components/tabs/TranslationsTab.js:829
+#: src/admin/components/tabs/TranslationsTab.js:851
+#: src/admin/components/tabs/TranslationsTab.js:878
+#: src/admin/components/tabs/TranslationsTab.js:900
+#: src/admin/components/tabs/TranslationsTab.js:927
+#: src/admin/components/tabs/TranslationsTab.js:949
+#: src/admin/components/tabs/TranslationsTab.js:976
+#: src/admin/components/tabs/TranslationsTab.js:998
+#: public/bundle.admin.js:23700
+#: public/bundle.admin.js:23722
+#: public/bundle.admin.js:23744
+#: public/bundle.admin.js:23766
+#: public/bundle.admin.js:23788
+#: public/bundle.admin.js:23817
+#: public/bundle.admin.js:23846
+#: public/bundle.admin.js:23873
+#: public/bundle.admin.js:23895
+#: public/bundle.admin.js:23917
+#: public/bundle.admin.js:23939
+#: public/bundle.admin.js:23961
+#: public/bundle.admin.js:23983
+#: public/bundle.admin.js:24010
+#: public/bundle.admin.js:24032
+#: public/bundle.admin.js:24054
+#: public/bundle.admin.js:24076
+#: public/bundle.admin.js:24098
+#: public/bundle.admin.js:24125
+#: public/bundle.admin.js:24147
+#: public/bundle.admin.js:24174
+#: public/bundle.admin.js:24196
+#: public/bundle.admin.js:24223
+#: public/bundle.admin.js:24245
+#: public/bundle.admin.js:24272
+#: public/bundle.admin.js:24294
+#: public/bundle.admin.js:24321
+#: public/bundle.admin.js:24343
 msgid "AI Translate"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:435
-msgid "Settings modal"
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:369
+#: src/admin/components/tabs/TranslationsTab.js:542
+#: src/admin/components/tabs/TranslationsTab.js:794
+#: src/admin/components/tabs/TranslationsTab.js:843
+#: src/admin/components/tabs/TranslationsTab.js:892
+#: src/admin/components/tabs/TranslationsTab.js:941
+#: src/admin/components/tabs/TranslationsTab.js:990
+#: public/bundle.admin.js:23714
+#: public/bundle.admin.js:23887
+#: public/bundle.admin.js:24139
+#: public/bundle.admin.js:24188
+#: public/bundle.admin.js:24237
+#: public/bundle.admin.js:24286
+#: public/bundle.admin.js:24335
+msgid "Title"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:594
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:413
+#: src/admin/components/tabs/TranslationsTab.js:630
+#: public/bundle.admin.js:23758
+#: public/bundle.admin.js:23975
+msgid "Accept all button"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:435
+#: src/admin/components/tabs/TranslationsTab.js:652
+#: public/bundle.admin.js:23780
+#: public/bundle.admin.js:23997
+msgid "Accept necessary button"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:457
+#: public/bundle.admin.js:23802
+msgid "Show preferences button"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:465
+#: public/bundle.admin.js:23810
+msgid "Footer link 1 URL"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:486
+#: public/bundle.admin.js:23831
+msgid "Footer link 1 label"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:494
+#: public/bundle.admin.js:23839
+msgid "Footer link 2 URL"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:515
+#: public/bundle.admin.js:23860
+msgid "Footer link 2 label"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:523
+#: public/bundle.admin.js:23868
+msgid "Preferences modal"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:564
+#: public/bundle.admin.js:23909
+msgid "Cookie usage heading"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:608
+#: public/bundle.admin.js:23953
+msgid "Save preferences button"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:660
+#: public/bundle.admin.js:24005
 msgid "Cookie table headers"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/TranslationsTab.js:905
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/TranslationsTab.js:971
+#: public/bundle.admin.js:24316
 msgid "More information block"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:67
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:63
+#: public/bundle.admin.js:22995
 msgid "Consent Modal"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:73
-#: src/admin/components/tabs/ModalsTab.js:174
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:69
+#: src/admin/components/tabs/ModalsTab.js:178
+#: public/bundle.admin.js:23001
+#: public/bundle.admin.js:23110
 msgid "Layout"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:76
-#: src/admin/components/tabs/ModalsTab.js:177
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:72
+#: src/admin/components/tabs/ModalsTab.js:181
+#: public/bundle.admin.js:23004
+#: public/bundle.admin.js:23113
 msgid "Box"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:77
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:73
+#: public/bundle.admin.js:23005
 msgid "Cloud"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:78
-#: src/admin/components/tabs/ModalsTab.js:178
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:74
+#: src/admin/components/tabs/ModalsTab.js:182
+#: public/bundle.admin.js:23006
+#: public/bundle.admin.js:23114
 msgid "Bar"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:86
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:82
+#: public/bundle.admin.js:23014
 msgid "Vertical position"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:89
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:85
+#: public/bundle.admin.js:23017
 msgid "Top"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:90
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:86
+#: public/bundle.admin.js:23018
 msgid "Middle"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:91
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:87
+#: public/bundle.admin.js:23019
 msgid "Bottom"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:105
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:101
+#: public/bundle.admin.js:23033
 msgid "Horizontal position"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:68
-#: src/admin/components/tabs/ModalsTab.js:108
-#: src/admin/components/tabs/ModalsTab.js:195
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:72
+#: src/admin/components/tabs/ModalsTab.js:104
+#: src/admin/components/tabs/ModalsTab.js:199
+#: public/bundle.admin.js:22120
+#: public/bundle.admin.js:23036
+#: public/bundle.admin.js:23131
 msgid "Left"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:109
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:105
+#: public/bundle.admin.js:23037
 msgid "Center"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:69
-#: src/admin/components/tabs/ModalsTab.js:110
-#: src/admin/components/tabs/ModalsTab.js:196
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:73
+#: src/admin/components/tabs/ModalsTab.js:106
+#: src/admin/components/tabs/ModalsTab.js:200
+#: public/bundle.admin.js:22121
+#: public/bundle.admin.js:23038
+#: public/bundle.admin.js:23132
 msgid "Right"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:94
-#: src/admin/components/tabs/ModalsTab.js:120
-#: src/admin/components/tabs/ModalsTab.js:206
-msgid "Transition"
-msgstr ""
-
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:123
-#: src/admin/components/tabs/ModalsTab.js:209
-msgid "Slide"
-msgstr ""
-
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:124
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:116
 #: src/admin/components/tabs/ModalsTab.js:210
-msgid "Zoom"
+#: public/bundle.admin.js:23048
+#: public/bundle.admin.js:23142
+msgid "Equal weight buttons"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:132
-msgid "Primary button"
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:118
+#: src/admin/components/tabs/ModalsTab.js:212
+#: public/bundle.admin.js:23050
+#: public/bundle.admin.js:23144
+msgid "Buttons have equal weight"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:135
-msgid "Accept selected"
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:119
+#: src/admin/components/tabs/ModalsTab.js:213
+#: public/bundle.admin.js:23051
+#: public/bundle.admin.js:23145
+msgid "Buttons won't have equal weight"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:136
-msgid "Accept all"
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:128
+#: src/admin/components/tabs/ModalsTab.js:222
+#: public/bundle.admin.js:23060
+#: public/bundle.admin.js:23154
+msgid "Flip buttons"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:144
-msgid "Secondary button"
-msgstr ""
-
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:147
-msgid "Settings"
-msgstr ""
-
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:148
-msgid "Accept necessary"
-msgstr ""
-
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:156
-msgid "Swap buttons"
-msgstr ""
-
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:158
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:130
+#: src/admin/components/tabs/ModalsTab.js:224
+#: public/bundle.admin.js:23062
+#: public/bundle.admin.js:23156
 msgid "Buttons are inverted"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:159
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:131
+#: src/admin/components/tabs/ModalsTab.js:225
+#: public/bundle.admin.js:23063
+#: public/bundle.admin.js:23157
 msgid "Enable to invert buttons"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/ModalsTab.js:168
-msgid "Settings Modal"
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:146
+#: public/bundle.admin.js:23078
+msgid "Show close icon"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:65
-#: src/admin/components/tabs/ModalsTab.js:192
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:148
+#: public/bundle.admin.js:23080
+msgid "Close icon is visible"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:149
+#: public/bundle.admin.js:23081
+msgid "Close icon is hidden"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:160
+#: public/bundle.admin.js:23092
+msgid "Show footer"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:162
+#: public/bundle.admin.js:23094
+msgid "Will show the footer"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:163
+#: public/bundle.admin.js:23095
+msgid "Won't show the footer"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/ModalsTab.js:172
+#: public/bundle.admin.js:23104
+msgid "Preferences Modal"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:69
+#: src/admin/components/tabs/ModalsTab.js:196
+#: public/bundle.admin.js:22117
+#: public/bundle.admin.js:23128
 msgid "Position"
 msgstr ""
 
-#: public/bundle.admin.js:81
+#: public/bundle.admin.js:111
+#: src/admin/icons.js:5
+#: public/bundle.admin.js:24762
+msgid "Pressidium"
+msgstr ""
+
+#: public/bundle.admin.js:111
 #: src/admin/icons.js:20
+#: public/bundle.admin.js:24777
 msgid "Generic"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:42
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:46
+#: public/bundle.admin.js:22094
 msgid "Enabled"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:44
-msgid "Will show a floating button to open the settings modal"
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:48
+#: public/bundle.admin.js:22096
+msgid "Will show a floating button to open the preferences modal"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:45
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:49
+#: public/bundle.admin.js:22097
 msgid "Won't show a floating button"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:53
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:57
+#: public/bundle.admin.js:22105
 msgid "Size"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:56
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:60
+#: public/bundle.admin.js:22108
 msgid "Small"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:57
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:61
+#: public/bundle.admin.js:22109
 msgid "Large"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:79
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:83
+#: public/bundle.admin.js:22131
 msgid "Icon"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:97
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:98
+#: public/bundle.admin.js:22146
+msgid "Transition"
+msgstr ""
+
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:101
+#: public/bundle.admin.js:22149
 msgid "No transition (immediately appear)"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:98
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:102
+#: public/bundle.admin.js:22150
 msgid "Fade in"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:99
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:103
+#: public/bundle.admin.js:22151
 msgid "Fade in up"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:100
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:104
+#: public/bundle.admin.js:22152
 msgid "Fade in zoom"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:101
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:105
+#: public/bundle.admin.js:22153
 msgid "Zoom in"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:102
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:106
+#: public/bundle.admin.js:22154
 msgid "Slide in horizontally"
 msgstr ""
 
-#: public/bundle.admin.js:81
-#: src/admin/components/tabs/FloatingButtonTab.js:103
+#: public/bundle.admin.js:111
+#: src/admin/components/tabs/FloatingButtonTab.js:107
+#: public/bundle.admin.js:22155
 msgid "Slide in vertically"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/GCMRegionsTable.js:44
 #: src/admin/components/NewRegionModal.js:84
+#: public/bundle.admin.js:12554
+#: public/bundle.admin.js:18512
 msgid "Country"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
+#: public/bundle.admin.js:124
 #: src/admin/components/GCMRegionsTable.js:47
-#: src/admin/components/tabs/ConsentModeTab.js:347
+#: src/admin/components/tabs/ConsentModeTab.js:342
+#: public/bundle.admin.js:12557
+#: public/bundle.admin.js:21625
 msgid "Regions"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
+#: public/bundle.admin.js:124
 #: src/admin/components/GCMRegionsTable.js:79
-#: src/admin/components/tabs/ConsentModeTab.js:358
+#: src/admin/components/tabs/ConsentModeTab.js:353
+#: public/bundle.admin.js:12589
+#: public/bundle.admin.js:21636
 msgid "All regions"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
+#: public/bundle.admin.js:124
 #: src/admin/components/NewRegionModal.js:79
-#: src/admin/components/tabs/ConsentModeTab.js:246
+#: src/admin/components/tabs/ConsentModeTab.js:241
+#: public/bundle.admin.js:18507
+#: public/bundle.admin.js:21524
 msgid "New Region"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/NewRegionModal.js:107
+#: public/bundle.admin.js:18535
 msgid "Select all"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/NewRegionModal.js:117
+#: public/bundle.admin.js:18545
 msgid "Deselect all"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/NewRegionModal.js:123
+#: public/bundle.admin.js:18551
 msgid "Search regions"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:27
+#: public/bundle.admin.js:19970
 msgid "Adding the Google Tag Manager template"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:37
+#: public/bundle.admin.js:19980
 msgid "Community Template Gallery"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:43
+#: public/bundle.admin.js:19986
 msgid "Adding a template via the Community Template Gallery screenshot"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:52
 #: src/admin/components/TagManagerGuide.js:180
 #: src/admin/components/TagManagerGuide.js:275
 #: src/admin/components/TagManagerGuide.js:408
+#: public/bundle.admin.js:19995
+#: public/bundle.admin.js:20123
+#: public/bundle.admin.js:20218
+#: public/bundle.admin.js:20351
 msgid "Navigate to <a>Google Tag Manager</a>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:68
 #: src/admin/components/TagManagerGuide.js:196
 #: src/admin/components/TagManagerGuide.js:291
 #: src/admin/components/TagManagerGuide.js:424
+#: public/bundle.admin.js:20011
+#: public/bundle.admin.js:20139
+#: public/bundle.admin.js:20234
+#: public/bundle.admin.js:20367
 msgid "Select your workspace"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:73
 #: src/admin/components/TagManagerGuide.js:201
+#: public/bundle.admin.js:20016
+#: public/bundle.admin.js:20144
 msgid "Navigate to the <strong>Templates</strong> tab"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:83
+#: public/bundle.admin.js:20026
 msgid "Click <strong>Search Gallery</strong>, under the Tag Templates section"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:93
+#: public/bundle.admin.js:20036
 msgid "Search for <strong>Pressidium Cookie Consent</strong>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:103
+#: public/bundle.admin.js:20046
 msgid "Select it and click <strong>Add to workspace</strong>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:114
+#: public/bundle.admin.js:20057
 msgid "Manually importing the Google Tag Manager template"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:125
+#: public/bundle.admin.js:20068
 msgid "GTM custom template"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:135
+#: public/bundle.admin.js:20078
 msgid "Template GitHub repository"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:143
+#: public/bundle.admin.js:20086
 msgid "Google Tag Manager importing a template screenshot"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:154
+#: public/bundle.admin.js:20097
 msgid "Alternatively, to manually import the template, follow these steps:"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:162
+#: public/bundle.admin.js:20105
 msgid "Download the GTM <a>custom template</a>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:211
+#: public/bundle.admin.js:20154
 msgid "Click <strong>New</strong>, under the Tag Templates section"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:219
+#: public/bundle.admin.js:20162
 msgid "Select the kebab menu (three dots) located at the top-right corner of the Template Editor"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:224
+#: public/bundle.admin.js:20167
 msgid "Click <strong>Import</strong>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:234
+#: public/bundle.admin.js:20177
 msgid "Select the previously downloaded <code>template.tpl</code> file"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:244
 #: src/admin/components/TagManagerGuide.js:372
+#: public/bundle.admin.js:20187
+#: public/bundle.admin.js:20315
 msgid "Click <strong>Save</strong>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:252
+#: public/bundle.admin.js:20195
 msgid "Close the Template Editor"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:260
+#: public/bundle.admin.js:20203
 msgid "Creating a new tag"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:266
+#: public/bundle.admin.js:20209
 msgid "Google Tag Manager creating a tag screenshot"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:296
 #: src/admin/components/TagManagerGuide.js:429
+#: public/bundle.admin.js:20239
+#: public/bundle.admin.js:20372
 msgid "Navigate to the <strong>Tags</strong> tab"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:306
+#: public/bundle.admin.js:20249
 msgid "Click <strong>New</strong> to create a new tag"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:314
+#: public/bundle.admin.js:20257
 msgid "Give the tag a name (e.g. Cookie Consent)"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:319
+#: public/bundle.admin.js:20262
 msgid "Click <strong>Choose a tag type to begin setup</strong>, under Tag Configuration"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:329
+#: public/bundle.admin.js:20272
 msgid "Select the <strong>Pressidium Cookie Consent</strong> template, under the Custom section"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:337
+#: public/bundle.admin.js:20280
 msgid "Configure the tag as needed"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:342
+#: public/bundle.admin.js:20285
 msgid "Click <strong>Choose a trigger to make this tag fire</strong>, under the Triggering section"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:352
+#: public/bundle.admin.js:20295
 msgid "Select <strong>Consent Initialization - All Pages</strong>"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:362
+#: public/bundle.admin.js:20305
 msgid "Click <strong>New</strong> to create a new trigger"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:382
+#: public/bundle.admin.js:20325
 msgid "Click <strong>Submit</strong> to submit your changes"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:393
+#: public/bundle.admin.js:20336
 msgid "Configuring the Pressidium Cookie Consent tag"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:399
+#: public/bundle.admin.js:20342
 msgid "Google Tag Manager configuring a tag screenshot"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:437
+#: public/bundle.admin.js:20380
 msgid "Select the previously created Cookie Consent tag"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:441
+#: public/bundle.admin.js:20384
 msgid "Under the Tag Configuration section, you can configure the following settings:"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:265
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:260
 #: src/admin/components/TagManagerGuide.js:446
+#: public/bundle.admin.js:20389
+#: public/bundle.admin.js:21543
 msgid "Default consent states"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:183
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:178
 #: src/admin/components/TagManagerGuide.js:449
+#: public/bundle.admin.js:20392
+#: public/bundle.admin.js:21461
 msgid "Ads data redaction"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:205
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:200
 #: src/admin/components/TagManagerGuide.js:452
+#: public/bundle.admin.js:20395
+#: public/bundle.admin.js:21483
 msgid "URL passthrough"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:459
+#: public/bundle.admin.js:20402
 msgid "Under Default consent states, click <strong>Add Row</strong> to add a new row for each region. For each row, you can set the regions as a comma-separated list of <a>ISO 3166-2</a> codes (leave blank to have your selection apply to all regions) and the default consent state for each consent type"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:478
+#: public/bundle.admin.js:20421
 msgid "If two rows are set with values for a region and subregion, the one with a more specific region will take effect. For example, if you have <code>ad_storage</code> set to <code>true</code> for <code>US</code>, and <code>ad_storage</code> set to <code>false</code> for <code>US-CA</code>, a visitor from California will have the more specific <code>US-CA</code> setting take effect. For this example, that would mean a visitor from California would have <code>ad_storage</code> set to <code>false</code>."
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:489
+#: public/bundle.admin.js:20432
 msgid "Region"
 msgstr ""
 
-#: public/bundle.admin.js:94
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:270
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:265
 #: src/admin/components/TagManagerGuide.js:492
+#: public/bundle.admin.js:20435
+#: public/bundle.admin.js:21548
 msgid "Ad storage"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:495
+#: public/bundle.admin.js:20438
 msgid "Behavior"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:500
+#: public/bundle.admin.js:20443
 msgid "US"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:503
 #: src/admin/components/TagManagerGuide.js:525
+#: public/bundle.admin.js:20446
+#: public/bundle.admin.js:20468
 msgid "true"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:506
+#: public/bundle.admin.js:20449
 msgid "Applies to all US states except California"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:511
+#: public/bundle.admin.js:20454
 msgid "US-CA"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:514
+#: public/bundle.admin.js:20457
 msgid "false"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:517
+#: public/bundle.admin.js:20460
 msgid "Applies to California"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:522
+#: public/bundle.admin.js:20465
 msgid "Unspecified"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:528
+#: public/bundle.admin.js:20471
 msgid "Applies to all other regions"
 msgstr ""
 
-#: public/bundle.admin.js:94
+#: public/bundle.admin.js:124
 #: src/admin/components/TagManagerGuide.js:537
+#: public/bundle.admin.js:20480
 msgid "Once you are done configuring the tag, click <strong>Submit</strong> to submit your changes"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:128
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:123
+#: public/bundle.admin.js:21406
 msgid "Google Tag Manager and/or Google tag may be blocked, impacting the advanced consent mode. Ensure Google tags load when a user opens the website for cookieless pings, or signals, to work properly."
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:131
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:126
+#: public/bundle.admin.js:21409
 msgid "Advanced consent mode"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:135
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:130
+#: public/bundle.admin.js:21413
 msgid "Consent mode pings"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:146
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:141
+#: public/bundle.admin.js:21424
 msgid "Google Consent Mode v2 (GCM)"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:148
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:143
+#: public/bundle.admin.js:21426
 msgid "Will enable Google Consent Mode"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:149
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:144
+#: public/bundle.admin.js:21427
 msgid "Won't enable Google Consent Mode"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:157
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:152
+#: public/bundle.admin.js:21435
 msgid "Learn more about Google Consent Mode"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:165
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:160
+#: public/bundle.admin.js:21443
 msgid "Implementation"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:167
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:162
+#: public/bundle.admin.js:21445
 msgid "Requires the Google tag to be installed on every page of your website"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:168
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:163
+#: public/bundle.admin.js:21446
 msgid "Requires the consent mode template to be added to Google Tag Manager"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:171
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:166
+#: public/bundle.admin.js:21449
 msgid "Google tag (gtag.js)"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:172
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:167
+#: public/bundle.admin.js:21450
 msgid "Google Tag Manager (GTM) template"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:185
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:180
+#: public/bundle.admin.js:21463
 msgid "When the 'Ad storage' consent type is denied, ad click identifiers sent in network requests by Google Ads and Floodlight tags will be redacted. Network requests will also be sent through a cookieless domain"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:186
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:181
+#: public/bundle.admin.js:21464
 msgid "No further ads data redaction"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:195
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:190
+#: public/bundle.admin.js:21473
 msgid "Learn more about ads data reduction"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:207
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:202
+#: public/bundle.admin.js:21485
 msgid "Will pass through ad click, client ID, and session ID information in URLs"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:208
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:203
+#: public/bundle.admin.js:21486
 msgid "Won't pass through any additional information in URLs"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:217
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:212
+#: public/bundle.admin.js:21495
 msgid "Learn more about URL passthrough"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:235
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:230
+#: public/bundle.admin.js:21513
 msgid "No regions added yet. Default consent state will be 'denied' for all regions."
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:272
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:267
+#: public/bundle.admin.js:21550
 msgid "Enables storage, such as cookies, related to advertising"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:273
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:268
+#: public/bundle.admin.js:21551
 msgid "Won't enable storage related to advertising"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:281
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:276
+#: public/bundle.admin.js:21559
 msgid "Ad user data"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:283
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:278
+#: public/bundle.admin.js:21561
 msgid "Sets consent for sending user data to Google for online advertising purposes"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:284
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:279
+#: public/bundle.admin.js:21562
 msgid "Won't set consent for sending user data to Google for online advertising purposes"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:292
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:287
+#: public/bundle.admin.js:21570
 msgid "Ad personalization"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:294
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:289
+#: public/bundle.admin.js:21572
 msgid "Sets consent for personalized advertising"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:295
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:290
+#: public/bundle.admin.js:21573
 msgid "Won't set consent for personalized advertising"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:303
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:298
+#: public/bundle.admin.js:21581
 msgid "Analytics storage"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:305
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:300
+#: public/bundle.admin.js:21583
 msgid "Enables storage, such as cookies, related to analytics (for example, visit duration)"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:306
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:301
+#: public/bundle.admin.js:21584
 msgid "Won't enable storage related to analytics"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:314
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:309
+#: public/bundle.admin.js:21592
 msgid "Functionality storage"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:316
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:311
+#: public/bundle.admin.js:21594
 msgid "Enables storage that supports the functionality of the website such as language settings"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:317
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:312
+#: public/bundle.admin.js:21595
 msgid "Won't enable storage related to functionality"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:325
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:320
+#: public/bundle.admin.js:21603
 msgid "Personalization storage"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:327
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:322
+#: public/bundle.admin.js:21605
 msgid "Enables storage related to personalization such as video recommendations"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:328
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:323
+#: public/bundle.admin.js:21606
 msgid "Won't enable storage related to personalization"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:336
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:331
+#: public/bundle.admin.js:21614
 msgid "Security storage"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:338
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:333
+#: public/bundle.admin.js:21616
 msgid "Enables storage related to security such as authentication functionality, fraud prevention, and other user protection"
 msgstr ""
 
-#: public/bundle.admin.js:96
-#: src/admin/components/tabs/ConsentModeTab.js:339
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/ConsentModeTab.js:334
+#: public/bundle.admin.js:21617
 msgid "Won't enable storage related to security"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:91
+#: public/bundle.admin.js:23261
+msgid "We recommend setting up the Google tag gateway via your CDN or load balancer for best performance. If that’s not possible, you can enable our one-click PHP proxy as a quick and easy alternative."
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:102
+#: public/bundle.admin.js:23272
+msgid "Remember to update the Google tag or Google Tag Manager scripts on the website to use the following measurement path:"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:111
+#: public/bundle.admin.js:23281
+msgid "Google tag gateway proxy"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:113
+#: public/bundle.admin.js:23283
+msgid "Will route traffic to Google tag gateway"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:114
+#: public/bundle.admin.js:23284
+msgid "Won't route traffic to Google tag gateway"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:122
+#: public/bundle.admin.js:23292
+msgid "Learn more about Google tag gateway"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:137
+#: public/bundle.admin.js:23307
+msgid "Google tag ID"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:138
+#: public/bundle.admin.js:23308
+msgid "A Google tag ID is an identifier to load a given Google tag"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:148
+#: public/bundle.admin.js:23318
+msgid "Find your Google tag ID"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:65
+#: src/admin/components/tabs/TagGatewayTab.js:158
+#: public/bundle.admin.js:22858
+#: public/bundle.admin.js:23328
+msgid "Status"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:160
+#: public/bundle.admin.js:23330
+msgid "Healthy"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:161
+#: public/bundle.admin.js:23331
+msgid "Unreachable"
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:163
+#: public/bundle.admin.js:23333
+msgid "The Google tag gateway is reachable. Will route traffic through it."
+msgstr ""
+
+#: public/bundle.admin.js:124
+#: src/admin/components/tabs/TagGatewayTab.js:164
+#: public/bundle.admin.js:23334
+msgid "The Google tag gateway is not reachable. Please check your configuration."
+msgstr ""
+
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:82
+#: public/bundle.admin.js:2421
 msgid "Script Source"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:85
+#: public/bundle.admin.js:2424
 msgid "Cookie Category"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: public/cookies-block.js:1
 #: src/admin/components/BlockedScriptsTable.js:108
 #: src/blocks/cookies/edit.jsx:210
+#: public/bundle.admin.js:2447
+#: public/cookies-block.js:267
 msgid "Analytics"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: public/cookies-block.js:1
 #: src/admin/components/BlockedScriptsTable.js:112
 #: src/blocks/cookies/edit.jsx:211
+#: public/bundle.admin.js:2451
+#: public/cookies-block.js:268
 msgid "Targeting"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: public/cookies-block.js:1
 #: src/admin/components/BlockedScriptsTable.js:116
 #: src/blocks/cookies/edit.jsx:212
+#: public/bundle.admin.js:2455
+#: public/cookies-block.js:269
 msgid "Preferences"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:142
+#: public/bundle.admin.js:2481
 msgid "No blocked scripts."
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/BlockedScriptsTable.js:153
+#: public/bundle.admin.js:2492
 msgid "New Script"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/tabs/BlockedScriptsTab.js:16
-msgid "Make sure that youâ€™ve enabled the â€œPage Scriptsâ€ option, located under the General tab."
+#: public/bundle.admin.js:21266
+msgid "Make sure that you’ve enabled the “Manage script tags” option, located under the General tab."
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/tabs/BlockedScriptsTab.js:21
+#: public/bundle.admin.js:21271
 msgid "Script blocking may not always be effective due to variations in script loading methods."
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/ClearRecordsModal.js:18
+#: public/bundle.admin.js:2580
 msgid "Clear records?"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/ClearRecordsModal.js:28
+#: public/bundle.admin.js:2590
 msgid "You are about to permanently clear all consent records. Are you sure you want to proceed?"
 msgstr ""
 
-#: public/bundle.admin.js:104
+#: public/bundle.admin.js:132
 #: src/admin/components/ClearRecordsModal.js:52
+#: public/bundle.admin.js:2614
 msgid "Delete records"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:114
+#: public/bundle.admin.js:21770
 msgid "There are no consent records yet."
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:127
-msgid "Here youâ€™ll find all the consent records that have been collected by the plugin."
+#: public/bundle.admin.js:21783
+msgid "Here you’ll find all the consent records that have been collected by the plugin."
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:136
+#: public/bundle.admin.js:21792
 msgid "Date"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:139
+#: public/bundle.admin.js:21795
 msgid "ID"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:142
+#: public/bundle.admin.js:21798
 msgid "URL"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:145
+#: public/bundle.admin.js:21801
 msgid "Location"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:148
+#: public/bundle.admin.js:21804
 msgid "IP address"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:151
+#: public/bundle.admin.js:21807
 msgid "User Agent"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:154
+#: public/bundle.admin.js:21810
 msgid "Necessary consent"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:157
+#: public/bundle.admin.js:21813
 msgid "Analytics consent"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:160
+#: public/bundle.admin.js:21816
 msgid "Targeting consent"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:163
+#: public/bundle.admin.js:21819
 msgid "Preferences consent"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:166
+#: public/bundle.admin.js:21822
 msgid "Recorded at"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:169
+#: public/bundle.admin.js:21825
 msgid "Last update at"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:197
+#: public/bundle.admin.js:21853
 msgid "Unknown"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:213
 #: src/admin/components/tabs/ConsentRecordsTab.js:220
 #: src/admin/components/tabs/ConsentRecordsTab.js:227
 #: src/admin/components/tabs/ConsentRecordsTab.js:234
+#: public/bundle.admin.js:21869
+#: public/bundle.admin.js:21876
+#: public/bundle.admin.js:21883
+#: public/bundle.admin.js:21890
 msgid "Accepted"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:214
 #: src/admin/components/tabs/ConsentRecordsTab.js:221
 #: src/admin/components/tabs/ConsentRecordsTab.js:228
 #: src/admin/components/tabs/ConsentRecordsTab.js:235
+#: public/bundle.admin.js:21870
+#: public/bundle.admin.js:21877
+#: public/bundle.admin.js:21884
+#: public/bundle.admin.js:21891
 msgid "Denied"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:265
+#: public/bundle.admin.js:21921
 msgid "Export CSV"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:137
 #: src/admin/components/tabs/ConsentRecordsTab.js:275
+#: public/bundle.admin.js:21931
 msgid "Clear Records"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:145
+#: src/admin/components/CopyableBlock.js:70
+#: public/bundle.admin.js:3030
+msgid "Copied!"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/CopyableBlock.js:71
+#: public/bundle.admin.js:3031
+msgid "Copy"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:49
+#: public/bundle.admin.js:18249
+msgid "Could not create an application password."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:128
+#: public/bundle.admin.js:18328
+msgid "Copy the application password (or the configuration you need) now. You will not be able to see it again. It grants full access to your site as your user, not only to the MCP server, so keep it safe."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:133
+#: public/bundle.admin.js:18333
+msgid "Application password"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:139
+#: public/bundle.admin.js:18339
+msgid "Claude Code"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:145
+#: public/bundle.admin.js:18345
+msgid "Claude Desktop (Settings → Developer → Edit Config)"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:151
+#: public/bundle.admin.js:18351
+msgid "Manage or revoke application passwords"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:107
+#: public/bundle.admin.js:18307
+msgid "AI agents authenticate with an application password of your user. Create one to get ready-to-use configurations for Claude Code and Claude Desktop."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:117
+#: public/bundle.admin.js:18317
+msgid "Create application password"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/MCPApplicationPassword.js:97
+#: public/bundle.admin.js:18297
+msgid "Application passwords are not available on this site, so AI agents cannot authenticate with the MCP server. WordPress only offers them on sites served over HTTPS (or local development sites), and some plugins disable them."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:30
+#: public/bundle.admin.js:22823
+msgid "Active"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:31
+#: public/bundle.admin.js:22824
+msgid "The MCP server is active. AI agents can connect to it."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:36
+#: src/admin/components/tabs/MCPTab.js:48
+#: public/bundle.admin.js:22829
+#: public/bundle.admin.js:22841
+msgid "Inactive"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:37
+#: public/bundle.admin.js:22830
+msgid "The MCP Adapter plugin is installed, but not active. Activate it to enable the MCP server."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:42
+#: public/bundle.admin.js:22835
+msgid "Unsupported"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:43
+#: public/bundle.admin.js:22836
+msgid "The MCP server requires WordPress 6.9 or later."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:49
+#: public/bundle.admin.js:22842
+msgid "The MCP server requires the MCP Adapter plugin. Install and activate it to enable the MCP server."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:231
+#: src/admin/components/tabs/MCPTab.js:60
+#: public/bundle.admin.js:20948
+#: public/bundle.admin.js:22853
+msgid "Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server."
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:77
+#: public/bundle.admin.js:22870
+msgid "Install MCP Adapter"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:84
+#: public/bundle.admin.js:22877
+msgid "Activate MCP Adapter"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:96
+#: public/bundle.admin.js:22889
+msgid "MCP server endpoint"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:115
+#: public/bundle.admin.js:22908
+msgid "Learn more about the MCP Adapter plugin"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:121
+#: public/bundle.admin.js:22914
+msgid "How to connect your AI agent"
+msgstr ""
+
+#: public/bundle.admin.js:145
+#: src/admin/components/tabs/MCPTab.js:127
+#: public/bundle.admin.js:22920
+msgid "Learn more about Application Passwords in WordPress"
+msgstr ""
+
+#: public/bundle.admin.js:145
 #: src/admin/components/LogView.js:10
+#: public/bundle.admin.js:18184
 msgid "There are no logs yet."
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:145
 #: src/admin/components/ClearLogsModal.js:18
+#: public/bundle.admin.js:2518
 msgid "Clear logs?"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:145
 #: src/admin/components/ClearLogsModal.js:28
+#: public/bundle.admin.js:2528
 msgid "You are about to clear all logs. Are you sure you want to proceed?"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:145
 #: src/admin/components/ClearLogsModal.js:52
 #: src/admin/components/tabs/LogsTab.js:160
+#: public/bundle.admin.js:2552
+#: public/bundle.admin.js:22770
 msgid "Clear logs"
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:145
 #: src/admin/components/tabs/LogsTab.js:127
-msgid "In this section, youâ€™ll find vital debugging logs. If you encounter any issues, open an issue and include these logs for reference in our investigation."
+#: public/bundle.admin.js:22737
+msgid "In this section, you’ll find vital debugging logs. If you encounter any issues, open an issue and include these logs for reference in our investigation."
 msgstr ""
 
-#: public/bundle.admin.js:109
+#: public/bundle.admin.js:145
 #: src/admin/components/tabs/LogsTab.js:149
+#: public/bundle.admin.js:22759
 msgid "Copy to clipboard"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:73
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:75
+#: public/bundle.admin.js:20792
 msgid "About Pressidium Cookie Consent"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:85
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:87
+#: public/bundle.admin.js:20804
 msgid "Pressidium Cookie Consent makes it easy to add a stylish, customizable cookie consent banner to your website and conditionally load third-party scripts (analytics, performance, targeting, etc.) based on the user-selected preferences to help you comply with EU GDPR cookie law, CCPA, and similar regulations."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:91
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:93
+#: public/bundle.admin.js:20810
 msgid "Fully customizable"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:94
-msgid "Easily modify the cookie consent banner and settings modal text. Pick one of the built-in color presets to match your websiteâ€™s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:96
+#: public/bundle.admin.js:20813
+msgid "Easily modify the cookie consent banner and preferences modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:100
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:102
+#: public/bundle.admin.js:20819
 msgid "Lightweight"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:103
-msgid "The plugin is built on top of the Cookie Consent JS library by Orest Bida, a standalone vanilla JavaScript library with no third-party dependencies, that loads blazingly fast and wonâ€™t slow down your website."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:105
+#: public/bundle.admin.js:20822
+msgid "The plugin is built on top of the Cookie Consent JS library by Orest Bida, a standalone vanilla JavaScript library with no third-party dependencies, that loads blazingly fast and won’t slow down your website."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:109
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:111
+#: public/bundle.admin.js:20828
 msgid "Accessible"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:112
-msgid "An a11y friendly plugin â€” fully accessible and WAI-ARIA compliant."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:114
+#: public/bundle.admin.js:20831
+msgid "An a11y friendly plugin — fully accessible and WAI-ARIA compliant."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:118
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:120
+#: public/bundle.admin.js:20837
 msgid "Translatable"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:121
-msgid "Modify any text in the cookie consent banner and settings modal, and provide translations. Choose the language auto-detection strategy you prefer â€” either read the userâ€™s browser language or read the markup of the current page to identify its primary language."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:123
+#: public/bundle.admin.js:20840
+msgid "Modify any text in the cookie consent banner and preferences modal, and provide translations. Choose the language auto-detection strategy you prefer — either read the user’s browser language or read the markup of the current page to identify its primary language."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:127
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:129
+#: public/bundle.admin.js:20846
 msgid "Responsive"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:130
-msgid "Fully responsive and mobile-friendly cookie consent banner and settings modal."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:132
+#: public/bundle.admin.js:20849
+msgid "Fully responsive and mobile-friendly cookie consent banner and preferences modal."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:136
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:138
+#: public/bundle.admin.js:20855
 msgid "Block scripts"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:139
-msgid "Control which scripts are loaded based on the userâ€™s preferences. List the URLs of the scripts youâ€™d like to block (both exact matches and regular expressions are supported) and prevent them from running until the user has given consent."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:141
+#: public/bundle.admin.js:20858
+msgid "Control which scripts are loaded based on the user’s preferences. List the URLs of the scripts you’d like to block (both exact matches and regular expressions are supported) and prevent them from running until the user has given consent."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:148
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:150
+#: public/bundle.admin.js:20867
 msgid "Automatically delete cookies when a user opts-out of a specific category inside cookie settings."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:157
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:156
+#: public/bundle.admin.js:20873
+msgid "Force consent"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:159
+#: public/bundle.admin.js:20876
 msgid "Block the user from interacting with the page until they consent to your cookie policy."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:166
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:168
+#: public/bundle.admin.js:20885
 msgid "Ask users to consent again when you update your cookie policy."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:172
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:174
+#: public/bundle.admin.js:20891
 msgid "Consent records"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:175
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:177
+#: public/bundle.admin.js:20894
 msgid "Record user consents to be able to provide proof of consent for auditing purposes."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:181
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:183
+#: public/bundle.admin.js:20900
 msgid "Floating settings button"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:184
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:186
+#: public/bundle.admin.js:20903
 msgid "Add a floating settings button to your website that allows users to change their cookie preferences at any time."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:193
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:195
+#: public/bundle.admin.js:20912
 msgid "Automatically parse the user agent to detect bots, crawlers, and webdrivers. If one is detected, you have the option to hide the cookie consent banner from them."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:199
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:201
+#: public/bundle.admin.js:20918
 msgid "Google Consent Mode (GCM) integration"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:202
-msgid "Integrate with Google Consent Mode (GCM) to adjust how Google tags behave based on the userâ€™s consent preferences. Supports both Google tag (gtag.js) and Google Tag Manager (GTM) implementations."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:204
+#: public/bundle.admin.js:20921
+msgid "Integrate with Google Consent Mode (GCM) to adjust how Google tags behave based on the user’s consent preferences. Supports both Google tag (gtag.js) and Google Tag Manager (GTM) implementations."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:208
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:210
+#: public/bundle.admin.js:20927
+msgid "Google tag gateway integration"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:213
+#: public/bundle.admin.js:20930
+msgid "One-click PHP proxy to quickly route traffic to Google tag gateway for advertisers."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:219
+#: public/bundle.admin.js:20936
 msgid "AI integration"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:211
-msgid "Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:222
+#: public/bundle.admin.js:20939
+msgid "Generate translations and cookie descriptions using any AI provider you’ve connected to your site."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:217
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:228
+#: public/bundle.admin.js:20945
+msgid "MCP server"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:237
+#: public/bundle.admin.js:20954
 msgid "Block for the WordPress Block Editor"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:222
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:242
+#: public/bundle.admin.js:20959
 msgid "Add the <b>Pressidium Cookies Table</b> block for the Block Editor to display a dynamic table listing all cookies under the selected category, making it easy for users to understand what cookies are being used on the site."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:235
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:255
+#: public/bundle.admin.js:20972
 msgid "Control it programmatically"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:238
-msgid "Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the settings modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:258
+#: public/bundle.admin.js:20975
+msgid "Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the preferences modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:245
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:265
+#: public/bundle.admin.js:20982
 msgid "Credits"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:266
-msgid "Developed and maintained by <a>PressidiumÂ®</a>"
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:286
+#: public/bundle.admin.js:21003
+msgid "Developed and maintained by <a>Pressidium®</a>"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:284
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:304
+#: public/bundle.admin.js:21021
 msgid "Built on top of the amazing <a1>Cookie Consent</a1> JS library by <a2>Orest Bida</a2> (licensed under MIT)"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:311
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:331
+#: public/bundle.admin.js:21048
 msgid "Flag SVGs by <a1>blade-flags</a1>, which uses <a2>twemoji</a2> (licensed under MIT)"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:342
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:362
+#: public/bundle.admin.js:21079
 msgid "Support"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:354
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:374
+#: public/bundle.admin.js:21091
 msgid "To ensure that your issue is addressed efficiently, please use one of the following support channels:"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:366
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:386
+#: public/bundle.admin.js:21103
 msgid "WordPress.org support forum: You can open a topic in the <a>Pressidium Cookie Consent support forum</a>."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:384
-msgid "GitHub issue: You can <a>open an issue on the pluginâ€™s GitHub repository</a> to report a bug or request additional features."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:404
+#: public/bundle.admin.js:21121
+msgid "GitHub issue: You can <a>open an issue on the plugin’s GitHub repository</a> to report a bug or request additional features."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:402
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:422
+#: public/bundle.admin.js:21139
 msgid "Using these channels helps us keep track of all issues and benefits other users who might have similar questions."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:409
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:429
+#: public/bundle.admin.js:21146
 msgid "About Pressidium"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:423
-msgid "Since 2014, <a>Pressidium</a> has been providing the ultimate in high availability, enterprise-class hosting which is trusted by small businesses through to Fortune 500â€™s."
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:443
+#: public/bundle.admin.js:21160
+msgid "Since 2014, <a>Pressidium</a> has been providing the ultimate in high availability, enterprise-class hosting which is trusted by small businesses through to Fortune 500’s."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:441
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:461
+#: public/bundle.admin.js:21178
 msgid "<a>Pressidium N-Tier architecture</a> ensures reliability and security, setting new standards in WordPress hosting."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:459
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:479
+#: public/bundle.admin.js:21196
 msgid "The <a>innovative Dashboard</a>, couples with advanced features included in all plans without extra cost, consolidates and streamlines management for agencies, businesses, and individual site owners."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:475
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:495
+#: public/bundle.admin.js:21212
 msgid "With a dedicated support team of WordPress experts and DevOps engineers who work tirelessly 24x7x365, your site is in the best hands, allowing you to focus on your content and business goals."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/tabs/AboutTab.js:486
+#: public/bundle.admin.js:147
+#: src/admin/components/tabs/AboutTab.js:514
+#: public/bundle.admin.js:21231
 msgid "Pressidium. Enjoy 14-days of superior WordPress hosting for free! Learn more."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:113
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:102
+#: public/bundle.admin.js:1853
+msgid "WordPress AI"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:167
+#: public/bundle.admin.js:1918
 msgid "Something went wrong while fetching AI models. Is your API key valid?"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:163
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:225
+#: public/bundle.admin.js:1976
 msgid "Could not update AI provider."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:195
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:257
+#: public/bundle.admin.js:2008
 msgid "Could not remove API key."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:223
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:285
+#: public/bundle.admin.js:2036
 msgid "Could not update API key."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:248
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:310
+#: public/bundle.admin.js:2061
 msgid "Could not update AI model."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:271
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:333
+#: public/bundle.admin.js:2084
 msgid "AI configuration"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:277
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:339
+#: public/bundle.admin.js:2090
 msgid "You can connect to an AI provider to use models for generating content. Choose a provider to get started."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:285
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:347
+#: public/bundle.admin.js:2098
 msgid "AI provider"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:294
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:356
+#: public/bundle.admin.js:2107
 msgid "Learn more about the AI features of this plugin"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:307
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:367
+#: public/bundle.admin.js:2118
+msgid "WordPress manages AI provider credentials and model selection under Settings → Connectors."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:372
+#: public/bundle.admin.js:2123
+msgid "Open WordPress AI connector settings"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:384
+#: public/bundle.admin.js:2135
 msgid "API key"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:315
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:392
+#: public/bundle.admin.js:2143
 msgid "Generate your API key"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:328
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:405
+#: public/bundle.admin.js:2156
 msgid "Add API key"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:344
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:421
+#: public/bundle.admin.js:2172
 msgid "Remove API key"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:351
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:428
+#: public/bundle.admin.js:2179
 msgid "Model"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:360
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:437
+#: public/bundle.admin.js:2188
 msgid "Explore available models and compare their capabilities"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/AIConfigModal.js:378
+#: public/bundle.admin.js:147
+#: src/admin/components/AIConfigModal.js:455
+#: public/bundle.admin.js:2206
 msgid "AI-generated translations and cookie descriptions may occasionally be inaccurate or misleading. Always review and verify the output."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:140
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:182
+#: public/bundle.admin.js:18873
 msgid "Settings saved successfully."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:146
-#: src/admin/components/SettingsPanel.js:160
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:188
+#: src/admin/components/SettingsPanel.js:202
+#: public/bundle.admin.js:18879
+#: public/bundle.admin.js:18893
 msgid "Could not save settings."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:154
-#: src/admin/components/SettingsPanel.js:200
-#: src/admin/components/SettingsPanel.js:255
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:196
+#: src/admin/components/SettingsPanel.js:242
+#: src/admin/components/SettingsPanel.js:297
+#: public/bundle.admin.js:18887
+#: public/bundle.admin.js:18933
+#: public/bundle.admin.js:18988
 msgid "Could not pass security check."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:241
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:283
+#: public/bundle.admin.js:18974
 msgid "All consent records were cleared successfully."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:247
-#: src/admin/components/SettingsPanel.js:261
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:289
+#: src/admin/components/SettingsPanel.js:303
+#: public/bundle.admin.js:18980
+#: public/bundle.admin.js:18994
 msgid "Could not clear records."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:488
-#: src/admin/components/SettingsPanel.js:503
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:537
+#: src/admin/components/SettingsPanel.js:552
+#: public/bundle.admin.js:19228
+#: public/bundle.admin.js:19243
 msgid "Could not export consent records."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:523
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:572
+#: public/bundle.admin.js:19263
 msgid "You have unsaved changes. Are you sure you want to leave?"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:571
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:620
+#: public/bundle.admin.js:19311
 msgid "Empty categories are hidden, and no cookies are listed, which might lead to issues with Google Consent Mode."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:581
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:630
+#: public/bundle.admin.js:19321
 msgid "The cookie path is not set. This may cause cookies to be set incorrectly."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:591
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:640
+#: public/bundle.admin.js:19331
 msgid "The cookie domain is not set to the actual domain. This may cause cookies to be set incorrectly."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:669
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:721
+#: public/bundle.admin.js:19412
 msgid "General"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:675
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:727
+#: public/bundle.admin.js:19418
 msgid "Cookies"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:681
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:733
+#: public/bundle.admin.js:19424
 msgid "Translations"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:687
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:739
+#: public/bundle.admin.js:19430
+msgid "MCP"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:745
+#: public/bundle.admin.js:19436
 msgid "Modals"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:693
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:751
+#: public/bundle.admin.js:19442
 msgid "Floating Button"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:699
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:757
+#: public/bundle.admin.js:19448
 msgid "Consent Mode"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:705
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:763
+#: public/bundle.admin.js:19454
+msgid "Tag Gateway"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:769
+#: public/bundle.admin.js:19460
 msgid "Blocked Scripts"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:711
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:775
+#: public/bundle.admin.js:19466
 msgid "Consent Records"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:717
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:781
+#: public/bundle.admin.js:19472
 msgid "Logs"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:723
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:787
+#: public/bundle.admin.js:19478
 msgid "About"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:435
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:484
+#: public/bundle.admin.js:19175
 msgid "Could not export settings."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:445
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:494
+#: public/bundle.admin.js:19185
 msgid "No files selected"
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:186
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:228
+#: public/bundle.admin.js:18919
 msgid "Settings reset successfully."
 msgstr ""
 
-#: public/bundle.admin.js:111
-#: src/admin/components/SettingsPanel.js:192
-#: src/admin/components/SettingsPanel.js:206
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:234
+#: src/admin/components/SettingsPanel.js:248
+#: public/bundle.admin.js:18925
+#: public/bundle.admin.js:18939
 msgid "Could not reset settings."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:846
+#: public/bundle.admin.js:19537
+msgid "Need help?"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:850
+#: public/bundle.admin.js:19541
+msgid "Browse our step-by-step documentation to set up, customize, and make the most of the plugin."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:859
+#: public/bundle.admin.js:19550
+msgid "Read Documentation"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:868
+#: public/bundle.admin.js:19559
+msgid "Enjoying the plugin?"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:872
+#: public/bundle.admin.js:19563
+msgid "Share the love! Drop a positive review, keep us smiling and help others find their new favorite plugin!"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:881
+#: public/bundle.admin.js:19572
+msgid "Leave a Review"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:890
+#: public/bundle.admin.js:19581
+msgid "Shape the future"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:894
+#: public/bundle.admin.js:19585
+msgid "Report issues, suggest improvements, or contribute code. Every bit of feedback helps us grow and improve."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:903
+#: public/bundle.admin.js:19594
+msgid "Contribute on GitHub"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:915
+#: public/bundle.admin.js:19606
+msgid "New"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:926
+#: public/bundle.admin.js:19617
+msgid "Pressidium Performance"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:942
+#: public/bundle.admin.js:19633
+msgid "Learn more about the Pressidium Performance plugin"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:951
+#: public/bundle.admin.js:19642
+msgid "Boost your website in minutes with the <a>Pressidium Performance plugin</a>."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:968
+#: public/bundle.admin.js:19659
+msgid "Optimize images, minify CSS & JavaScript, and increase page speed, without a complicated setup."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:977
+#: public/bundle.admin.js:19668
+msgid "Learn more"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:986
+#: public/bundle.admin.js:19677
+msgid "Built by Pressidium®"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:990
+#: public/bundle.admin.js:19681
+msgid "Managed hosting for WordPress optimized for performance, security, and scalability."
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:993
+#: public/bundle.admin.js:19684
+msgid "Go Further. Go Faster. Go EDGE ⚡"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:997
+#: public/bundle.admin.js:19688
+msgid "Try Pressidium now and take your WordPress site to the next level"
+msgstr ""
+
+#: public/bundle.admin.js:147
+#: src/admin/components/SettingsPanel.js:1007
+#: public/bundle.admin.js:19698
+msgid "START NOW RISK FREE"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:21
+#: public/bundle.feedback.js:21
 msgid "Please share which plugin"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:22
+#: public/bundle.feedback.js:22
 msgid "Please describe the feature you need"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:23
+#: public/bundle.feedback.js:23
 msgid "Please share the reason"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:26
+#: public/bundle.feedback.js:26
 msgid "Provide any additional details"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:73
+#: public/bundle.feedback.js:73
 msgid "I no longer need the plugin"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:77
+#: public/bundle.feedback.js:77
 msgid "I found a better plugin"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:81
-msgid "Itâ€™s missing a feature I need"
+#: public/bundle.feedback.js:81
+msgid "It’s missing a feature I need"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:85
-msgid "I couldnâ€™t get the plugin to work"
+#: public/bundle.feedback.js:85
+msgid "I couldn’t get the plugin to work"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:89
-msgid "Itâ€™s a temporary deactivation"
+#: public/bundle.feedback.js:89
+msgid "It’s a temporary deactivation"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:93
+#: public/bundle.feedback.js:93
 msgid "Other"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:120
+#: public/bundle.feedback.js:120
 msgid "Send feedback & deactivate"
 msgstr ""
 
 #: public/bundle.feedback.js:1
 #: src/feedback/components/Feedback.js:125
+#: public/bundle.feedback.js:125
 msgid "Skip & deactivate"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:35
+#: public/cookies-block.js:92
 msgid "Align column left"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:40
+#: public/cookies-block.js:97
 msgid "Align column center"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:45
+#: public/cookies-block.js:102
 msgid "Align column right"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:171
+#: public/cookies-block.js:228
 msgid "Change header alignment"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:175
+#: public/cookies-block.js:232
 msgid "Align header left"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:181
+#: public/cookies-block.js:238
 msgid "Align header center"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:187
+#: public/cookies-block.js:244
 msgid "Align header right"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:195
+#: public/cookies-block.js:252
 msgid "Change column alignment"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:203
+#: public/cookies-block.js:260
 msgid "Cookie category"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:206
+#: public/cookies-block.js:263
 msgid "Select which cookie category to display"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:209
+#: public/cookies-block.js:266
 msgid "Necessary"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:219
+#: public/cookies-block.js:276
 msgid "Columns visibility"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:222
+#: public/cookies-block.js:279
 msgid "Show name column"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:229
+#: public/cookies-block.js:286
 msgid "Show domain column"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:236
+#: public/cookies-block.js:293
 msgid "Show expiration column"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:243
+#: public/cookies-block.js:300
 msgid "Show path column"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:250
+#: public/cookies-block.js:307
 msgid "Show description column"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:256
+#: public/cookies-block.js:313
 msgid "Wrap columns"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:259
+#: public/cookies-block.js:316
 msgid "Wrap name"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:268
+#: public/cookies-block.js:325
 msgid "Wrap domain"
 msgstr ""
 
 #: public/cookies-block.js:1
 #: src/blocks/cookies/edit.jsx:281
+#: public/cookies-block.js:338
 msgid "Stripe"
 msgstr ""
 

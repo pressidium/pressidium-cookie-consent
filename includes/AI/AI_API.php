@@ -80,35 +80,6 @@ final class AI_API implements Actions {
         $this->logger            = $logger;
         $this->encrypted_options = $encrypted_options;
         $this->settings          = $settings;
-
-        $this->ai = $this->init_ai();
-    }
-
-    /**
-     * Initialize the AI instance.
-     *
-     * @return ?AI
-     */
-    private function init_ai(): ?AI {
-        try {
-            $ai_provider = $this->get_ai_setting( 'provider' ) ?? 'openai';
-            $api_key     = $this->encrypted_options->get( self::API_KEY_OPTION_KEY );
-
-            $provider_to_type_map = array(
-                'openai' => 'gpt',
-                'gemini' => 'gemini',
-            );
-
-            $ai_type = $provider_to_type_map[ $ai_provider ] ?? $ai_provider;
-
-            return AI_Factory::create( $ai_type )->init( $api_key );
-        } catch ( InvalidArgumentException $exception ) {
-            $this->logger->error( 'Could not instantiate AI instance' );
-            return null;
-        } catch ( Decryption_Exception $exception ) {
-            $this->logger->error( 'Could not decrypt API key' );
-            return null;
-        }
     }
 
     /**
@@ -121,7 +92,7 @@ final class AI_API implements Actions {
     private function get_ai_setting( string $key ) {
         $settings = Emoji::decode_array( $this->settings->get() );
 
-        $ai_settings = $settings['pressidium_options']['ai'] ?? array();
+        $ai_settings = $settings['pressidiumOptions']['ai'] ?? array();
 
         return $ai_settings[ $key ] ?? null;
     }
@@ -137,12 +108,122 @@ final class AI_API implements Actions {
     private function update_ai_setting( string $key, $value ): bool {
         $settings = Emoji::decode_array( $this->settings->get() );
 
-        $ai_settings         = $settings['pressidium_options']['ai'] ?? array();
+        $ai_settings         = $settings['pressidiumOptions']['ai'] ?? array();
         $ai_settings[ $key ] = $value;
 
-        $settings['pressidium_options']['ai'] = $ai_settings;
+        $settings['pressidiumOptions']['ai'] = $ai_settings;
 
         return $this->settings->set( $settings );
+    }
+
+    /**
+     * Return the AI provider to use.
+     *
+     * Falls back to OpenAI when the WordPress native AI client is not available,
+     * either because no provider is stored yet, or because the stored `wp` provider
+     * is no longer available (e.g. its connector was removed, or the site was
+     * downgraded to a WordPress version prior to 7.0). The stored provider is
+     * kept as is, so the site goes back to it once it becomes available again.
+     *
+     * @return string
+     */
+    private function get_selected_provider(): string {
+        $provider = $this->get_ai_setting( 'provider' );
+
+        if ( is_null( $provider ) ) {
+            // No provider stored yet, prefer the WordPress native AI client when available
+            return AI_Factory::is_wp_native_available() ? 'wp' : 'openai';
+        }
+
+        if ( $provider === 'wp' && ! AI_Factory::is_wp_native_available() ) {
+            // Fall back to OpenAI since the WordPress native AI client is not available
+            return 'openai';
+        }
+
+        return $provider;
+    }
+
+    /**
+     * Initialize the AI instance.
+     *
+     * @return AI|WP_Error AI instance, or a `WP_Error` describing why it could not be initialized.
+     */
+    private function init_ai() {
+        try {
+            $ai_provider = $this->get_selected_provider();
+
+            if ( $ai_provider !== 'wp' && $this->get_ai_setting( 'provider' ) === 'wp' ) {
+                $this->logger->warning( 'WordPress native AI client is not available, falling back to OpenAI' );
+            }
+
+            $provider_to_type_map = array(
+                'openai' => 'gpt',
+                'gemini' => 'gemini',
+                'wp'     => 'wp',
+            );
+
+            $ai_type = $provider_to_type_map[ $ai_provider ] ?? $ai_provider;
+
+            /*
+             * The WordPress native client manages credentials itself,
+             * so we skip the encrypted key lookup for it.
+             */
+            $api_key = $ai_type === 'wp' ? '' : $this->encrypted_options->get( self::API_KEY_OPTION_KEY );
+
+            return AI_Factory::create( $ai_type )->init( $api_key );
+        } catch ( InvalidArgumentException $exception ) {
+            $this->logger->error( 'Could not instantiate AI instance' );
+
+            return new WP_Error(
+                'ai_provider_invalid',
+                // phpcs:ignore Generic.Files.LineLength
+                __( 'The selected AI provider is not supported. Please select a different provider.', 'pressidium-cookie-consent' )
+            );
+        } catch ( Decryption_Exception $exception ) {
+            $this->logger->error( 'Could not decrypt API key' );
+
+            return new WP_Error(
+                'ai_api_key_undecryptable',
+                // phpcs:ignore Generic.Files.LineLength
+                __( 'The stored API key can no longer be decrypted, most likely because the security keys or salts of your site have changed. Please enter the API key again.', 'pressidium-cookie-consent' )
+            );
+        }
+    }
+
+    /**
+     * Return the AI instance, initializing it on first use.
+     *
+     * @return AI|WP_Error AI instance, or a `WP_Error` describing why it could not be initialized.
+     */
+    private function get_ai() {
+        if ( ! is_null( $this->ai ) ) {
+            return $this->ai;
+        }
+
+        $ai = $this->init_ai();
+
+        if ( $ai instanceof AI ) {
+            $this->ai = $ai;
+        }
+
+        return $ai;
+    }
+
+    /**
+     * Return a failed response for the given error.
+     *
+     * @param WP_Error $error Error describing why the request failed.
+     *
+     * @return WP_REST_Response
+     */
+    private function error_response( WP_Error $error ): WP_REST_Response {
+        return rest_ensure_response(
+            array(
+                'success' => false,
+                'code'    => $error->get_error_code(),
+                'error'   => $error->get_error_message(),
+            )
+        );
     }
 
     /**
@@ -200,6 +281,14 @@ final class AI_API implements Actions {
         }
 
         $response = array( 'success' => false );
+
+        /*
+         * The WordPress native AI client manages credentials at the site level
+         * (Settings -> Connectors), so we don't have to store our own API keys.
+         */
+        if ( $this->get_ai() instanceof WP_AI ) {
+            return rest_ensure_response( array( 'success' => true ) );
+        }
 
         try {
             $did_update = $this->encrypted_options->set( self::API_KEY_OPTION_KEY, $api_key );
@@ -275,15 +364,16 @@ final class AI_API implements Actions {
         $response = array( 'success' => false );
 
         try {
-            $provider = $this->get_ai_setting( 'provider' );
+            $provider = $this->get_selected_provider();
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
             return rest_ensure_response( $response );
         }
 
         $response = array(
-            'success'  => true,
-            'provider' => $provider,
+            'success'             => true,
+            'provider'            => $provider,
+            'wp_native_available' => AI_Factory::is_wp_native_available(),
         );
 
         return rest_ensure_response( $response );
@@ -312,12 +402,28 @@ final class AI_API implements Actions {
 
         $response = array( 'success' => false );
 
-        if ( is_null( $this->ai ) ) {
-            return rest_ensure_response( $response );
+        $ai = $this->get_ai();
+
+        if ( is_wp_error( $ai ) ) {
+            return $this->error_response( $ai );
+        }
+
+        /*
+         * The WordPress native client picks the model itself, so we have no
+         * list to display. Return an empty list with `success: true` so the
+         * frontend does not display a misleading error.
+         */
+        if ( $ai instanceof WP_AI ) {
+            return rest_ensure_response(
+                array(
+                    'success' => true,
+                    'models'  => array(),
+                )
+            );
         }
 
         try {
-            $models = $this->ai->get_models();
+            $models = $ai->get_models();
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
             return rest_ensure_response( $response );
@@ -359,7 +465,13 @@ final class AI_API implements Actions {
 
             if ( empty( $model ) ) {
                 // If no model is set, use the default model
-                $model = $this->ai->get_default_model();
+                $ai = $this->get_ai();
+
+                if ( is_wp_error( $ai ) ) {
+                    return $this->error_response( $ai );
+                }
+
+                $model = $ai->get_default_model();
             }
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
@@ -403,13 +515,15 @@ final class AI_API implements Actions {
 
         $response = array( 'success' => false );
 
-        if ( is_null( $this->ai ) ) {
-            return rest_ensure_response( $response );
+        $ai = $this->get_ai();
+
+        if ( is_wp_error( $ai ) ) {
+            return $this->error_response( $ai );
         }
 
         try {
             // Prompt the AI to translate the text
-            $translation = $this->ai
+            $translation = $ai
                 // phpcs:ignore Generic.Files.LineLength
                 ->set_system_prompt( AI::TRANSLATE_SYSTEM_PROMPT )
                 ->select_model( $this->get_ai_setting( 'model' ) )
@@ -452,17 +566,44 @@ final class AI_API implements Actions {
 
         $response = array( 'success' => false );
 
-        if ( is_null( $this->ai ) ) {
-            return rest_ensure_response( $response );
+        $ai = $this->get_ai();
+
+        if ( is_wp_error( $ai ) ) {
+            return $this->error_response( $ai );
         }
 
+        $user_prompt = sprintf( 'Target Language: "%s"\nJSON to translate:\n"%s"', $lang, $json );
+
         try {
-            // Prompt the AI to translate the text
-            $translation = $this->ai
+            /*
+             * The WordPress native client supports structured output, so we
+             * ask for a JSON schema mirroring the input shape. This is most
+             * likely more reliable than asking the model to return JSON
+             * through the system prompt alone.
+             */
+            if ( $ai instanceof WP_AI ) {
+                $schema = $this->build_translate_all_schema( $json );
+
+                if ( ! empty( $schema ) ) {
+                    $translation = $ai
+                        ->set_system_prompt( AI::TRANSLATE_ALL_SYSTEM_PROMPT )
+                        ->prompt_json( $user_prompt, $schema );
+
+                    return rest_ensure_response(
+                        array(
+                            'success'     => true,
+                            'translation' => $translation,
+                        )
+                    );
+                }
+            }
+
+            // Fallback to prompt-only used by GPT, Gemini, and WP native (when we could not build the schema)
+            $translation = $ai
                 // phpcs:ignore Generic.Files.LineLength
                 ->set_system_prompt( AI::TRANSLATE_ALL_SYSTEM_PROMPT )
                 ->select_model( $this->get_ai_setting( 'model' ) )
-                ->prompt( sprintf( 'Target Language: "%s"\nJSON to translate:\n"%s"', $lang, $json ) );
+                ->prompt( $user_prompt );
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
             return rest_ensure_response( $response );
@@ -474,6 +615,111 @@ final class AI_API implements Actions {
         );
 
         return rest_ensure_response( $response );
+    }
+
+    /**
+     * Build a JSON schema mirroring the structure of the given JSON string.
+     *
+     * Used to request structured output from the WordPress native AI client
+     * for the `translate_all` endpoint.
+     *
+     * @param string $json JSON string to mirror.
+     *
+     * @return array<string, mixed> JSON schema, or an empty array if the input
+     *                              could not be decoded.
+     */
+    private function build_translate_all_schema( string $json ): array {
+        $decoded = json_decode( $json, true );
+
+        if ( is_null( $decoded ) ) {
+            return array();
+        }
+
+        return $this->build_schema_for_value( $decoded );
+    }
+
+    /**
+     * Recursively build a JSON schema fragment describing the given decoded value.
+     *
+     * @param mixed $value Decoded JSON value.
+     *
+     * @return array<string, mixed>
+     */
+    private function build_schema_for_value( $value ): array {
+        if ( is_array( $value ) ) {
+            // Distinguish associative arrays (objects) from sequential arrays (lists).
+            $is_list = array_keys( $value ) === range( 0, count( $value ) - 1 );
+
+            if ( $is_list ) {
+                $items = empty( $value ) ? array( 'type' => 'string' ) : $this->build_schema_for_value( $value[0] );
+
+                return array(
+                    'type'  => 'array',
+                    'items' => $items,
+                );
+            }
+
+            $properties = array();
+            $required   = array();
+
+            foreach ( $value as $key => $child_value ) {
+                $properties[ $key ] = $this->build_schema_for_value( $child_value );
+                $required[]         = (string) $key;
+            }
+
+            return array(
+                'type'                 => 'object',
+                'properties'           => $properties,
+                'required'             => $required,
+                'additionalProperties' => false,
+            );
+        }
+
+        if ( is_bool( $value ) ) {
+            return array( 'type' => 'boolean' );
+        }
+
+        if ( is_int( $value ) ) {
+            return array( 'type' => 'integer' );
+        }
+
+        if ( is_float( $value ) ) {
+            return array( 'type' => 'number' );
+        }
+
+        // Default to string for null/string leaves.
+        return array( 'type' => 'string' );
+    }
+
+    /**
+     * Generate a description for the cookie with the given name.
+     *
+     * @param string $cookie_name Name of the cookie to describe.
+     *
+     * @throws RuntimeException|Exception If prompting the AI failed.
+     *
+     * @return string|null|WP_Error Cookie description, `null` if the AI doesn't know what the cookie does,
+     *                              or a `WP_Error` if the AI could not be initialized.
+     */
+    public function describe_cookie( string $cookie_name ) {
+        $ai = $this->get_ai();
+
+        if ( is_wp_error( $ai ) ) {
+            return $ai;
+        }
+
+        // Prompt the AI to generate a cookie description
+        $description = $ai
+            ->set_system_prompt( AI::COOKIE_DESCRIPTION_SYSTEM_PROMPT )
+            ->select_model( $this->get_ai_setting( 'model' ) )
+            ->prompt( sprintf( 'Cookie name: %s', $cookie_name ) );
+
+        if ( strtolower( trim( $description ) ) === 'n/a' ) {
+            // The AI doesn't know what the cookie does
+            return null;
+        }
+
+        return $description;
     }
 
     /**
@@ -500,25 +746,15 @@ final class AI_API implements Actions {
 
         $response = array( 'success' => false );
 
-        if ( is_null( $this->ai ) ) {
-            return rest_ensure_response( $response );
-        }
-
         try {
-            // Prompt the AI to generate a cookie description
-            $description = $this->ai
-                // phpcs:ignore Generic.Files.LineLength
-                ->set_system_prompt( AI::COOKIE_DESCRIPTION_SYSTEM_PROMPT )
-                ->select_model( $this->get_ai_setting( 'model' ) )
-                ->prompt( sprintf( 'Cookie name: %s', $cookie_name ) );
+            $description = $this->describe_cookie( $cookie_name );
         } catch ( RuntimeException | Exception $exception ) {
             $this->logger->log_exception( $exception );
             return rest_ensure_response( $response );
         }
 
-        if ( strtolower( trim( $description ) ) === 'n/a' ) {
-            // If the AI doesn't know what the cookie does, return `null`
-            $description = null;
+        if ( is_wp_error( $description ) ) {
+            return $this->error_response( $description );
         }
 
         $response = array(

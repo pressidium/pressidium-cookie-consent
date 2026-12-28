@@ -43,6 +43,7 @@ function AboutTab() {
     robot: <>&#129302;</>,
     puzzlePiece: <>&#x1F9E9;</>,
     sparkles: <>&#10024;</>,
+    electricPlug: <>&#128268;</>,
     brick: <>&#x1F9F1;</>,
     keyboard: <>&#x2328;&#xFE0F;</>,
     door: <>&#x1F6AA;</>,
@@ -64,7 +65,7 @@ function AboutTab() {
       technology: 'https://pressidium.com/technology/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
       dashboard: 'https://pressidium.com/dashboard/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
       features: 'https://pressidium.com/features/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
-      trial: 'https://pressidium.com/free-trial/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
+      plans: 'https://pressidium.com/wordpress-hosting-plans/?utm_source=pccplugin&utm_medium=about&utm_campaign=wpplugins',
     },
   };
 
@@ -92,7 +93,7 @@ function AboutTab() {
                 {__('Fully customizable', 'pressidium-cookie-consent')}
               </StyledHeading>
               <p>
-                {__('Easily modify the cookie consent banner and settings modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.', 'pressidium-cookie-consent')}
+                {__('Easily modify the cookie consent banner and preferences modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.', 'pressidium-cookie-consent')}
               </p>
             </FlexItem>
             <FlexItem>
@@ -119,7 +120,7 @@ function AboutTab() {
                 {__('Translatable', 'pressidium-cookie-consent')}
               </StyledHeading>
               <p>
-                {__('Modify any text in the cookie consent banner and settings modal, and provide translations. Choose the language auto-detection strategy you prefer — either read the user’s browser language or read the markup of the current page to identify its primary language.', 'pressidium-cookie-consent')}
+                {__('Modify any text in the cookie consent banner and preferences modal, and provide translations. Choose the language auto-detection strategy you prefer — either read the user’s browser language or read the markup of the current page to identify its primary language.', 'pressidium-cookie-consent')}
               </p>
             </FlexItem>
             <FlexItem>
@@ -128,7 +129,7 @@ function AboutTab() {
                 {__('Responsive', 'pressidium-cookie-consent')}
               </StyledHeading>
               <p>
-                {__('Fully responsive and mobile-friendly cookie consent banner and settings modal.', 'pressidium-cookie-consent')}
+                {__('Fully responsive and mobile-friendly cookie consent banner and preferences modal.', 'pressidium-cookie-consent')}
               </p>
             </FlexItem>
             <FlexItem>
@@ -218,7 +219,16 @@ function AboutTab() {
                 {__('AI integration', 'pressidium-cookie-consent')}
               </StyledHeading>
               <p>
-                {__('Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini.', 'pressidium-cookie-consent')}
+                {__('Generate translations and cookie descriptions using any AI provider you’ve connected to your site.', 'pressidium-cookie-consent')}
+              </p>
+            </FlexItem>
+            <FlexItem>
+              <StyledHeading>
+                <Emoji symbol={emojis.electricPlug} style={{ marginRight: '0.3em' }} />
+                {__('MCP server', 'pressidium-cookie-consent')}
+              </StyledHeading>
+              <p>
+                {__('Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server.', 'pressidium-cookie-consent')}
               </p>
             </FlexItem>
             <FlexItem>
@@ -245,7 +255,7 @@ function AboutTab() {
                 {__('Control it programmatically', 'pressidium-cookie-consent')}
               </StyledHeading>
               <p>
-                {__('Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the settings modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.', 'pressidium-cookie-consent')}
+                {__('Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the preferences modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.', 'pressidium-cookie-consent')}
               </p>
             </FlexItem>
           </Flex>
@@ -487,15 +497,29 @@ function AboutTab() {
             </FlexItem>
             <FlexItem>
               <a
-                href={urls.pressidium.trial}
+                href={urls.pressidium.plans}
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                <img
-                  src={promo}
-                  alt={__('Pressidium. Enjoy 14-days of superior WordPress hosting for free! Learn more.', 'pressidium-cookie-consent')}
-                  style={{ width: '100%', maxWidth: '930px', marginTop: '1em' }}
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet={`${promo.webp} 1x, ${promo.webp_2x} 2x`}
+                  />
+                  <img
+                    src={promo.png}
+                    srcSet={`${promo.png} 1x, ${promo.png_2x} 2x`}
+                    width={1468}
+                    height={284}
+                    alt={__('Pressidium. Enjoy 14-days of superior WordPress hosting for free! Learn more.', 'pressidium-cookie-consent')}
+                    style={{
+                      width: '100%',
+                      maxWidth: '1468px',
+                      height: 'auto',
+                      marginTop: '1em',
+                    }}
+                  />
+                </picture>
               </a>
             </FlexItem>
           </Flex>

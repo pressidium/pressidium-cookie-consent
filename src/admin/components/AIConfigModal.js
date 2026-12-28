@@ -23,17 +23,17 @@ import {
 import { useAI } from '../hooks/ai';
 
 /**
- * List of AI providers for the select control.
+ * Built-in AI providers (always available regardless of the WordPress version).
  *
  * @type {{label: string, value: string}[]}
  */
-const AI_PROVIDERS = [
+const BUILT_IN_AI_PROVIDERS = [
   {
-    label: 'OpenAI',
+    label: 'OpenAI (legacy)',
     value: 'openai',
   },
   {
-    label: 'Gemini',
+    label: 'Gemini (legacy)',
     value: 'gemini',
   },
 ];
@@ -79,6 +79,33 @@ function AIConfigModal(props) {
     fetchSelectedModel,
   } = useAI();
 
+  const aiFeatures = useMemo(() => window.pressidiumCCAdminDetails?.ai_features || {}, []);
+
+  const isWPNativeAvailable = !!aiFeatures.wp_native_available;
+  const wpConnectorsUrl = aiFeatures.wp_connectors_url || '';
+
+  /**
+   * AI provider options for the select control.
+   *
+   * The "WordPress AI" entry is only included when the WordPress native AI
+   * client is available on this site (WordPress >= 7.0)
+   *
+   * @type {{label: string, value: string}[]}
+   */
+  const aiProviders = useMemo(() => {
+    if (!isWPNativeAvailable) {
+      return BUILT_IN_AI_PROVIDERS;
+    }
+
+    return [
+      {
+        label: __('WordPress AI', 'pressidium-cookie-consent'),
+        value: 'wp',
+      },
+      ...BUILT_IN_AI_PROVIDERS,
+    ];
+  }, [isWPNativeAvailable]);
+
   const [selectedProvider, setSelectedProvider] = useState(null);
   const [availableModels, setAvailableModels] = useState([]);
   const [selectedModel, setSelectedModel] = useState(null);
@@ -88,12 +115,26 @@ function AIConfigModal(props) {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
+  const isWPNativeSelected = selectedProvider === 'wp';
+
   /**
    * Fetch all available models and the currently selected model.
    *
    * @type {(() => Promise<void>)}
    */
   const fetchModels = useCallback(async () => {
+    /*
+     * The WordPress native client chooses the model itself, so
+     * there is no model list to fetch and no API key to validate.
+     */
+    if (isWPNativeSelected) {
+      setAvailableModels([]);
+      setSelectedModel(null);
+      setIsFetching(false);
+      dismissNotice('ai-models-not-fetched-error');
+      return;
+    }
+
     setIsFetching(true);
 
     const availableModelsResponse = await fetchAvailableModels();
@@ -101,12 +142,25 @@ function AIConfigModal(props) {
     setAvailableModels(availableModelsResponse.success && availableModelsResponse.models
       ? availableModelsResponse.models : []);
 
-    const selectedModelResponse = await fetchSelectedModel();
+    // A model can only be selected if the available models could be fetched
+    const selectedModelResponse = availableModelsResponse.success
+      ? await fetchSelectedModel()
+      : { success: false };
 
     setSelectedModel(selectedModelResponse.success && selectedModelResponse.model
       ? selectedModelResponse.model : null);
 
     setIsFetching(false);
+
+    if (availableModelsResponse.code === 'ai_api_key_undecryptable') {
+      appendNotice({
+        message: availableModelsResponse.error,
+        status: 'warning',
+        id: 'ai-api-key-undecryptable-warning',
+      });
+    } else {
+      dismissNotice('ai-api-key-undecryptable-warning');
+    }
 
     if (!availableModelsResponse.success && apiKey) {
       appendNotice({
@@ -117,7 +171,7 @@ function AIConfigModal(props) {
     } else {
       dismissNotice('ai-models-not-fetched-error');
     }
-  }, [apiKey]);
+  }, [apiKey, isWPNativeSelected]);
 
   /*
    * Fetch the currently selected AI provider when the modal is opened.
@@ -131,8 +185,11 @@ function AIConfigModal(props) {
       setIsFetching(false);
 
       if (!response.success || !response.provider) {
-        // If the provider is not set, default to OpenAI
-        setSelectedProvider('openai');
+        /*
+         * If the provider is not set, prefer the WordPress native client when
+         * available, otherwise fall back to OpenAI to preserve legacy behavior.
+         */
+        setSelectedProvider(isWPNativeAvailable ? 'wp' : 'openai');
         return;
       }
 
@@ -145,6 +202,11 @@ function AIConfigModal(props) {
    * We need to fetch the models again because each provider has its own models.
    */
   useEffect(() => {
+    if (!selectedProvider) {
+      // The selected provider hasn't been fetched yet
+      return;
+    }
+
     (async () => {
       await fetchModels();
     })();
@@ -284,7 +346,7 @@ function AIConfigModal(props) {
                 <SelectControl
                   label={__('AI provider', 'pressidium-cookie-consent')}
                   value={selectedProvider}
-                  options={AI_PROVIDERS}
+                  options={aiProviders}
                   onChange={onChangeProvider}
                   className="pressidium-select-control"
                 />
@@ -298,7 +360,22 @@ function AIConfigModal(props) {
           </FlexItem>
         ) : null}
 
-        {!isFetching && availableModels.length === 0 ? (
+        {!isFetching && isWPNativeSelected ? (
+          <Flex direction="column" gap={4}>
+            <FlexItem>
+              <p style={{ maxWidth: '400px' }}>
+                {__('WordPress manages AI provider credentials and model selection under Settings → Connectors.', 'pressidium-cookie-consent')}
+              </p>
+            </FlexItem>
+            <FlexItem>
+              <ExternalLink href={wpConnectorsUrl}>
+                {__('Open WordPress AI connector settings', 'pressidium-cookie-consent')}
+              </ExternalLink>
+            </FlexItem>
+          </Flex>
+        ) : null}
+
+        {!isFetching && !isWPNativeSelected && availableModels.length === 0 ? (
           <Flex direction="column" gap={4}>
             <FlexItem>
               <Flex direction="column" gap={0}>
@@ -331,7 +408,7 @@ function AIConfigModal(props) {
           </Flex>
         ) : null}
 
-        {!isFetching && availableModels.length > 0 ? (
+        {!isFetching && !isWPNativeSelected && availableModels.length > 0 ? (
           <Flex direction="column" gap={4}>
             <FlexItem>
               <Button

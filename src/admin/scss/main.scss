@@ -10,6 +10,11 @@
 
     &__tabs-item {
       white-space: nowrap;
+
+      // Remove the gray background WordPress 7.2+ adds on hover/focus
+      &::before {
+        background-color: transparent;
+      }
     }
 
     &__tabs-item:focus,

@@ -66,6 +66,26 @@
     return null;
   };
 
+  /**
+   * Block the given script, so cookieconsent runs it once its category is accepted.
+   *
+   * We keep the original `type` in `data-type`, since cookieconsent restores it from there.
+   * Otherwise, it falls back to a classic script, and module scripts fail to run.
+   *
+   * @param {HTMLScriptElement} node     Script element to block.
+   * @param {string}            category Category of the script.
+   */
+  const blockScript = (node, category) => {
+    const type = node.getAttribute('type');
+
+    if (type && type !== 'text/plain' && !node.hasAttribute('data-type')) {
+      node.setAttribute('data-type', type);
+    }
+
+    node.setAttribute('type', 'text/plain');
+    node.setAttribute('data-category', category);
+  };
+
   // Firefox workaround
   const beforeScriptExecute = (node) => {
     const handler = (event) => {
@@ -90,8 +110,7 @@
         return;
       }
 
-      node.setAttribute('type', 'text/plain');
-      node.setAttribute('data-cookiecategory', category);
+      blockScript(node, category);
     }
   });
 
@@ -116,8 +135,7 @@
             return;
           }
 
-          node.setAttribute('type', 'text/plain');
-          node.setAttribute('data-cookiecategory', category);
+          blockScript(node, category);
 
           node.addEventListener('beforescriptexecute', beforeScriptExecute(node));
         }
@@ -150,8 +168,7 @@
         return element;
       }
 
-      element.setAttribute('type', 'text/plain');
-      element.setAttribute('data-cookiecategory', category);
+      blockScript(element, category);
     }
 
     Object.defineProperties(element, {
@@ -170,8 +187,7 @@
               return;
             }
 
-            element.setAttribute('type', 'text/plain');
-            element.setAttribute('data-cookiecategory', cat);
+            blockScript(element, cat);
           }
         },
       },

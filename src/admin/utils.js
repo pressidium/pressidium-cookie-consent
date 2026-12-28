@@ -31,3 +31,19 @@ export const deepCopy = (obj) => JSON.parse(JSON.stringify(obj));
  * @return {Promise} Promise that resolves after the given number of milliseconds.
  */
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Encode the given string as base64.
+ *
+ * Unlike `btoa()` on its own, this supports non-ASCII characters (e.g. in usernames).
+ *
+ * @param {string} str String to encode.
+ *
+ * @return {string} Base64-encoded string.
+ */
+export const toBase64 = (str) => {
+  const bytes = new TextEncoder().encode(str);
+  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
+
+  return btoa(binary);
+};

@@ -4,9 +4,9 @@ Plugin URI: https://pressidium.com/open-source/cookie-consent-plugin/
 Contributors: pressidium, overengineer
 Tags: cookie, consent, gdpr, ccpa, cookies
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable Tag: 1.9.2
+Stable Tag: 2.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Pressidium Cookie Consent makes it easy to add a stylish, customizable cookie co
 
 = ⚙️ Fully customizable =
 
-Easily modify the cookie consent banner and settings modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.
+Easily modify the cookie consent banner and preferences modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.
 
 = 🪶 Lightweight =
 
@@ -30,11 +30,11 @@ An a11y friendly plugin — fully accessible and WAI-ARIA compliant.
 
 = 🌐 Translatable =
 
-Modify any text in the cookie consent banner and settings modal, and provide translations. Choose the language auto-detection strategy you prefer — either  read the user’s browser language or read the markup of the current page to identify its primary language.
+Modify any text in the cookie consent banner and preferences modal, and provide translations. Choose the language auto-detection strategy you prefer — either  read the user’s browser language or read the markup of the current page to identify its primary language.
 
 = 📱 Responsive =
 
-Fully responsive and mobile-friendly cookie consent banner and settings modal.
+Fully responsive and mobile-friendly cookie consent banner and preferences modal.
 
 = 🙅 Block scripts =
 
@@ -44,9 +44,9 @@ Control which scripts are loaded based on the user’s preferences. List the URL
 
 Automatically delete cookies when a user opts-out of a specific category inside cookie settings.
 
-= ✋ Force consent =
+= ✋ Disable page interaction =
 
-Block the user from interacting with the page until they consent to your cookie policy.
+Block users from interacting with the page until they make their cookie choices.
 
 = 🔁 Re-consent =
 
@@ -74,15 +74,19 @@ One-click PHP proxy to quickly route traffic to Google tag gateway for advertise
 
 = ✨ AI integration =
 
-Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini.
+Generate translations and cookie descriptions with the native AI client of WordPress 7.x, using any AI provider you’ve connected to your site (Settings → Connectors).
 
 = 🧱 Block for the WordPress Block Editor =
 
 Add the **Pressidium Cookies Table** block for the Block Editor to display a dynamic table listing all cookies under the selected category, making it easy for users to understand what cookies are being used on the site.
 
+= 🔌 MCP server =
+
+Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server. Requires the MCP Adapter plugin (WordPress 6.9+).
+
 = ⌨️ Control it programmatically =
 
-Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the settings modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
+Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the preferences modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
 
 = About Pressidium =
 
@@ -139,7 +143,7 @@ No, the plugin doesn’t automatically block third-party scripts. You will have 
 
 = Can I integrate this plugin with my WordPress theme/plugin to block any scripts it loads? =
 
-Yes. On wp-admin, go to Settings -> Cookie Consent, select the “General” tab and make sure the “Page Scripts” option is enabled. Then, set the `type` of your scripts tags to `"text/plain"` and set a `data-cookiecategory` attribute to `"analytics"`, `"targeting"` or `"preferences"`.
+Yes. On wp-admin, go to Settings -> Cookie Consent, select the “General” tab and make sure the “Manage script tags” option is enabled. Then, set the `type` of your scripts tags to `"text/plain"` and set a `data-cookiecategory` attribute to `"analytics"`, `"targeting"` or `"preferences"`.
 
 For example, `<script type="text/plain" data-cookiecategory="analytics" src="analytics.js" defer></script>`
 
@@ -180,7 +184,7 @@ If you have spotted any bugs, or would like to request additional features from 
 3. Cookie tables
 4. Translations
 5. Modals
-6. Settings modal
+6. Preferences modal
 7. Floating button
 8. Google Consent Mode
 9. Google Tag Manager template
@@ -189,6 +193,26 @@ If you have spotted any bugs, or would like to request additional features from 
 12. Pressidium Cookies Table block
 
 == Changelog ==
+
+= 2.0.0: Dec 22, 2026 =
+
+* Migrate the vanilla-cookieconsent library to v3
+* Expose vanilla-cookieconsent v3 configuration options in the admin UI
+* Bump `pressidium/cookies` block API version to 3
+* Improve database performance by adding indexes to the `pressidium_cookie_consents` table
+* Add rate limiting for `POST /pressidium-cookie-consent/v1/consent` requests by IP address
+* Add a backwards-compatible shim for `window.pressidiumCookieConsent.allowedCategory()`
+* Add a backwards-compatible shim for `window.pressidiumCookieConsent.showSettings()` (deprecated, use `showPreferences()` instead)
+* Add a backwards-compatible shim for the `data-cookiecategory` attribute of script tags (deprecated, use `data-category` instead)
+* Add an MCP server that lets AI agents manage your cookie consent settings (requires the MCP Adapter plugin and WordPress 6.9+)
+* Add Settings and Docs action links to the Plugins page
+* Add settings for customizing consent modal footer links
+* Add a toggle for the consent modal close icon
+* Add support for the native WordPress AI client (WordPress 7.0+), configured under Settings → Connectors
+* Make the settings page footer sticky
+* Fix excessive requests being sent to `POST /pressidium-cookie-consent/v1/consent` on every page load
+* Fix disabled Google tag gateway proxy routes falling through to the normal WordPress request lifecycle
+* Fix improper escaping of inline style output
 
 = 1.9.2: Oct 22, 2026 =
 

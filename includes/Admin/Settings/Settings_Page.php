@@ -8,14 +8,17 @@
 
 namespace Pressidium\WP\CookieConsent\Admin\Settings;
 
+use Pressidium\WP\CookieConsent\AI\AI_Factory;
 use Pressidium\WP\CookieConsent\Hooks\Actions;
 use Pressidium\WP\CookieConsent\Hooks\Filters;
 use Pressidium\WP\CookieConsent\Admin\Page;
+use Pressidium\WP\CookieConsent\MCP\MCP_Server;
 use Pressidium\WP\CookieConsent\Utils\String_Utils;
 use Pressidium\WP\CookieConsent\Utils\WP_Utils;
 
 use const Pressidium\WP\CookieConsent\PLUGIN_DIR;
 use const Pressidium\WP\CookieConsent\PLUGIN_URL;
+use const Pressidium\WP\CookieConsent\PLUGIN_FILE;
 use const Pressidium\WP\CookieConsent\VERSION;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -124,11 +127,88 @@ class Settings_Page extends Page implements Actions, Filters {
     }
 
     /**
-     * Enqueue script(s).
+     * Return the status of the MCP Adapter plugin.
+     *
+     * @param string $plugin_file Path to the MCP Adapter plugin file, relative to the plugins directory.
+     *
+     * @return string One of `unsupported`, `active`, `inactive` or `not_installed`.
+     */
+    private function get_mcp_adapter_status( string $plugin_file ): string {
+        if ( ! function_exists( 'wp_register_ability' ) ) {
+            // Abilities API is not available, we are probably running on a version prior to 6.9
+            return 'unsupported';
+        }
+
+        if ( MCP_Server::is_adapter_available() ) {
+            return 'active';
+        }
+
+        if ( file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
+            return 'inactive';
+        }
+
+        return 'not_installed';
+    }
+
+    /**
+     * Return details about the MCP server and the MCP Adapter plugin it depends on.
+     *
+     * @return array<string, mixed>
+     */
+    private function get_mcp_details(): array {
+        $plugin_file = 'mcp-adapter/mcp-adapter.php';
+        $status      = $this->get_mcp_adapter_status( $plugin_file );
+
+        $install_url = null;
+
+        if ( $status === 'not_installed' && current_user_can( 'install_plugins' ) ) {
+            $install_url = add_query_arg(
+                array(
+                    'tab'    => 'plugin-information',
+                    'plugin' => 'mcp-adapter',
+                ),
+                self_admin_url( 'plugin-install.php' )
+            );
+        }
+
+        $activate_url = null;
+
+        if ( $status === 'inactive' && current_user_can( 'activate_plugins' ) ) {
+            /*
+             * We don't use `wp_nonce_url()`, since it escapes `&` as `&amp;`, and
+             * since this URL is passed to JavaScript, where `&amp;` remains as is,
+             * the nonce would not reach `plugins.php`
+             */
+            $activate_url = add_query_arg(
+                array(
+                    'action'   => 'activate',
+                    'plugin'   => rawurlencode( $plugin_file ),
+                    '_wpnonce' => wp_create_nonce( 'activate-plugin_' . $plugin_file ),
+                ),
+                self_admin_url( 'plugins.php' )
+            );
+        }
+
+        $current_user = wp_get_current_user();
+
+        return array(
+            'status'                  => $status,
+            'install_url'             => $install_url,
+            'activate_url'            => $activate_url,
+            'endpoint'                => rest_url( MCP_Server::REST_NAMESPACE . '/' . MCP_Server::REST_ROUTE ),
+            'username'                => $current_user->user_login,
+            // Application passwords require HTTPS (or a local environment), and may be disabled by other plugins
+            'app_passwords_available' => wp_is_application_passwords_available_for_user( $current_user ),
+            'app_passwords_url'       => self_admin_url( 'profile.php#application-passwords-section' ),
+        );
+    }
+
+    /**
+     * Enqueue scripts for the settings page.
      *
      * @return void
      */
-    public function enqueue_scripts() {
+    private function enqueue_scripts() {
         if ( ! $this->is_settings_page() ) {
             // Not the settings page, bail early
             return;
@@ -167,15 +247,32 @@ class Settings_Page extends Page implements Actions, Filters {
             array(
                 'domain' => WP_Utils::get_domain(),
                 'assets' => array(
-                    'gtm_template_url' => esc_url( PLUGIN_URL . 'assets/templates/template.tpl' ),
-                    'screenshots'      => array(
+                    'gtm_template_url'   => esc_url( PLUGIN_URL . 'assets/templates/template.tpl' ),
+                    'screenshots'        => array(
                         'gallery' => esc_url( PLUGIN_URL . 'assets/images/gtm-gallery.png' ),
                         'import'  => esc_url( PLUGIN_URL . 'assets/images/gtm-import.png' ),
                         'tag'     => esc_url( PLUGIN_URL . 'assets/images/gtm-tag.png' ),
                         'config'  => esc_url( PLUGIN_URL . 'assets/images/gtm-config.png' ),
                     ),
-                    'promo'            => esc_url( PLUGIN_URL . 'assets/images/promo.png' ),
+                    'promo'              => array(
+                        'png'     => esc_url( PLUGIN_URL . 'assets/images/promo.png' ),
+                        'png_2x'  => esc_url( PLUGIN_URL . 'assets/images/promo@2x.png' ),
+                        'webp'    => esc_url( PLUGIN_URL . 'assets/images/promo.webp' ),
+                        'webp_2x' => esc_url( PLUGIN_URL . 'assets/images/promo@2x.webp' ),
+                    ),
+                    'performance_banner' => esc_url( PLUGIN_URL . 'assets/images/performance-banner.png' ),
                 ),
+                'urls'   => array(
+                    'performance_plugin_search' => add_query_arg(
+                        array(
+                            's'    => rawurlencode( 'Pressidium Performance' ),
+                            'tab'  => 'search',
+                            'type' => 'term',
+                        ),
+                        admin_url( 'plugin-install.php' )
+                    ),
+                ),
+                'mcp'    => $this->get_mcp_details(),
                 'api'    => array(
                     'route'                    => 'pressidium-cookie-consent/v1/settings',
                     'logs_route'               => 'pressidium-cookie-consent/v1/logs',
@@ -190,6 +287,10 @@ class Settings_Page extends Page implements Actions, Filters {
                     'cookie_description_route' => 'pressidium-cookie-consent/v1/ai/cookie-description',
                     'nonce'                    => wp_create_nonce( 'pressidium_cookie_consent_rest' ),
                 ),
+                'ai_features' => array(
+                    'wp_native_available' => AI_Factory::is_wp_native_available(),
+                    'wp_connectors_url'   => admin_url( 'options-connectors.php' ),
+                ),
             )
         );
 
@@ -197,6 +298,39 @@ class Settings_Page extends Page implements Actions, Filters {
             'cookie-consent-admin-script',
             'pressidium-cookie-consent'
         );
+    }
+
+    /**
+     * Enqueue styles for the installed plugin pages.
+     *
+     * @param string $hook The current admin page.
+     *
+     * @return void
+     */
+    private function enqueue_styles( string $hook ): void {
+        if ( $hook !== 'plugins.php' ) {
+            // Not on the plugins page, bail early
+            return;
+        }
+
+        wp_enqueue_style(
+            'pressidium-cookie-consent-installed-plugins',
+            PLUGIN_URL . 'assets/css/admin-styles.css',
+            array(), // no dependencies
+            VERSION
+        );
+    }
+
+    /**
+     * Enqueue any scripts and styled needed for the admin pages.
+     *
+     * @param string $hook The current admin page.
+     *
+     * @return void
+     */
+    public function admin_enqueue_scripts_and_styles( string $hook ): void {
+        $this->enqueue_scripts();
+        $this->enqueue_styles( $hook );
     }
 
     /**
@@ -233,7 +367,7 @@ class Settings_Page extends Page implements Actions, Filters {
     }
 
     /**
-     * Add plugin version to the right side of the admin footer.
+     * Add the plugin version to the right side of the admin footer.
      *
      * @param string|null $content The existing content.
      *
@@ -253,6 +387,45 @@ class Settings_Page extends Page implements Actions, Filters {
     }
 
     /**
+     * Filter the action links displayed for this plugin to add links to its settings page and documentation.
+     *
+     * @link https://developer.wordpress.org/reference/hooks/plugin_action_links/
+     *
+     * @param string[] $actions     An array of plugin action links.
+     * @param string   $plugin_file Path to the plugin file relative to the `plugins` directory.
+     *
+     * @return string[] Plugin action links including the settings and documentation links.
+     */
+    public function add_plugin_links( array $actions, string $plugin_file ): array {
+        if ( plugin_basename( PLUGIN_FILE ) !== $plugin_file ) {
+            return $actions;
+        }
+
+        $settings_page_url = add_query_arg(
+            array( 'page' => $this->get_menu_slug() ),
+            admin_url( 'admin.php' )
+        );
+
+        $documentation_url = 'https://github.com/pressidium/pressidium-cookie-consent/wiki';
+
+        $actions['settings'] = sprintf(
+            '<a href="%1$s" rel="noopener noreferrer" class="pressidium-action-link">%2$s</a>',
+            esc_url( $settings_page_url ),
+            esc_html__( 'Settings', 'pressidium-cookie-consent' ),
+        );
+
+        $actions['documentation'] = sprintf(
+            '<a href="%1$s" target="_blank" rel="noopener noreferrer" class="pressidium-action-link">%2$s<span class="screen-reader-text">%3$s</span><span aria-hidden="true" class="dashicons dashicons-external"></span></a>',
+            esc_url( $documentation_url ),
+            esc_html__( 'Docs', 'pressidium-cookie-consent' ),
+            /* translators: Accessibility text. */
+            esc_html__( '(opens in a new tab)', 'pressidium-cookie-consent' )
+        );
+
+        return $actions;
+    }
+
+    /**
      * Return the actions to register.
      *
      * @return array<string, array{0: string, 1?: int, 2?: int}>
@@ -260,7 +433,7 @@ class Settings_Page extends Page implements Actions, Filters {
     public function get_actions(): array {
         $actions = parent::get_actions();
 
-        $actions['admin_enqueue_scripts'] = array( 'enqueue_scripts' );
+        $actions['admin_enqueue_scripts'] = array( 'admin_enqueue_scripts_and_styles' );
 
         return $actions;
     }
@@ -272,8 +445,9 @@ class Settings_Page extends Page implements Actions, Filters {
      */
     public function get_filters(): array {
         return array(
-            'admin_footer_text' => array( 'admin_footer_info' ),
-            'update_footer'     => array( 'admin_footer_version', 11 ),
+            'admin_footer_text'   => array( 'admin_footer_info' ),
+            'update_footer'       => array( 'admin_footer_version', 11 ),
+            'plugin_action_links' => array( 'add_plugin_links', 10, 2 ),
         );
     }
 

@@ -101,6 +101,10 @@ final class Consents_Table extends Table {
               ->default_to( $zero_int );
 
         $table->timestamps();
+
+        $table->index( 'consent_date' );
+        $table->index( 'ip_address' );
+        $table->index( 'created_at' );
     }
 
     /**
@@ -219,6 +223,44 @@ final class Consents_Table extends Table {
     }
 
     /**
+     * Return the total number of consent records, and how many of them accepted each category.
+     *
+     * The database does the counting, so that no rows are loaded into memory.
+     *
+     * @since 2.0.0
+     *
+     * @return array{total: int, accepted: array<string, int>}
+     */
+    public function get_consent_stats(): array {
+        global $wpdb;
+
+        $table_name = $this->get_prefix() . $this->get_table_name();
+
+        // There is no user input in this query, so there is nothing to prepare
+        $row = $wpdb->get_row(
+            "SELECT
+                COUNT(*) AS total,
+                SUM(necessary_consent) AS necessary,
+                SUM(analytics_consent) AS analytics,
+                SUM(targeting_consent) AS targeting,
+                SUM(preferences_consent) AS preferences
+            FROM {$table_name}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            ARRAY_A
+        );
+
+        // `SUM()` returns `NULL` when the table is empty, which is cast to zero
+        return array(
+            'total'    => (int) ( $row['total'] ?? 0 ),
+            'accepted' => array(
+                'necessary'   => (int) ( $row['necessary'] ?? 0 ),
+                'analytics'   => (int) ( $row['analytics'] ?? 0 ),
+                'targeting'   => (int) ( $row['targeting'] ?? 0 ),
+                'preferences' => (int) ( $row['preferences'] ?? 0 ),
+            ),
+        );
+    }
+
+    /**
      * Return the schema version of the table.
      *
      * Bump this up if the table schema changes in a future release.
@@ -226,7 +268,7 @@ final class Consents_Table extends Table {
      * @return string
      */
     public function get_version(): string {
-        return '1.2';
+        return '1.3';
     }
 
 }

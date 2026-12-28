@@ -18,6 +18,7 @@
 * [Setup](#setup)
 * [Features](#features)
 * [Credits](#credits)
+* [Contributing](#contributing)
 * [License](#license)
 * [About Pressidium](#about-pressidium)
 
@@ -51,7 +52,7 @@
 
 ![Color picker screenshot](./.wordpress-org/screenshot-2.png)
 
-Easily modify the cookie consent banner and settings modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.
+Easily modify the cookie consent banner and preferences modal text. Pick one of the built-in color presets to match your website’s aesthetic, or adjust the color of individual components via our convenient color picker. Choose from a variety of layouts, positions, and transitions directly from the WordPress dashboard.
 
 ### 🪶 Lightweight
 
@@ -65,11 +66,11 @@ An a11y friendly plugin — fully accessible and WAI-ARIA compliant.
 
 ![Translations tab screenshot](./.wordpress-org/screenshot-4.png)
 
-Modify any text in the cookie consent banner and settings modal, and provide translations. Choose the language auto-detection strategy you prefer — either  read the user’s browser language or read the markup of the current page to identify its primary language.
+Modify any text in the cookie consent banner and preferences modal, and provide translations. Choose the language auto-detection strategy you prefer — either  read the user’s browser language or read the markup of the current page to identify its primary language.
 
 ### 📱 Responsive
 
-Fully responsive and mobile-friendly cookie consent banner and settings modal.
+Fully responsive and mobile-friendly cookie consent banner and preferences modal.
 
 ### 🙅 Block scripts
 
@@ -83,9 +84,9 @@ Control which scripts are loaded based on the user’s preferences. List the URL
 
 Automatically delete cookies when a user opts-out of a specific category inside cookie settings.
 
-### ✋ Force consent
+### ✋ Disable page interaction
 
-Block the user from interacting with the page until they consent to your cookie policy.
+Block users from interacting with the page until they make their cookie choices.
 
 ### 🔁 Re-consent
 
@@ -115,9 +116,13 @@ Integrate with Google Consent Mode (GCM) to adjust how Google tags behave based 
 
 ### ✨ AI integration
 
-![AI screenshot](https://github.com/user-attachments/assets/f5771f7c-883b-4bcd-a440-e25889d3c751)
+![AI screenshot](https://github.com/user-attachments/assets/58d39181-2417-4cb9-80d1-135deb8d5462)
 
-Integrate with AI to generate translations and cookie descriptions. Supports both GPT and Gemini.
+Generate translations and cookie descriptions using any AI provider you’ve connected to your site.
+
+### 🔌 MCP server
+
+Let AI agents manage your cookie consent settings through the plugin’s built-in MCP server. Requires the [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin (WordPress 6.9+).
 
 ### 🧱 Block for the WordPress Block Editor
 
@@ -127,7 +132,7 @@ Add the **Pressidium Cookies Table** block for the Block Editor to display a dyn
 
 ### ⌨️ Control it programmatically
 
-Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the settings modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
+Programmatically control the plugin. Conditionally show/hide the cookie consent banner and/or the preferences modal, accept one (or more) cookie categories, erase cookies, load previously blocked scripts, etc.
 
 ## Credits
 
@@ -158,4 +163,4 @@ GNU GPL v2 or later, check the [`LICENSE`](./LICENSE) file.
     </a>
 </p>
 
-This is a free and open source WordPress plugin developed by Pressidium®. Pressidium offers Managed WordPress hosting for web professionals designed to optimize the performance, security, and scalability of WordPress websites. With a strong emphasis on reliability, Pressidium utilizes high-available architecture to ensure your website’s uptime.
+This is a free and open source WordPress plugin developed by Pressidium®. Pressidium offers managed hosting for WordPress optimized for performance, security, and scalability, powered by Pressidium EDGE, a globally distributed platform engineered for nonstop performance, fault tolerance, and mission-critical reliability.
